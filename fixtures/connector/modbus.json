@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "name": "holding registers read from an address",
+      "operation": "holding-registers.read",
+      "params": {
+        "unit": "1",
+        "address": "4",
+        "count": "3"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "table": "holding-registers",
+              "unit": "1",
+              "address": "4",
+              "count": "3"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "table": "holding-registers",
+              "unit": 1,
+              "address": 4,
+              "values": [104, 105, 106]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "table": "holding-registers",
+          "unit": 1,
+          "address": 4,
+          "values": [104, 105, 106]
+        }
+      }
+    },
+    {
+      "name": "coils read, each 0 or 1",
+      "operation": "coils.read",
+      "params": {
+        "address": "0",
+        "count": "4"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "table": "coils",
+              "address": "0",
+              "count": "4"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "table": "coils",
+              "unit": 1,
+              "address": 0,
+              "values": [1, 0, 1, 0]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "table": "coils",
+          "unit": 1,
+          "address": 0,
+          "values": [1, 0, 1, 0]
+        }
+      }
+    },
+    {
+      "name": "the device's refusal, named by its code",
+      "operation": "input-registers.read",
+      "params": {
+        "address": "9000",
+        "count": "1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "table": "input-registers",
+              "address": "9000",
+              "count": "1"
+            }
+          },
+          "answer": {
+            "status": 422,
+            "body": {
+              "detail": "the device refused: illegal data address (exception 2)",
+              "exception": 2
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "modbus_exception"
+      }
+    },
+    {
+      "name": "a unit the machine does not give, named by its code",
+      "operation": "holding-registers.read",
+      "params": {
+        "unit": "7",
+        "address": "0",
+        "count": "1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "table": "holding-registers",
+              "unit": "7",
+              "address": "0",
+              "count": "1"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy does not give this Modbus target's unit"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "modbus_target_not_allowed"
+      }
+    }
+  ]
+}

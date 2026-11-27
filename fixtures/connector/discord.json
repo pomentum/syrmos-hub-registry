@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "name": "a text posted to a channel, every mention off",
+      "operation": "messages.post",
+      "params": {
+        "channel": "900"
+      },
+      "body": "Deployed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/channels/900/messages",
+            "body": {
+              "content": "Deployed",
+              "allowed_mentions": {
+                "parse": []
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "1101"
+        }
+      }
+    },
+    {
+      "name": "mentions the payload allows are kept",
+      "operation": "messages.post",
+      "params": {
+        "channel": "900"
+      },
+      "body": {
+        "content": "<@42> look",
+        "allowed_mentions": {
+          "users": ["42"]
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/channels/900/messages",
+            "body": {
+              "content": "<@42> look",
+              "allowed_mentions": {
+                "users": ["42"]
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a reply names the message it answers",
+      "operation": "messages.reply",
+      "params": {
+        "channel": "900",
+        "message": "1100"
+      },
+      "body": "Yes",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/channels/900/messages",
+            "body": {
+              "message_reference": {
+                "message_id": "1100"
+              },
+              "content": "Yes",
+              "allowed_mentions": {
+                "parse": []
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an update by the message's id",
+      "operation": "messages.update",
+      "params": {
+        "channel": "900",
+        "message": "1101"
+      },
+      "body": "Fixed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/channels/900/messages/1101",
+            "body": {
+              "content": "Fixed",
+              "allowed_mentions": {
+                "parse": []
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a delete by the message's id",
+      "operation": "messages.delete",
+      "params": {
+        "channel": "900",
+        "message": "1101"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/channels/900/messages/1101"
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {
+        "status": 204
+      }
+    },
+    {
+      "name": "an interaction's deferred answer replaced",
+      "operation": "interactions.answer",
+      "params": {
+        "application": "77",
+        "token": "tok.en"
+      },
+      "body": "Built",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/webhooks/77/tok.en/messages/@original",
+            "body": {
+              "content": "Built",
+              "allowed_mentions": {
+                "parse": []
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a follow-up to an interaction",
+      "operation": "interactions.follow-up",
+      "params": {
+        "application": "77",
+        "token": "tok.en"
+      },
+      "body": "And tested",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/webhooks/77/tok.en",
+            "body": {
+              "content": "And tested",
+              "allowed_mentions": {
+                "parse": []
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a channel that is not an id is refused before anything is sent",
+      "operation": "messages.post",
+      "params": {
+        "channel": "../users/@me"
+      },
+      "body": "x",
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    },
+    {
+      "name": "a 429's wait read from its answer and waited out",
+      "operation": "messages.post",
+      "params": {
+        "channel": "900"
+      },
+      "body": "x",
+      "retries": 1,
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/channels/900/messages"
+          },
+          "answer": {
+            "status": 429,
+            "body": {
+              "message": "You are being rate limited.",
+              "retry_after": 0.5,
+              "global": false
+            },
+            "headers": {
+              "retry-after": "1"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/channels/900/messages"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "1101",
+              "channel_id": "900"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "1101"
+        }
+      }
+    }
+  ]
+}

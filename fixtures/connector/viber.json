@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a user",
+      "operation": "messages.send",
+      "params": {
+        "receiver": "u1"
+      },
+      "body": "Deployed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/send_message",
+            "body": {
+              "type": "text",
+              "receiver": "u1",
+              "text": "Deployed"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 0,
+              "status_message": "ok",
+              "message_token": 5
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "message_token": 5
+        }
+      }
+    },
+    {
+      "name": "a status that is not 0 fails the step with Viber's message",
+      "operation": "messages.send",
+      "params": {
+        "receiver": "u2"
+      },
+      "body": "x",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/send_message"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 6,
+              "status_message": "notSubscribed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "chat_failed"
+      }
+    },
+    {
+      "name": "the webhook set to the connection's public address",
+      "operation": "webhook.set",
+      "params": {
+        "url": "https://hooks.example.test/hooks/acme/acme-dev-1/viber"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/set_webhook",
+            "body": {
+              "url": "https://hooks.example.test/hooks/acme/acme-dev-1/viber"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the account's details, from an empty request",
+      "operation": "account.get",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/get_account_info",
+            "body": {}
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 0,
+              "name": "Acme"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "name": "Acme"
+        }
+      }
+    },
+    {
+      "name": "the webhook removed by an empty address",
+      "operation": "webhook.remove",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/set_webhook",
+            "body": {
+              "url": ""
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a user's details by its id",
+      "operation": "users.get",
+      "params": {
+        "id": "u1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/get_user_details",
+            "body": {
+              "id": "u1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": 0,
+              "user": {
+                "id": "u1",
+                "name": "Demo"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "user": {
+            "name": "Demo"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "metrics exported as OTLP JSON",
+      "operation": "metrics.export",
+      "body": {
+        "resourceMetrics": [
+          {
+            "resource": {
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ]
+            },
+            "scopeMetrics": [
+              {
+                "metrics": [
+                  {
+                    "name": "orders.handled",
+                    "sum": {
+                      "dataPoints": [
+                        {
+                          "asInt": "12",
+                          "timeUnixNano": "1762819200000000000"
+                        }
+                      ],
+                      "aggregationTemporality": 2,
+                      "isMonotonic": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/v1/metrics",
+            "body": {
+              "resourceMetrics": [
+                {
+                  "resource": {
+                    "attributes": [
+                      {
+                        "key": "service.name",
+                        "value": {
+                          "stringValue": "orders"
+                        }
+                      }
+                    ]
+                  },
+                  "scopeMetrics": [
+                    {
+                      "metrics": [
+                        {
+                          "name": "orders.handled",
+                          "sum": {
+                            "dataPoints": [
+                              {
+                                "asInt": "12",
+                                "timeUnixNano": "1762819200000000000"
+                              }
+                            ],
+                            "aggregationTemporality": 2,
+                            "isMonotonic": true
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "partialSuccess": {}
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "partialSuccess": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "keys",
+  "version": "1.2.0",
+  "label": "Keys",
+  "kind": "keys",
+  "summary": "Keys on the spur's machine as events: a pad, a foot switch, a keypad or a mouse's buttons the machine gives, held whole by the spur's own agent, or named combinations its tray registers. Each key heard reaches the pipeline at its webhook (/syrmos-keys/<connection>) as its name and code and what it did, never a character: letters, digits, space and punctuation are never delivered. These operations read the target's keys and the last key learned on it, what is held now and the target's state, and set the lights of a pad the machine gave with its lights.",
+  "operations": [
+    {
+      "id": "keys.list",
+      "label": "Read the target's keys",
+      "summary": "The keys a pipeline may hear from the target, by name (KEY_F13, BTN_SOUTH, WHEEL_UP, or its combinations), as the machine publishes them for a person to choose among: a device's from what it declares, none of the text block, narrowed by the target; none for a device unplugged. With the last key learned on it since the spur's agent started, when a person learned one",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "keys"
+        },
+        "params": []
+      },
+      "body": "json",
+      "codes": {
+        "400": "keys_request_invalid",
+        "403": "keys_target_not_given",
+        "409": "keys_not_on_a_spur"
+      }
+    },
+    {
+      "id": "keys.held",
+      "label": "Read the keys held",
+      "summary": "The keys and buttons of a device target held down now, by name (KEY_F13, BTN_LEFT); combinations are pressed, never held",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "held"
+        },
+        "params": []
+      },
+      "body": "json",
+      "codes": {
+        "400": "keys_request_invalid",
+        "403": "keys_target_not_given",
+        "404": "keys_device_absent",
+        "409": "keys_not_on_a_spur",
+        "422": "keys_not_a_device"
+      }
+    },
+    {
+      "id": "target.status",
+      "label": "Read the target's state",
+      "summary": "Whether the device is held whole and why not, or the combinations published for the tray; what it delivered and dropped, by number, never which keys; a pad's lights as last set",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "status"
+        },
+        "params": []
+      },
+      "body": "json",
+      "codes": {
+        "400": "keys_request_invalid",
+        "403": "keys_target_not_given",
+        "409": "keys_not_on_a_spur"
+      }
+    },
+    {
+      "id": "lights.set",
+      "label": "Set the lights",
+      "summary": "Turn a pad's lights on or off: the payload names each light the machine gave the target and true or false ({\"LED_NUML\": true}); the lights it leaves out stay as they were, and every light goes out when the spur lets the pad go. Held to the target's rate",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "lights"
+        },
+        "params": [],
+        "payload": "lights"
+      },
+      "body": "json",
+      "codes": {
+        "400": "keys_request_invalid",
+        "403": "keys_lights_not_given",
+        "404": "keys_device_absent",
+        "409": "keys_not_on_a_spur",
+        "422": "keys_not_a_device",
+        "429": "keys_lights_rate",
+        "502": "keys_lights_failed"
+      }
+    }
+  ]
+}

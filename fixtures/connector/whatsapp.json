@@ -1,0 +1,247 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a person, its id answered",
+      "operation": "messages.text",
+      "params": {
+        "phone": "1061234567",
+        "to": "15551234567"
+      },
+      "body": "Your order shipped",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/1061234567/messages",
+            "body": {
+              "messaging_product": "whatsapp",
+              "recipient_type": "individual",
+              "type": "text",
+              "to": "15551234567",
+              "text": {
+                "body": "Your order shipped"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messaging_product": "whatsapp",
+              "contacts": [
+                {
+                  "input": "15551234567",
+                  "wa_id": "15551234567"
+                }
+              ],
+              "messages": [
+                {
+                  "id": "wamid.HBgL"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "messages": [
+            {
+              "id": "wamid.HBgL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a reply names the message it answers",
+      "operation": "messages.text",
+      "params": {
+        "phone": "1061234567",
+        "to": "15551234567",
+        "reply_to": "wamid.ABC"
+      },
+      "body": "Yes, today",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/1061234567/messages",
+            "body": {
+              "messaging_product": "whatsapp",
+              "recipient_type": "individual",
+              "type": "text",
+              "to": "15551234567",
+              "context": {
+                "message_id": "wamid.ABC"
+              },
+              "text": {
+                "body": "Yes, today"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messaging_product": "whatsapp",
+              "contacts": [
+                {
+                  "input": "15551234567",
+                  "wa_id": "15551234567"
+                }
+              ],
+              "messages": [
+                {
+                  "id": "wamid.HBgL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a template with its language",
+      "operation": "messages.template",
+      "params": {
+        "phone": "1061234567",
+        "to": "15551234567"
+      },
+      "body": {
+        "name": "order_shipped",
+        "language": {
+          "code": "en"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/1061234567/messages",
+            "body": {
+              "messaging_product": "whatsapp",
+              "recipient_type": "individual",
+              "type": "template",
+              "to": "15551234567",
+              "template": {
+                "name": "order_shipped",
+                "language": {
+                  "code": "en"
+                }
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messaging_product": "whatsapp",
+              "contacts": [
+                {
+                  "input": "15551234567",
+                  "wa_id": "15551234567"
+                }
+              ],
+              "messages": [
+                {
+                  "id": "wamid.HBgL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "any message object, an image by its link",
+      "operation": "messages.send",
+      "params": {
+        "phone": "1061234567",
+        "to": "15551234567"
+      },
+      "body": {
+        "type": "image",
+        "image": {
+          "link": "https://cdn.example.com/a.jpg"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/1061234567/messages",
+            "body": {
+              "messaging_product": "whatsapp",
+              "recipient_type": "individual",
+              "to": "15551234567",
+              "type": "image",
+              "image": {
+                "link": "https://cdn.example.com/a.jpg"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messaging_product": "whatsapp",
+              "contacts": [
+                {
+                  "input": "15551234567",
+                  "wa_id": "15551234567"
+                }
+              ],
+              "messages": [
+                {
+                  "id": "wamid.HBgL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a message marked read",
+      "operation": "messages.read",
+      "params": {
+        "phone": "1061234567",
+        "message_id": "wamid.ABC"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/1061234567/messages",
+            "body": {
+              "messaging_product": "whatsapp",
+              "status": "read",
+              "message_id": "wamid.ABC"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "success": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "success": true
+        }
+      }
+    },
+    {
+      "name": "a number that is not one is refused before anything is sent",
+      "operation": "messages.text",
+      "params": {
+        "phone": "1061234567",
+        "to": "+44 not a number"
+      },
+      "body": "x",
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

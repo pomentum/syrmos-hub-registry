@@ -1,0 +1,9 @@
+{
+  "id": "gemini",
+  "version": "1.0.0",
+  "label": "Google Gemini (OpenAI-compatible)",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "help": "The provider's API key."
+}

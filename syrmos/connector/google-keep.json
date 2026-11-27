@@ -1,0 +1,79 @@
+{
+  "id": "google-keep",
+  "version": "1.0.0",
+  "label": "Google Keep",
+  "service": "google-keep",
+  "summary": "Google Keep's notes through its API, for Google Workspace: a service account acting as a user, or a person's consent. Notes listed a page at a time, read, created from the payload's { title, body: { text: { text } } } and deleted; a note's id is notes/<id>.",
+  "parameters": {
+    "note": {
+      "label": "Note",
+      "help": "A note's id, as Keep answers it after notes/",
+      "example": "1a2b3c"
+    },
+    "filter": {
+      "label": "Filter",
+      "help": "By createTime, updateTime, trashTime or trashed",
+      "example": "trashed = false"
+    },
+    "pageSize": {
+      "label": "Page size",
+      "help": "How many a page holds"
+    }
+  },
+  "operations": [
+    {
+      "id": "notes.list",
+      "label": "List notes",
+      "summary": "The notes, a page at a time",
+      "docs": "https://developers.google.com/workspace/keep/api/reference/rest/v1/notes/list",
+      "method": "GET",
+      "path": "/notes",
+      "params": [],
+      "query": ["filter", "pageSize"],
+      "items": "notes",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      }
+    },
+    {
+      "id": "notes.get",
+      "label": "Read a note",
+      "summary": "A note by its id",
+      "docs": "https://developers.google.com/workspace/keep/api/reference/rest/v1/notes/get",
+      "method": "GET",
+      "path": "/notes/{note}",
+      "params": ["note"],
+      "query": [],
+      "patterns": {
+        "note": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "notes.create",
+      "label": "Create a note",
+      "summary": "A note from the payload",
+      "docs": "https://developers.google.com/workspace/keep/api/reference/rest/v1/notes/create",
+      "method": "POST",
+      "path": "/notes",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "notes.delete",
+      "label": "Delete a note",
+      "summary": "A note deleted for good",
+      "docs": "https://developers.google.com/workspace/keep/api/reference/rest/v1/notes/delete",
+      "method": "DELETE",
+      "path": "/notes/{note}",
+      "params": ["note"],
+      "query": [],
+      "patterns": {
+        "note": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    }
+  ]
+}

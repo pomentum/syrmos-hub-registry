@@ -1,0 +1,325 @@
+{
+  "cases": [
+    {
+      "name": "the machine's facts",
+      "operation": "facts.read",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "facts"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "name": "plant-pc",
+              "os": "linux",
+              "version": "Debian GNU/Linux 12 (bookworm)",
+              "arch": "arm64",
+              "uptimeSeconds": 86400,
+              "memoryBytes": 8589934592,
+              "memoryFreeBytes": 6442450944,
+              "processors": 4,
+              "rebootRequired": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "name": "plant-pc",
+          "os": "linux",
+          "version": "Debian GNU/Linux 12 (bookworm)",
+          "arch": "arm64",
+          "uptimeSeconds": 86400,
+          "memoryBytes": 8589934592,
+          "memoryFreeBytes": 6442450944,
+          "processors": 4,
+          "rebootRequired": false
+        }
+      }
+    },
+    {
+      "name": "a named disk's use",
+      "operation": "disk.read",
+      "params": {
+        "path": "/var/lib/site-data"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "disk",
+              "path": "/var/lib/site-data"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "path": "/var/lib/site-data",
+              "totalBytes": 64000000000,
+              "freeBytes": 48000000000,
+              "usedBytes": 16000000000,
+              "usedPercent": 25
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "path": "/var/lib/site-data",
+          "totalBytes": 64000000000,
+          "freeBytes": 48000000000,
+          "usedBytes": 16000000000,
+          "usedPercent": 25
+        }
+      }
+    },
+    {
+      "name": "a disk the machine does not give, refused by its policy",
+      "operation": "disk.read",
+      "params": {
+        "path": "/home"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "disk",
+              "path": "/home"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy gives no disk read of /home",
+              "code": "host_read_not_given"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "host_read_not_given"
+      }
+    },
+    {
+      "name": "the temperature of each zone",
+      "operation": "temperature.read",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "temperature"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "zones": [
+                {
+                  "zone": "cpu-thermal",
+                  "celsius": 52.6
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "zones": [
+            {
+              "zone": "cpu-thermal",
+              "celsius": 52.6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a Pi's power health",
+      "operation": "power.read",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "power"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "undervoltage": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "undervoltage": false
+        }
+      }
+    },
+    {
+      "name": "power health where the machine is no Pi",
+      "operation": "power.read",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "power"
+            }
+          },
+          "answer": {
+            "status": 501,
+            "body": {
+              "detail": "This machine has no undervoltage alarm to read",
+              "code": "host_read_not_offered"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "host_read_not_offered"
+      }
+    },
+    {
+      "name": "a named interface",
+      "operation": "network.read",
+      "params": {
+        "interface": "eth0"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "network",
+              "interface": "eth0"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "interface": "eth0",
+              "up": true,
+              "addresses": ["192.0.2.10/24"],
+              "receivedBytes": 1024,
+              "sentBytes": 2048
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "interface": "eth0",
+          "up": true,
+          "addresses": ["192.0.2.10/24"],
+          "receivedBytes": 1024,
+          "sentBytes": 2048
+        }
+      }
+    },
+    {
+      "name": "a named service's state",
+      "operation": "service.read",
+      "params": {
+        "service": "site-collector"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "service",
+              "service": "site-collector"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "service": "site-collector",
+              "state": "running",
+              "since": "2026-11-13T08:00:00Z"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "service": "site-collector",
+          "state": "running",
+          "since": "2026-11-13T08:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "the machine's USB devices, each with what Syrmos can use it as",
+      "operation": "usb.read",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "usb"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "devices": [
+                {
+                  "vendor": "0403",
+                  "product": "6001",
+                  "name": "FT232R USB UART",
+                  "serial": "A10K1ABC",
+                  "location": "1-1.2",
+                  "interfaces": [{ "class": 255, "subClass": 255, "protocol": 255 }],
+                  "system": ["ttyUSB0"],
+                  "uses": ["serial"]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "devices": [
+            {
+              "vendor": "0403",
+              "product": "6001",
+              "name": "FT232R USB UART",
+              "serial": "A10K1ABC",
+              "location": "1-1.2",
+              "interfaces": [{ "class": 255, "subClass": 255, "protocol": 255 }],
+              "system": ["ttyUSB0"],
+              "uses": ["serial"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

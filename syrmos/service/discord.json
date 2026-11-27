@@ -1,0 +1,10 @@
+{
+  "id": "discord",
+  "version": "1.0.0",
+  "label": "Discord",
+  "kind": "http-api",
+  "schemes": ["header"],
+  "destination": "https://discord.com/api/v10",
+  "header": "Authorization",
+  "help": "Bot followed by a space and the bot's token, under Authorization; a pipeline posts with POST /channels/<id>/messages."
+}

@@ -1,0 +1,272 @@
+{
+  "cases": [
+    {
+      "name": "an issue made with a key is found by its label first",
+      "operation": "issues.create",
+      "params": {
+        "key": "k1"
+      },
+      "body": {
+        "fields": {
+          "project": {
+            "key": "OPS"
+          },
+          "summary": "T"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/3/search/jql",
+            "query": {
+              "jql": "project = \"OPS\" AND labels = \"k1\" ORDER BY created ASC",
+              "maxResults": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "issues": [
+                {
+                  "key": "OPS-1"
+                }
+              ],
+              "isLast": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "key": "OPS-1"
+        }
+      }
+    },
+    {
+      "name": "a search goes on by the answer's token, at most 100 a page",
+      "operation": "issues.search",
+      "params": {
+        "jql": "project = OPS"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/3/search/jql",
+            "query": {
+              "jql": "project = OPS",
+              "maxResults": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "issues": [
+                {
+                  "key": "OPS-1"
+                }
+              ],
+              "nextPageToken": "t2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "key": "OPS-1"
+          }
+        ],
+        "next": "t2"
+      }
+    },
+    {
+      "name": "an issue moved by the transition that goes to the status named",
+      "operation": "issues.transition",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": {
+        "to": "done"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/3/issue/OPS-1/transitions"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "transitions": [
+                {
+                  "id": "31",
+                  "name": "Done",
+                  "to": {
+                    "name": "Done"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/3/issue/OPS-1/transitions",
+            "body": {
+              "transition": {
+                "id": "31"
+              }
+            }
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {
+        "status": 204
+      }
+    },
+    {
+      "name": "a comment's text made Atlassian's document",
+      "operation": "issues.comment",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": "Built.",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/3/issue/OPS-1/comment",
+            "body": {
+              "body": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Built."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "an issue assigned to an account",
+      "operation": "issues.assign",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": {
+        "to": "acc-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/rest/api/3/issue/OPS-1/assignee",
+            "body": {
+              "accountId": "acc-1"
+            }
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {
+        "status": 204
+      }
+    },
+    {
+      "name": "the projects, at most 100 a page, ending at the total",
+      "operation": "projects.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/3/project/search",
+            "query": {
+              "maxResults": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "values": [
+                {
+                  "key": "OPS"
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "key": "OPS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a file attached as one part of a multipart form, the XSRF check off as Jira asks",
+      "operation": "issues.attach",
+      "params": {
+        "issue": "OPS-1",
+        "filename": "report.csv"
+      },
+      "body": "a,b\n1,2\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/3/issue/OPS-1/attachments",
+            "headers": {
+              "X-Atlassian-Token": "no-check"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": "10"
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "10"
+          }
+        ]
+      }
+    }
+  ]
+}

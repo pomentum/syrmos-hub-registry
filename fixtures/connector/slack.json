@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "name": "a text posted to a channel, no name resolved into a mention",
+      "operation": "messages.post",
+      "params": {
+        "channel": "C1"
+      },
+      "body": "Deployed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.postMessage",
+            "body": {
+              "channel": "C1",
+              "text": "Deployed",
+              "link_names": false
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "channel": "C1",
+              "ts": "1712.0001"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "ts": "1712.0001",
+          "channel": "C1"
+        }
+      }
+    },
+    {
+      "name": "blocks posted as the payload's own body",
+      "operation": "messages.post",
+      "params": {
+        "channel": "C1"
+      },
+      "body": {
+        "text": "x",
+        "blocks": [
+          {
+            "type": "divider"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.postMessage",
+            "body": {
+              "channel": "C1",
+              "text": "x",
+              "blocks": [
+                {
+                  "type": "divider"
+                }
+              ],
+              "link_names": false
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "channel": "C1",
+              "ts": "1712.0001"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "a reply in a thread, shown in the channel too",
+      "operation": "messages.reply",
+      "params": {
+        "channel": "C1",
+        "thread": "1711.0001",
+        "broadcast": true
+      },
+      "body": "Done",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.postMessage",
+            "body": {
+              "channel": "C1",
+              "thread_ts": "1711.0001",
+              "reply_broadcast": true,
+              "text": "Done",
+              "link_names": false
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "channel": "C1",
+              "ts": "1712.0001"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Slack's \"ok\": false fails the step with its error",
+      "operation": "messages.post",
+      "params": {
+        "channel": "C9"
+      },
+      "body": "x",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.postMessage"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": false,
+              "error": "channel_not_found"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "chat_failed"
+      }
+    },
+    {
+      "name": "an update by the message's ts",
+      "operation": "messages.update",
+      "params": {
+        "channel": "C1",
+        "ts": "1712.0001"
+      },
+      "body": "Fixed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.update",
+            "body": {
+              "channel": "C1",
+              "ts": "1712.0001",
+              "text": "Fixed",
+              "link_names": false
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "channel": "C1",
+              "ts": "1712.0001"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a delete by the message's ts",
+      "operation": "messages.delete",
+      "params": {
+        "channel": "C1",
+        "ts": "1712.0001"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/chat.delete",
+            "body": {
+              "channel": "C1",
+              "ts": "1712.0001"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the channels a page at a time, with the cursor it goes on from",
+      "operation": "channels.list",
+      "params": {
+        "types": "public_channel"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/conversations.list",
+            "query": {
+              "types": "public_channel"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "channels": [
+                {
+                  "id": "C1"
+                }
+              ],
+              "response_metadata": {
+                "next_cursor": "dXNlcjpVMDYx"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "C1"
+          }
+        ],
+        "next": "dXNlcjpVMDYx"
+      }
+    }
+  ]
+}

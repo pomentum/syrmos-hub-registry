@@ -1,0 +1,12 @@
+{
+  "id": "sap-s4hana-v4",
+  "version": "1.0.0",
+  "label": "SAP S/4HANA (OData V4)",
+  "kind": "http-api",
+  "service": "sap-s4hana",
+  "schemes": ["basic", "client-credentials", "none"],
+  "destination": "https://<host>/sap/opu/odata4/<path>",
+  "tokenUrl": "https://<host>/sap/bc/sec/oauth2/token",
+  "csrf": "fetch",
+  "help": "One OData V4 service: the path after /sap/opu/odata4/, its group, repository, service binding and version (sap/api_business_partner/srvd_a2x/sap/businesspartner/0001), its $metadata under it. Sign-in as for V2. Add ?sap-client=<client> where the system hosts several clients."
+}

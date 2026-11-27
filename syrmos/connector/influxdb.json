@@ -1,0 +1,49 @@
+{
+  "id": "influxdb",
+  "version": "1.0.0",
+  "label": "InfluxDB",
+  "service": "influxdb",
+  "summary": "Points written to an InfluxDB 2 bucket as line protocol: the payload is the lines, one point each, with the precision of their timestamps; and the server's health.",
+  "parameters": {
+    "org": {
+      "label": "Organisation",
+      "help": "The organisation's name or id",
+      "example": "acme"
+    },
+    "bucket": {
+      "label": "Bucket",
+      "help": "The bucket the points go into",
+      "example": "pipelines"
+    },
+    "precision": {
+      "label": "Precision",
+      "help": "Of the timestamps: ns (the default), us, ms or s"
+    }
+  },
+  "operations": [
+    {
+      "id": "write",
+      "label": "Write points",
+      "summary": "Write the payload's line protocol into a bucket",
+      "docs": "https://docs.influxdata.com/influxdb/v2/write-data/developer-tools/api/",
+      "method": "POST",
+      "path": "/api/v2/write",
+      "params": [],
+      "query": ["org", "bucket", "precision"],
+      "body": "text",
+      "patterns": {
+        "precision": "^(ns|us|ms|s)$"
+      }
+    },
+    {
+      "id": "health",
+      "label": "Read the server's health",
+      "summary": "Whether the server is ready, and its version",
+      "docs": "https://docs.influxdata.com/influxdb/v2/api/#operation/GetHealth",
+      "method": "GET",
+      "path": "/health",
+      "params": [],
+      "query": []
+    }
+  ]
+}

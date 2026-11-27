@@ -1,0 +1,259 @@
+{
+  "id": "onedrive",
+  "version": "1.0.0",
+  "label": "OneDrive and SharePoint",
+  "service": "graph",
+  "summary": "Files in OneDrive and in SharePoint's document libraries, through Microsoft Graph on its connection (an application's permissions, or a person's consent): a folder's items a page at a time, an item read or found by its path, searched, downloaded and uploaded (up to 250 MB), folders made, items moved, renamed and deleted, sharing links made; and SharePoint sites found with their libraries. A drive is a user's (users/<id>/drive), a site's library (sites/<id>/drive), one by its id (drives/<id>), or the person's own (me/drive) through a consent.",
+  "parameters": {
+    "drive": {
+      "label": "Drive",
+      "help": "users/<id>/drive, sites/<id>/drive, drives/<id>, or me/drive",
+      "example": "sites/contoso.sharepoint.com,1b2c,3d4e/drive"
+    },
+    "item": {
+      "label": "Item",
+      "help": "An item's id, or root",
+      "example": "root"
+    },
+    "parent": {
+      "label": "Folder",
+      "help": "The folder's id, or root",
+      "example": "root"
+    },
+    "path": {
+      "label": "Path",
+      "help": "A path in the drive, its folders joined by /",
+      "example": "Invoices/2026/march.pdf"
+    },
+    "name": {
+      "label": "Name",
+      "help": "The file's name in its folder",
+      "example": "march.pdf"
+    },
+    "q": {
+      "label": "Search",
+      "help": "Words in the items' names and contents"
+    },
+    "site": {
+      "label": "Site",
+      "help": "A SharePoint site's id, from sites.search"
+    },
+    "search": {
+      "label": "Search",
+      "help": "Words of the sites' names"
+    },
+    "$top": {
+      "label": "Page size",
+      "help": "Items a page"
+    },
+    "$select": {
+      "label": "Fields",
+      "help": "The fields the answer holds",
+      "example": "id,name,size,lastModifiedDateTime"
+    },
+    "$orderby": {
+      "label": "Order",
+      "help": "Such as lastModifiedDateTime desc"
+    }
+  },
+  "operations": [
+    {
+      "id": "items.list",
+      "label": "List a folder",
+      "summary": "The items of a folder by its id (root for the drive's top), a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-list-children",
+      "method": "GET",
+      "path": "/{drive}/items/{item}/children",
+      "params": ["drive", "item"],
+      "query": ["$top", "$select", "$orderby"],
+      "slashes": ["drive"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "items.get",
+      "label": "Read an item",
+      "summary": "Read an item's name, size, dates and the rest by its id",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-get",
+      "method": "GET",
+      "path": "/{drive}/items/{item}",
+      "params": ["drive", "item"],
+      "query": ["$select"],
+      "slashes": ["drive"],
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "items.by-path",
+      "label": "Find an item by its path",
+      "summary": "Read an item by its path in the drive",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-get",
+      "method": "GET",
+      "path": "/{drive}/root:/{path}",
+      "params": ["drive", "path"],
+      "query": ["$select"],
+      "slashes": ["drive", "path"],
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "items.search",
+      "label": "Search",
+      "summary": "Find items by words in their names and contents, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-search",
+      "method": "GET",
+      "path": "/{drive}/root/search(q='{q}')",
+      "params": ["drive", "q"],
+      "query": ["$top", "$select"],
+      "slashes": ["drive"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "q": "^[^'/]{1,200}$"
+      }
+    },
+    {
+      "id": "content.download",
+      "label": "Download a file",
+      "summary": "A file's bytes by its id, followed to where SharePoint keeps them",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-get-content",
+      "method": "GET",
+      "path": "/{drive}/items/{item}/content",
+      "params": ["drive", "item"],
+      "query": [],
+      "slashes": ["drive"],
+      "answer": "bytes",
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "content.upload",
+      "label": "Upload a file",
+      "summary": "Write the payload as a file of a name in a folder, up to 250 MB; a file of the name is replaced",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-put-content",
+      "method": "PUT",
+      "path": "/{drive}/items/{parent}:/{name}:/content",
+      "params": ["drive", "parent", "name"],
+      "query": [],
+      "slashes": ["drive"],
+      "body": "bytes",
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "parent": "^(root|[A-Za-z0-9!_-]{1,200})$",
+        "name": "^[^/\\\\:*?\"<>|\\s][^/\\\\:*?\"<>|]{0,250}$"
+      }
+    },
+    {
+      "id": "folders.create",
+      "label": "Make a folder",
+      "summary": "Make the folder the payload names, { name, folder: {} }, in a folder",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-post-children",
+      "method": "POST",
+      "path": "/{drive}/items/{parent}/children",
+      "params": ["drive", "parent"],
+      "query": [],
+      "slashes": ["drive"],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "parent": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "items.update",
+      "label": "Move or rename",
+      "summary": "Change what the payload names: a name, or parentReference to move it",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-update",
+      "method": "PATCH",
+      "path": "/{drive}/items/{item}",
+      "params": ["drive", "item"],
+      "query": [],
+      "slashes": ["drive"],
+      "body": "json",
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "items.delete",
+      "label": "Delete an item",
+      "summary": "Move an item to the drive's recycle bin",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-delete",
+      "method": "DELETE",
+      "path": "/{drive}/items/{item}",
+      "params": ["drive", "item"],
+      "query": [],
+      "slashes": ["drive"],
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "links.create",
+      "label": "Make a sharing link",
+      "summary": "Make a link to an item: the payload is { type: view or edit, scope: organization or anonymous }",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-createlink",
+      "method": "POST",
+      "path": "/{drive}/items/{item}/createLink",
+      "params": ["drive", "item"],
+      "query": [],
+      "slashes": ["drive"],
+      "body": "json",
+      "patterns": {
+        "drive": "^(me/drive|users/[^/\\s]{1,200}/drive|sites/[^/\\s]{1,300}/drive|drives/[A-Za-z0-9!_-]{1,200})$",
+        "item": "^(root|[A-Za-z0-9!_-]{1,200})$"
+      }
+    },
+    {
+      "id": "sites.search",
+      "label": "Find SharePoint sites",
+      "summary": "Find sites by words of their names",
+      "docs": "https://learn.microsoft.com/graph/api/site-search",
+      "method": "GET",
+      "path": "/sites",
+      "params": [],
+      "query": ["search"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      }
+    },
+    {
+      "id": "sites.drives",
+      "label": "List a site's libraries",
+      "summary": "The document libraries of a SharePoint site, each a drive",
+      "docs": "https://learn.microsoft.com/graph/api/drive-list",
+      "method": "GET",
+      "path": "/sites/{site}/drives",
+      "params": ["site"],
+      "query": [],
+      "items": "value",
+      "patterns": {
+        "site": "^[^/\\s]{1,300}$"
+      }
+    }
+  ]
+}

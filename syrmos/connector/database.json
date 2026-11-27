@@ -1,0 +1,77 @@
+{
+  "id": "database",
+  "version": "1.1.0",
+  "label": "Database",
+  "kind": "database",
+  "summary": "A query written in the node against a database connection: one SQL statement, one MongoDB operation or one Redis command, its values bound, run by the cell's connector bridge; the gateway runs only a statement the cell's deployed flows hold.",
+  "parameters": {
+    "statement": {
+      "label": "Statement",
+      "help": "As the operation says: one SQL statement (a write only on a write connection), one MongoDB operation as JSON (collection, operation, filter, document) or one Redis command; $1, $2 (? for MySQL) where its values go. Never taken from the message.",
+      "example": "SELECT id, name FROM customers WHERE email = $1"
+    },
+    "values": {
+      "label": "Values",
+      "help": "The values bound to the placeholders, in order, as a JSON list of strings, numbers, booleans or nulls; msg.params.values gives them per message.",
+      "example": "[\"ada@example.test\"]"
+    },
+    "limit": {
+      "label": "Row limit",
+      "help": "At most this many rows are answered (1,000 unless set, at most 10,000); more are cut and the answer says truncated.",
+      "example": "100"
+    }
+  },
+  "operations": [
+    {
+      "id": "query",
+      "label": "Run a SQL query",
+      "summary": "The node's SQL statement with the values bound, against PostgreSQL or MySQL; the rows read, or those a write returned, as msg.payload.rows",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["statement", "values", "limit"]
+      },
+      "body": "json",
+      "codes": {
+        "403": "database_statement_not_deployed",
+        "422": "database_statement_refused"
+      }
+    },
+    {
+      "id": "document",
+      "label": "Run a MongoDB operation",
+      "summary": "The node's MongoDB operation on one collection, its values put where \"$1\" stands; the document found as msg.payload.rows (none, or one), a write answering no rows",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["statement", "values"]
+      },
+      "body": "json",
+      "codes": {
+        "403": "database_statement_not_deployed",
+        "422": "database_statement_refused"
+      }
+    },
+    {
+      "id": "command",
+      "label": "Run a Redis command",
+      "summary": "The node's Redis command, its values put where $1 stands inside its arguments; Redis's reply as msg.payload.value (null for a key that is not there)",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["statement", "values"]
+      },
+      "body": "json",
+      "codes": {
+        "403": "database_statement_not_deployed",
+        "422": "database_statement_refused"
+      }
+    }
+  ]
+}

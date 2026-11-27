@@ -1,0 +1,302 @@
+{
+  "cases": [
+    {
+      "name": "a work package made with a key is looked for by the key in its subject first, and made with it",
+      "operation": "issues.create",
+      "params": {
+        "project": "demo",
+        "key": "k1"
+      },
+      "body": {
+        "subject": "S"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/demo/work_packages",
+            "query": {
+              "filters": "[{\"subject\":{\"operator\":\"~\",\"values\":[\"[k1]\"]}}]",
+              "pageSize": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_embedded": {
+                "elements": []
+              },
+              "total": 0
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/demo/work_packages",
+            "body": {
+              "subject": "S [k1]"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 5
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a search's pages count by page, at most 100",
+      "operation": "issues.search",
+      "params": {
+        "project": "demo"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/demo/work_packages",
+            "query": {
+              "pageSize": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_embedded": {
+                "elements": [
+                  {
+                    "id": 1
+                  }
+                ]
+              },
+              "total": 1,
+              "pageSize": 100
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "a work package moved to a status by its name, with the lock version it has now",
+      "operation": "issues.transition",
+      "params": {
+        "issue": 5
+      },
+      "body": {
+        "to": "closed"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/statuses"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_embedded": {
+                "elements": [
+                  {
+                    "name": "Closed",
+                    "_links": {
+                      "self": {
+                        "href": "/api/v3/statuses/12"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/work_packages/5"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 5,
+              "lockVersion": 3
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/work_packages/5",
+            "body": {
+              "lockVersion": 3,
+              "_links": {
+                "status": {
+                  "href": "/api/v3/statuses/12"
+                }
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a comment as text",
+      "operation": "issues.comment",
+      "params": {
+        "issue": 5
+      },
+      "body": "hi",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/work_packages/5/activities",
+            "body": {
+              "comment": {
+                "raw": "hi"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a work package assigned to a user, with the lock version it has now",
+      "operation": "issues.assign",
+      "params": {
+        "issue": 5
+      },
+      "body": {
+        "to": "7"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/work_packages/5"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 5,
+              "lockVersion": 3
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/work_packages/5",
+            "body": {
+              "lockVersion": 3,
+              "_links": {
+                "assignee": {
+                  "href": "/api/v3/users/7"
+                }
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the projects",
+      "operation": "projects.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects",
+            "query": {
+              "pageSize": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_embedded": {
+                "elements": []
+              },
+              "total": 0
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": []
+      }
+    },
+    {
+      "name": "a work package that carries the key is found, not made",
+      "operation": "issues.create",
+      "params": {
+        "project": "demo",
+        "key": "k2"
+      },
+      "body": {
+        "subject": "T"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/demo/work_packages"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_embedded": {
+                "elements": [
+                  {
+                    "id": 6,
+                    "subject": "T [k2]"
+                  }
+                ]
+              },
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "id": 6
+        }
+      }
+    }
+  ]
+}

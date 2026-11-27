@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "name": "a batch's figures pushed as text",
+      "operation": "push.replace",
+      "params": {
+        "job": "nightly-import"
+      },
+      "body": "import_rows 1520\nimport_seconds 42.5\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/metrics/job/nightly-import",
+            "body": "import_rows 1520\nimport_seconds 42.5\n"
+          },
+          "answer": {
+            "status": 200
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "a group named by more labels deleted once the job is done",
+      "operation": "delete.grouped",
+      "params": {
+        "job": "nightly-import",
+        "grouping": "instance/cell-1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/metrics/job/nightly-import/instance/cell-1"
+          },
+          "answer": {
+            "status": 202
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "a payload that is not text is refused before anything is sent",
+      "operation": "push.add",
+      "params": {
+        "job": "j"
+      },
+      "body": {
+        "rows": 1
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

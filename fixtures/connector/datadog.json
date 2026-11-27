@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "name": "a series submitted",
+      "operation": "series.submit",
+      "body": {
+        "series": [
+          {
+            "metric": "syrmos.orders.handled",
+            "type": 1,
+            "points": [
+              {
+                "timestamp": 1762819200,
+                "value": 12
+              }
+            ],
+            "tags": ["cell:acme-dev-1"]
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/v2/series",
+            "body": {
+              "series": [
+                {
+                  "metric": "syrmos.orders.handled",
+                  "type": 1,
+                  "points": [
+                    {
+                      "timestamp": 1762819200,
+                      "value": 12
+                    }
+                  ],
+                  "tags": ["cell:acme-dev-1"]
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 202,
+            "body": {
+              "errors": []
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "the key checked",
+      "operation": "key.validate",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/validate"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "valid": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "valid": true
+        }
+      }
+    }
+  ]
+}

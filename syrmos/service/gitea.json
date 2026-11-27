@@ -1,0 +1,10 @@
+{
+  "id": "gitea",
+  "version": "1.0.0",
+  "label": "Gitea or Forgejo",
+  "kind": "http-api",
+  "schemes": ["bearer", "basic"],
+  "destination": "https://<host>/api/v1",
+  "webhook": "gitea",
+  "help": "An access token made under the account's Applications settings."
+}

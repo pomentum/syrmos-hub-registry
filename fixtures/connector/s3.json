@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "name": "an object put as JSON, its ETag answered",
+      "operation": "objects.put",
+      "params": {
+        "key": "r/a.json"
+      },
+      "body": {
+        "ok": true
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/r/a.json",
+            "body": {
+              "ok": true
+            },
+            "headers": {
+              "content-type": "application/json"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "etag": "\"e1\""
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "etag": "e1"
+        }
+      }
+    },
+    {
+      "name": "an object's facts from its head",
+      "operation": "objects.head",
+      "params": {
+        "key": "r/a.csv"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "HEAD",
+            "path": "/r/a.csv"
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "content-length": "3",
+              "etag": "\"e2\""
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "key": "r/a.csv",
+          "size": 3,
+          "etag": "e2"
+        }
+      }
+    },
+    {
+      "name": "a list under a prefix, the connection's own prefix taken off",
+      "operation": "objects.list",
+      "params": {
+        "prefix": "r/"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/",
+            "query": {
+              "prefix": "r/",
+              "max-keys": "1000"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ListBucketResult><Prefix>acme/r/</Prefix><IsTruncated>false</IsTruncated><Contents><Key>acme/r/a.csv</Key><Size>3</Size></Contents></ListBucketResult>"
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "key": "r/a.csv",
+            "size": 3
+          }
+        ]
+      }
+    }
+  ]
+}

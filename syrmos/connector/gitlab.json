@@ -1,0 +1,322 @@
+{
+  "id": "gitlab",
+  "version": "1.1.0",
+  "label": "GitLab",
+  "service": "gitlab",
+  "summary": "GitLab's REST API: projects, merge requests, issues, releases and pipelines; files uploaded to a project.",
+  "operations": [
+    {
+      "id": "repos.list",
+      "label": "List projects",
+      "summary": "List projects",
+      "method": "GET",
+      "path": "/projects",
+      "params": [],
+      "query": ["membership", "search", "owned", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "branches.list",
+      "label": "List branches",
+      "summary": "List branches",
+      "method": "GET",
+      "path": "/projects/{project}/repository/branches",
+      "params": ["project"],
+      "query": ["search", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.list",
+      "label": "List commits",
+      "summary": "List commits",
+      "method": "GET",
+      "path": "/projects/{project}/repository/commits",
+      "params": ["project"],
+      "query": ["ref_name", "path", "since", "until", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.get",
+      "label": "Get a commit",
+      "summary": "Get a commit",
+      "method": "GET",
+      "path": "/projects/{project}/repository/commits/{sha}",
+      "params": ["project", "sha"],
+      "query": []
+    },
+    {
+      "id": "contents.get",
+      "label": "Get a file's contents",
+      "summary": "Get a file's contents",
+      "method": "GET",
+      "path": "/projects/{project}/repository/files/{path}",
+      "params": ["project", "path"],
+      "query": ["ref"],
+      "encoded": ["path"]
+    },
+    {
+      "id": "statuses.create",
+      "label": "Create a commit status",
+      "summary": "Create a commit status",
+      "method": "POST",
+      "path": "/projects/{project}/statuses/{sha}",
+      "params": ["project", "sha"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "pulls.list",
+      "label": "List merge requests",
+      "summary": "List merge requests",
+      "method": "GET",
+      "path": "/projects/{project}/merge_requests",
+      "params": ["project"],
+      "query": ["state", "source_branch", "target_branch", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "pulls.get",
+      "label": "Get a merge request",
+      "summary": "Get a merge request",
+      "method": "GET",
+      "path": "/projects/{project}/merge_requests/{merge_request_iid}",
+      "params": ["project", "merge_request_iid"],
+      "query": []
+    },
+    {
+      "id": "pulls.create",
+      "label": "Create a merge request",
+      "summary": "Create a merge request",
+      "method": "POST",
+      "path": "/projects/{project}/merge_requests",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "issues.list",
+      "label": "List issues",
+      "summary": "List issues",
+      "method": "GET",
+      "path": "/projects/{project}/issues",
+      "params": ["project"],
+      "query": ["state", "labels", "search", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "issues.get",
+      "label": "Get an issue",
+      "summary": "Get an issue",
+      "method": "GET",
+      "path": "/projects/{project}/issues/{issue}",
+      "params": ["project", "issue"],
+      "query": []
+    },
+    {
+      "id": "issues.create",
+      "label": "Create an issue",
+      "summary": "Create an issue",
+      "method": "POST",
+      "path": "/projects/{project}/issues",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-by-key"]
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on an issue",
+      "summary": "Comment on an issue",
+      "method": "POST",
+      "path": "/projects/{project}/issues/{issue}/notes",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["comment-document"]
+    },
+    {
+      "id": "releases.list",
+      "label": "List releases",
+      "summary": "List releases",
+      "method": "GET",
+      "path": "/projects/{project}/releases",
+      "params": ["project"],
+      "query": ["page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "releases.get",
+      "label": "Get a release by its tag",
+      "summary": "Get a release by its tag",
+      "method": "GET",
+      "path": "/projects/{project}/releases/{tag}",
+      "params": ["project", "tag"],
+      "query": []
+    },
+    {
+      "id": "releases.create",
+      "label": "Create a release",
+      "summary": "Create a release",
+      "method": "POST",
+      "path": "/projects/{project}/releases",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "runs.list",
+      "label": "List pipelines",
+      "summary": "List pipelines",
+      "method": "GET",
+      "path": "/projects/{project}/pipelines",
+      "params": ["project"],
+      "query": ["ref", "status", "source", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "runs.get",
+      "label": "Get a pipeline",
+      "summary": "Get a pipeline",
+      "method": "GET",
+      "path": "/projects/{project}/pipelines/{pipeline_id}",
+      "params": ["project", "pipeline_id"],
+      "query": []
+    },
+    {
+      "id": "runs.dispatch",
+      "label": "Run a pipeline for a branch or tag",
+      "summary": "Run a pipeline for a branch or tag",
+      "method": "POST",
+      "path": "/projects/{project}/pipeline",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "helpers": ["follow-run"]
+    },
+    {
+      "id": "runs.jobs",
+      "label": "List a pipeline's jobs",
+      "summary": "List a pipeline's jobs",
+      "method": "GET",
+      "path": "/projects/{project}/pipelines/{pipeline_id}/jobs",
+      "params": ["project", "pipeline_id"],
+      "query": ["scope", "page", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "runs.log",
+      "label": "Get a job's log",
+      "summary": "Get a job's log",
+      "method": "GET",
+      "path": "/projects/{project}/jobs/{job_id}/trace",
+      "params": ["project", "job_id"],
+      "query": [],
+      "answer": "text"
+    },
+    {
+      "id": "artifacts.download",
+      "label": "Download a job's artifacts",
+      "summary": "Download a job's artifacts",
+      "method": "GET",
+      "path": "/projects/{project}/jobs/{job_id}/artifacts",
+      "params": ["project", "job_id"],
+      "query": [],
+      "answer": "bytes"
+    },
+    {
+      "id": "issues.search",
+      "label": "Find a project's issues",
+      "summary": "Find a project's issues",
+      "method": "GET",
+      "path": "/projects/{project}/issues",
+      "params": ["project"],
+      "query": ["search", "state", "labels", "assignee_username", "per_page"],
+      "items": "",
+      "paging": "link",
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "issues.update",
+      "label": "Update an issue",
+      "summary": "Update an issue",
+      "method": "PUT",
+      "path": "/projects/{project}/issues/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "issues.transition",
+      "label": "Close or reopen an issue",
+      "summary": "Close or reopen an issue",
+      "method": "PUT",
+      "path": "/projects/{project}/issues/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["transition"]
+    },
+    {
+      "id": "issues.assign",
+      "label": "Assign an issue",
+      "summary": "Assign an issue",
+      "method": "PUT",
+      "path": "/projects/{project}/issues/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["assign"]
+    },
+    {
+      "id": "worklogs.add",
+      "label": "Log time on an issue",
+      "summary": "Log time on an issue",
+      "method": "POST",
+      "path": "/projects/{project}/issues/{issue}/add_spent_time",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.list",
+      "label": "List the projects the connection is a member of",
+      "summary": "List the projects the connection is a member of",
+      "method": "GET",
+      "path": "/projects",
+      "params": [],
+      "query": ["search", "per_page"],
+      "items": "",
+      "paging": "link",
+      "fixed": {
+        "membership": "true"
+      },
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "uploads.create",
+      "label": "Upload a file",
+      "summary": "Upload the payload as a file of the project, named by params.filename; its answer's markdown links it in an issue",
+      "docs": "https://docs.gitlab.com/api/project_markdown_uploads/",
+      "method": "POST",
+      "path": "/projects/{project}/uploads",
+      "params": ["project"],
+      "query": [],
+      "body": "multipart",
+      "multipart": {
+        "field": "file",
+        "filename": "filename"
+      },
+      "once": true
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "cases": [
+    {
+      "name": "the feeder scanned in grey, its documents in the answer",
+      "operation": "scan",
+      "params": {
+        "source": "feeder",
+        "resolution": "200",
+        "color": "grayscale",
+        "format": "pdf"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "scan",
+              "source": "feeder",
+              "resolution": "200",
+              "color": "grayscale",
+              "format": "pdf"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "documents": [
+                {
+                  "format": "pdf",
+                  "bytes": 12,
+                  "data": "JVBERiBzY2FubmVk"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "documents": [
+            {
+              "format": "pdf",
+              "bytes": 12,
+              "data": "JVBERiBzY2FubmVk"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the glass with every setting left as it is",
+      "operation": "scan",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "scan"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "documents": [
+                {
+                  "format": "pdf",
+                  "bytes": 4,
+                  "data": "JVBERg=="
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "documents": [
+            {
+              "format": "pdf",
+              "bytes": 4,
+              "data": "JVBERg=="
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an empty feeder, named by its code",
+      "operation": "scan",
+      "params": {
+        "source": "feeder"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "scan",
+              "source": "feeder"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "detail": "escl: the scanner made no document: nothing on its glass or in its feeder",
+              "code": "scanner_no_document"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "scanner_no_document"
+      }
+    },
+    {
+      "name": "a target given to read alone scans nothing, named by its code",
+      "operation": "scan",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "scan"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy gives scanner target desk its status alone",
+              "code": "scanner_target_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "scanner_target_not_allowed"
+      }
+    },
+    {
+      "name": "the scanner's state",
+      "operation": "scanner.status",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "status"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "state": "Idle",
+              "adf": "ScannerAdfLoaded"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "state": "Idle",
+          "adf": "ScannerAdfLoaded"
+        }
+      }
+    }
+  ]
+}

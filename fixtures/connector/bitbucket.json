@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "name": "pull requests a page at a time by the answer's next address",
+      "operation": "pulls.list",
+      "params": {
+        "workspace": "acme",
+        "repo": "orders",
+        "state": "OPEN"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repositories/acme/orders/pullrequests",
+            "query": {
+              "state": "OPEN"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "values": [
+                {
+                  "id": 1
+                }
+              ],
+              "next": "https://api.bitbucket.org/2.0/repositories/acme/orders/pullrequests?page=2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 1
+          }
+        ],
+        "next": "http://127.0.0.1:1882/c/conn/repositories/acme/orders/pullrequests?page=2"
+      }
+    },
+    {
+      "name": "a comment as text",
+      "operation": "pulls.comment",
+      "params": {
+        "workspace": "acme",
+        "repo": "orders",
+        "pull": 1
+      },
+      "body": "Built.",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repositories/acme/orders/pullrequests/1/comments",
+            "body": {
+              "content": {
+                "raw": "Built."
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 9
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a pipeline run on a branch",
+      "operation": "pipelines.run",
+      "params": {
+        "workspace": "acme",
+        "repo": "orders"
+      },
+      "body": {
+        "target": {
+          "type": "pipeline_ref_target",
+          "ref_type": "branch",
+          "ref_name": "main"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repositories/acme/orders/pipelines",
+            "body": {
+              "target": {
+                "type": "pipeline_ref_target",
+                "ref_type": "branch",
+                "ref_name": "main"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "uuid": "{7f6a2c0e-0000-4000-8000-000000000001}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

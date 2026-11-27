@@ -1,0 +1,72 @@
+{
+  "id": "osc",
+  "version": "1.0.0",
+  "label": "OSC",
+  "kind": "osc",
+  "summary": "Open Sound Control on the spur's own network: messages and bundles sent to the peers the spur's machine lists for an OSC target, by the spur's own agent, never through the platform; what a listed peer sends reaches the pipeline at its webhook.",
+  "parameters": {
+    "address": {
+      "label": "Address",
+      "help": "The OSC address the message goes to, as the receiving program names it",
+      "example": "/mixer/1/fader"
+    },
+    "peer": {
+      "label": "Peer",
+      "help": "An IP address and port the spur's machine lists for this target; its first peer when left empty",
+      "example": "192.0.2.20:10023"
+    }
+  },
+  "operations": [
+    {
+      "id": "message.send",
+      "label": "Send a message",
+      "summary": "One message to an address, its arguments the payload's list: numbers, strings, true, false and null, a float said as {\"float\": 1} and a blob as {\"blob\": \"<base64>\"}",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "send"
+        },
+        "params": ["address", "peer"],
+        "payload": "args"
+      },
+      "body": "json",
+      "codes": {
+        "400": "osc_message_invalid",
+        "403": "osc_target_not_allowed",
+        "409": "osc_not_on_a_spur"
+      },
+      "patterns": {
+        "address": "^/[!-~]{1,254}$",
+        "peer": "^[0-9a-fA-F.:\\[\\]]{3,60}$"
+      }
+    },
+    {
+      "id": "bundle.send",
+      "label": "Send a bundle",
+      "summary": "The payload's messages, a list of {\"address\", \"args\"}, in one bundle to be acted on together",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "bundle"
+        },
+        "params": ["peer"],
+        "payload": "messages"
+      },
+      "body": "json",
+      "codes": {
+        "400": "osc_message_invalid",
+        "403": "osc_target_not_allowed",
+        "409": "osc_not_on_a_spur"
+      },
+      "patterns": {
+        "peer": "^[0-9a-fA-F.:\\[\\]]{3,60}$"
+      }
+    }
+  ]
+}

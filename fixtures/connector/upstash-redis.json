@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "name": "a key read, its value picked from the answer",
+      "operation": "keys.get",
+      "params": {
+        "key": "customer:7"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/get/customer:7"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "result": "Ada"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": "Ada"
+      }
+    },
+    {
+      "name": "a key written from the payload as text",
+      "operation": "keys.set",
+      "params": {
+        "key": "note:1"
+      },
+      "body": "hello",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/set/note:1",
+            "body": "hello"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "result": "OK"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": "OK"
+      }
+    }
+  ]
+}

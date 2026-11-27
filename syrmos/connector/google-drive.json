@@ -1,0 +1,157 @@
+{
+  "id": "google-drive",
+  "version": "1.0.0",
+  "label": "Google Drive",
+  "service": "google-drive",
+  "summary": "Google Drive's API: find files by Drive's query, read a file's facts, download its content or export a Google document to a format, make a folder or a file's record, copy, change and delete one. Uploading content is not covered: Google takes it at another address than the API's.",
+  "parameters": {
+    "file": {
+      "label": "File",
+      "help": "The file's id, from a list or its address",
+      "example": "1AbCdEfGhIjKlMnOp"
+    },
+    "q": {
+      "label": "Query",
+      "help": "Drive's query",
+      "example": "name contains 'invoice' and trashed = false"
+    },
+    "fields": {
+      "label": "Fields",
+      "help": "The fields the answer holds",
+      "example": "files(id,name,mimeType)"
+    },
+    "orderBy": {
+      "label": "Order",
+      "help": "Such as modifiedTime desc"
+    },
+    "pageSize": {
+      "label": "Page size",
+      "help": "Files a page, at most 1000"
+    },
+    "mimeType": {
+      "label": "As",
+      "help": "The format a Google document is exported to",
+      "example": "application/pdf"
+    },
+    "supportsAllDrives": {
+      "label": "Shared drives",
+      "help": "true reaches files of shared drives"
+    }
+  },
+  "operations": [
+    {
+      "id": "files.list",
+      "label": "Find files",
+      "summary": "List the files Drive's query finds",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list",
+      "method": "GET",
+      "path": "/files",
+      "params": [],
+      "query": ["q", "fields", "orderBy", "pageSize", "supportsAllDrives"],
+      "items": "files",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      }
+    },
+    {
+      "id": "files.get",
+      "label": "Read a file's facts",
+      "summary": "Read a file's name, type, size and the rest by its id",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/get",
+      "method": "GET",
+      "path": "/files/{file}",
+      "params": ["file"],
+      "query": ["fields", "supportsAllDrives"],
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.download",
+      "label": "Download a file",
+      "summary": "Download a file's content, as bytes",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/get",
+      "method": "GET",
+      "path": "/files/{file}",
+      "params": ["file"],
+      "query": ["supportsAllDrives"],
+      "fixed": {
+        "alt": "media"
+      },
+      "answer": "bytes",
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.export",
+      "label": "Export a document",
+      "summary": "Export a Google document, sheet or slides to a format (params.mimeType), as bytes",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/export",
+      "method": "GET",
+      "path": "/files/{file}/export",
+      "params": ["file"],
+      "query": ["mimeType"],
+      "answer": "bytes",
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.create",
+      "label": "Make a folder or a record",
+      "summary": "Make a file's record from the payload (name, mimeType, parents); a folder is mimeType application/vnd.google-apps.folder",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/create",
+      "method": "POST",
+      "path": "/files",
+      "params": [],
+      "query": ["fields", "supportsAllDrives"],
+      "once": true,
+      "body": "json"
+    },
+    {
+      "id": "files.copy",
+      "label": "Copy a file",
+      "summary": "Copy a file, the payload naming the copy and where it goes",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/copy",
+      "method": "POST",
+      "path": "/files/{file}/copy",
+      "params": ["file"],
+      "query": ["fields", "supportsAllDrives"],
+      "once": true,
+      "body": "json",
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.update",
+      "label": "Change a file's facts",
+      "summary": "Change the facts the payload names (a name, a description)",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update",
+      "method": "PATCH",
+      "path": "/files/{file}",
+      "params": ["file"],
+      "query": ["fields", "supportsAllDrives"],
+      "body": "json",
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.delete",
+      "label": "Delete a file",
+      "summary": "Delete a file for good; trashing it is files.update with trashed true",
+      "docs": "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/delete",
+      "method": "DELETE",
+      "path": "/files/{file}",
+      "params": ["file"],
+      "query": ["supportsAllDrives"],
+      "patterns": {
+        "file": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    }
+  ]
+}

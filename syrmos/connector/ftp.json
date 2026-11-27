@@ -1,0 +1,167 @@
+{
+  "id": "ftp",
+  "version": "1.0.0",
+  "label": "FTP files",
+  "kind": "ftp",
+  "summary": "Files of an FTP connection's folder: FTPS verified, plain FTP only to a server inside the platform, the data channel opened by EPSV at the control connection's own host; list, stat, get, put through a temporary name, move, delete and mkdir, at most 10 MB a call. The same requests and answers as sftp@1.0.0.",
+  "operations": [
+    {
+      "id": "files.list",
+      "label": "List a folder",
+      "summary": "The entries of a folder (params.path, empty for the connection's folder; params.after goes on)",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "list"
+        },
+        "params": ["path", "after"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      }
+    },
+    {
+      "id": "files.stat",
+      "label": "Read a file's facts",
+      "summary": "A file's or folder's size, time and kind",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "stat"
+        },
+        "params": ["path"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      }
+    },
+    {
+      "id": "files.get",
+      "label": "Get a file",
+      "summary": "A file's content, as text or base64 (params.encoding)",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "get"
+        },
+        "params": ["path", "encoding"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      }
+    },
+    {
+      "id": "files.put",
+      "label": "Put a file",
+      "summary": "Write the payload as a file, text or base64 (params.encoding); written under a temporary name, then renamed",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "put"
+        },
+        "params": ["path", "encoding"],
+        "payload": "content"
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      }
+    },
+    {
+      "id": "files.move",
+      "label": "Move a file",
+      "summary": "Move or rename a file (params.path to params.to), never tried again",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "move"
+        },
+        "params": ["path", "to"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$",
+        "to": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      },
+      "once": true
+    },
+    {
+      "id": "files.delete",
+      "label": "Delete a file",
+      "summary": "Delete a file, never tried again",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "delete"
+        },
+        "params": ["path"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      },
+      "once": true
+    },
+    {
+      "id": "files.mkdir",
+      "label": "Make a folder",
+      "summary": "Make a folder",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "mkdir"
+        },
+        "params": ["path"]
+      },
+      "body": "json",
+      "codes": {
+        "404": "ftp_not_found"
+      },
+      "patterns": {
+        "path": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\u0000]{0,1024}$"
+      }
+    }
+  ]
+}

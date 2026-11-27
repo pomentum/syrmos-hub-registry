@@ -1,0 +1,64 @@
+{
+  "id": "x",
+  "version": "1.0.0",
+  "label": "X",
+  "service": "x",
+  "summary": "X's API v2 as the person who connected it: post, reply, delete a post, and read who the connection posts as.",
+  "parameters": {
+    "id": {
+      "label": "Post",
+      "help": "The post's id, from the answer that made it"
+    },
+    "reply_to": {
+      "label": "In reply to",
+      "help": "The id of the post this one answers"
+    }
+  },
+  "operations": [
+    {
+      "id": "posts.create",
+      "label": "Post",
+      "summary": "Post the payload's text, or an object (media, a poll)",
+      "docs": "https://docs.x.com/x-api/posts/create-post",
+      "method": "POST",
+      "path": "/tweets",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "reply_to": "reply.in_reply_to_tweet_id"
+        },
+        "payload": "text",
+        "merge": true
+      },
+      "once": true,
+      "patterns": {
+        "reply_to": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "posts.delete",
+      "label": "Delete a post",
+      "summary": "Delete a post the account made",
+      "docs": "https://docs.x.com/x-api/posts/delete-post",
+      "method": "DELETE",
+      "path": "/tweets/{id}",
+      "params": ["id"],
+      "query": [],
+      "once": true,
+      "patterns": {
+        "id": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "users.me",
+      "label": "Who posts",
+      "summary": "The account the connection posts as",
+      "docs": "https://docs.x.com/x-api/users/user-lookup-me",
+      "method": "GET",
+      "path": "/users/me",
+      "params": [],
+      "query": []
+    }
+  ]
+}

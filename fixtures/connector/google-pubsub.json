@@ -1,0 +1,148 @@
+{
+  "cases": [
+    {
+      "name": "a message published to a topic, its id answered",
+      "operation": "topics.publish",
+      "params": {
+        "project": "acme-integration",
+        "topic": "orders"
+      },
+      "body": {
+        "messages": [{ "data": "eyJvcmRlciI6IjQyIn0=", "attributes": { "source": "syrmos" } }]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/acme-integration/topics/orders:publish",
+            "body": {
+              "messages": [{ "data": "eyJvcmRlciI6IjQyIn0=", "attributes": { "source": "syrmos" } }]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messageIds": ["4242"]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "messageIds": ["4242"]
+        }
+      }
+    },
+    {
+      "name": "a subscription pulled, each message with its ackId",
+      "operation": "subscriptions.pull",
+      "params": {
+        "project": "acme-integration",
+        "subscription": "orders-to-syrmos"
+      },
+      "body": {
+        "maxMessages": 10
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/acme-integration/subscriptions/orders-to-syrmos:pull",
+            "body": {
+              "maxMessages": 10
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "receivedMessages": [
+                {
+                  "ackId": "a1",
+                  "message": {
+                    "data": "eyJvcmRlciI6IjQyIn0=",
+                    "messageId": "4242",
+                    "publishTime": "2026-11-12T09:00:00Z"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "receivedMessages": [
+            {
+              "ackId": "a1",
+              "message": { "data": "eyJvcmRlciI6IjQyIn0=", "messageId": "4242", "publishTime": "2026-11-12T09:00:00Z" }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "what was handled acknowledged",
+      "operation": "subscriptions.acknowledge",
+      "params": {
+        "project": "acme-integration",
+        "subscription": "orders-to-syrmos"
+      },
+      "body": {
+        "ackIds": ["a1"]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/acme-integration/subscriptions/orders-to-syrmos:acknowledge",
+            "body": {
+              "ackIds": ["a1"]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {}
+          }
+        }
+      ],
+      "result": {
+        "body": {}
+      }
+    },
+    {
+      "name": "a project's topics, a page and the token of the next",
+      "operation": "topics.list",
+      "params": {
+        "project": "acme-integration"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/acme-integration/topics"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "topics": [{ "name": "projects/acme-integration/topics/orders" }],
+              "nextPageToken": "t2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [{ "name": "projects/acme-integration/topics/orders" }],
+        "next": "t2"
+      }
+    },
+    {
+      "name": "a project id that is not one refused before the call",
+      "operation": "topics.list",
+      "params": {
+        "project": "../other"
+      },
+      "exchanges": [],
+      "error": { "code": "connector_invalid_input" }
+    }
+  ]
+}

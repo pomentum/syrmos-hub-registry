@@ -1,0 +1,250 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a chat by its name, as a reply",
+      "operation": "message.send",
+      "params": {
+        "chat": "team",
+        "replyTo": "241392"
+      },
+      "body": "On my way",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "send",
+              "chat": "team",
+              "replyTo": "241392",
+              "text": "On my way"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "chat": "team",
+              "pendingMessageID": "m1694783291234567"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "chat": "team",
+          "pendingMessageID": "m1694783291234567"
+        }
+      }
+    },
+    {
+      "name": "a chat's newest messages listed",
+      "operation": "messages.list",
+      "params": {
+        "chat": "team"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "list",
+              "chat": "team"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "chat": "team",
+              "messages": [
+                {
+                  "id": "241392",
+                  "chat": "team",
+                  "sender": "Ada",
+                  "fromMe": false,
+                  "text": "The fix is deployed. Can you check?",
+                  "type": "TEXT",
+                  "at": "2026-11-19T10:04:29.621Z"
+                }
+              ],
+              "hasMore": true,
+              "olderCursor": "1725489123456|c29tZUltc2dQYWdl",
+              "newerCursor": "1725489123999|c29tZUltc2dQYWdl"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "chat": "team",
+          "messages": [
+            {
+              "id": "241392",
+              "chat": "team",
+              "sender": "Ada",
+              "fromMe": false,
+              "text": "The fix is deployed. Can you check?",
+              "type": "TEXT",
+              "at": "2026-11-19T10:04:29.621Z"
+            }
+          ],
+          "hasMore": true,
+          "olderCursor": "1725489123456|c29tZUltc2dQYWdl",
+          "newerCursor": "1725489123999|c29tZUltc2dQYWdl"
+        }
+      }
+    },
+    {
+      "name": "older messages from a cursor",
+      "operation": "messages.list",
+      "params": {
+        "chat": "team",
+        "cursor": "1725489123456|c29tZUltc2dQYWdl",
+        "direction": "before"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "list",
+              "chat": "team",
+              "cursor": "1725489123456|c29tZUltc2dQYWdl",
+              "direction": "before"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "chat": "team",
+              "messages": [],
+              "hasMore": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "chat": "team",
+          "messages": [],
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "name": "words searched in every chat the machine gives",
+      "operation": "messages.search",
+      "params": {
+        "query": "invoice"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "search",
+              "query": "invoice"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messages": [
+                {
+                  "id": "88",
+                  "chat": "orders",
+                  "sender": "Bob",
+                  "fromMe": false,
+                  "text": "The invoice is attached",
+                  "type": "FILE",
+                  "at": "2026-11-18T08:00:00Z",
+                  "attachments": 1
+                }
+              ],
+              "hasMore": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "messages": [
+            {
+              "id": "88",
+              "chat": "orders",
+              "sender": "Bob",
+              "fromMe": false,
+              "text": "The invoice is attached",
+              "type": "FILE",
+              "at": "2026-11-18T08:00:00Z",
+              "attachments": 1
+            }
+          ],
+          "hasMore": false
+        }
+      }
+    },
+    {
+      "name": "a chat the machine does not give refused",
+      "operation": "message.send",
+      "params": {
+        "chat": "family"
+      },
+      "body": "Hello",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "send",
+              "chat": "family",
+              "text": "Hello"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy gives no chat family of Beeper target inbox",
+              "code": "beeper_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "beeper_not_allowed"
+      }
+    },
+    {
+      "name": "Beeper with its remote access on is not called",
+      "operation": "messages.list",
+      "params": {
+        "chat": "team"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "list",
+              "chat": "team"
+            }
+          },
+          "answer": {
+            "status": 409,
+            "body": {
+              "detail": "Beeper's remote access is on, so its API listens beyond this machine: the spur calls it only while it is off",
+              "code": "beeper_remote_access_on"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "beeper_remote_access_on"
+      }
+    }
+  ]
+}

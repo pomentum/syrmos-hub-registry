@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "name": "a page's content, a page and the cursor of the next",
+      "operation": "blocks.children",
+      "params": {
+        "block": "0123456789abcdef0123456789abcdef",
+        "page_size": 50
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/blocks/0123456789abcdef0123456789abcdef/children",
+            "query": {
+              "page_size": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "results": [
+                {
+                  "id": "b1",
+                  "type": "paragraph"
+                }
+              ],
+              "has_more": true,
+              "next_cursor": "c2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "b1",
+            "type": "paragraph"
+          }
+        ],
+        "next": "c2"
+      }
+    },
+    {
+      "name": "a page made under a page",
+      "operation": "pages.create",
+      "body": {
+        "parent": {
+          "page_id": "0123456789abcdef0123456789abcdef"
+        },
+        "properties": {
+          "title": [
+            {
+              "text": {
+                "content": "Standup"
+              }
+            }
+          ]
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/pages",
+            "body": {
+              "parent": {
+                "page_id": "0123456789abcdef0123456789abcdef"
+              },
+              "properties": {
+                "title": [
+                  {
+                    "text": {
+                      "content": "Standup"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "object": "page",
+              "id": "p2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "p2"
+        }
+      }
+    },
+    {
+      "name": "a page id that is not one is refused before anything is sent",
+      "operation": "pages.get",
+      "params": {
+        "page": "../users"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

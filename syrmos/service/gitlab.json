@@ -1,0 +1,10 @@
+{
+  "id": "gitlab",
+  "version": "1.0.0",
+  "label": "GitLab",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://gitlab.com/api/v4",
+  "webhook": "gitlab",
+  "help": "A personal, project or group access token. A GitLab of your own: https://<host>/api/v4 under Advanced."
+}

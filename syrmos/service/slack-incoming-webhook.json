@@ -1,0 +1,9 @@
+{
+  "id": "slack-incoming-webhook",
+  "version": "1.0.0",
+  "label": "Slack incoming webhook",
+  "kind": "http-api",
+  "schemes": ["path"],
+  "destination": "https://hooks.slack.com/services/{secret}",
+  "help": "The part of the webhook's address after /services/ as the secret (T…/B…/…); a pipeline posts its message to the connection."
+}

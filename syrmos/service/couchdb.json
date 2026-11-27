@@ -1,0 +1,9 @@
+{
+  "id": "couchdb",
+  "version": "1.0.0",
+  "label": "CouchDB",
+  "kind": "http-api",
+  "schemes": ["basic"],
+  "destination": "https://<host>:5984",
+  "help": "A user and its password, of a user the databases the pipelines use admit as a member. On a private address, a platform operator binds it inside."
+}

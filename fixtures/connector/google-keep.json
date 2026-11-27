@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "notes, a page and the token of the next",
+      "operation": "notes.list",
+      "params": {
+        "filter": "trashed = false"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/notes",
+            "query": {
+              "filter": "trashed = false"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "notes": [
+                {
+                  "name": "notes/n1",
+                  "title": "Groceries"
+                }
+              ],
+              "nextPageToken": "t2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "name": "notes/n1"
+          }
+        ],
+        "next": "t2"
+      }
+    },
+    {
+      "name": "a note created",
+      "operation": "notes.create",
+      "body": {
+        "title": "Standup",
+        "body": {
+          "text": {
+            "text": "Done: the import."
+          }
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/notes",
+            "body": {
+              "title": "Standup",
+              "body": {
+                "text": {
+                  "text": "Done: the import."
+                }
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "name": "notes/n2",
+              "title": "Standup"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "name": "notes/n2"
+        }
+      }
+    }
+  ]
+}

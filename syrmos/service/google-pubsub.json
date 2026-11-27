@@ -1,0 +1,11 @@
+{
+  "id": "google-pubsub",
+  "version": "1.0.0",
+  "label": "Google Cloud Pub/Sub",
+  "kind": "http-api",
+  "schemes": ["google-service-account"],
+  "destination": "https://pubsub.googleapis.com/v1",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "scope": "https://www.googleapis.com/auth/pubsub",
+  "help": "A service account's key file from Google Cloud's console, the account granted Pub/Sub's Publisher or Subscriber role on the topics and subscriptions the pipelines use."
+}

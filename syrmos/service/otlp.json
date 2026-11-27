@@ -1,0 +1,10 @@
+{
+  "id": "otlp",
+  "version": "1.0.0",
+  "label": "OpenTelemetry (OTLP/HTTP)",
+  "kind": "http-api",
+  "schemes": ["bearer", "header"],
+  "destination": "https://<host>:4318",
+  "header": "Authorization",
+  "help": "An OpenTelemetry Collector's or a backend's OTLP/HTTP receiver, and the header its key goes in (a vendor's own, or Authorization), or a bearer token."
+}

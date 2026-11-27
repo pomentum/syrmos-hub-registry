@@ -1,0 +1,129 @@
+{
+  "id": "openproject",
+  "version": "1.0.0",
+  "label": "OpenProject",
+  "service": "openproject",
+  "summary": "OpenProject's API (version 3): work packages, statuses and comments.",
+  "operations": [
+    {
+      "id": "issues.create",
+      "label": "Create a work package",
+      "summary": "Create a work package",
+      "method": "POST",
+      "path": "/projects/{project}/work_packages",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-by-key"]
+    },
+    {
+      "id": "issues.get",
+      "label": "Get a work package",
+      "summary": "Get a work package",
+      "method": "GET",
+      "path": "/work_packages/{issue}",
+      "params": ["issue"],
+      "query": []
+    },
+    {
+      "id": "issues.search",
+      "label": "Find a project's work packages",
+      "summary": "Find a project's work packages",
+      "method": "GET",
+      "path": "/projects/{project}/work_packages",
+      "params": ["project"],
+      "query": ["filters", "sortBy", "pageSize", "offset"],
+      "items": "_embedded.elements",
+      "paging": "offset",
+      "offset": {
+        "param": "offset",
+        "by": "pages",
+        "first": 1,
+        "size": "pageSize"
+      },
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "issues.update",
+      "label": "Update a work package",
+      "summary": "Update a work package",
+      "method": "PATCH",
+      "path": "/work_packages/{issue}",
+      "params": ["issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "issues.transition",
+      "label": "Move a work package to a status",
+      "summary": "Move a work package to a status",
+      "method": "PATCH",
+      "path": "/work_packages/{issue}",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["transition"]
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on a work package",
+      "summary": "Comment on a work package",
+      "method": "POST",
+      "path": "/work_packages/{issue}/activities",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["comment-document"]
+    },
+    {
+      "id": "issues.assign",
+      "label": "Assign a work package",
+      "summary": "Assign a work package",
+      "method": "PATCH",
+      "path": "/work_packages/{issue}",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["assign"]
+    },
+    {
+      "id": "worklogs.add",
+      "label": "Log time",
+      "summary": "Log time",
+      "method": "POST",
+      "path": "/time_entries",
+      "params": [],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.list",
+      "label": "List projects",
+      "summary": "List projects",
+      "method": "GET",
+      "path": "/projects",
+      "params": [],
+      "query": ["filters", "pageSize", "offset"],
+      "items": "_embedded.elements",
+      "paging": "offset",
+      "offset": {
+        "param": "offset",
+        "by": "pages",
+        "first": 1,
+        "size": "pageSize"
+      },
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "statuses.list",
+      "label": "List statuses",
+      "summary": "List statuses",
+      "method": "GET",
+      "path": "/statuses",
+      "params": [],
+      "query": [],
+      "items": "_embedded.elements",
+      "internal": true
+    }
+  ]
+}

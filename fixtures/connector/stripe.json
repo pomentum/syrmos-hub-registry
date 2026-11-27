@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "name": "a customer made from the payload, sent as a form with nested fields in brackets",
+      "operation": "customers.create",
+      "body": {
+        "email": "ada@example.com",
+        "metadata": {
+          "order": 7
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/customers",
+            "body": "email=ada%40example.com&metadata%5Border%5D=7",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "cus_1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "cus_1"
+        }
+      }
+    },
+    {
+      "name": "a list goes on from its last item while Stripe says there is more",
+      "operation": "customers.list",
+      "params": {
+        "limit": 2
+      },
+      "pages": 2,
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/customers",
+            "query": {
+              "limit": "2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "object": "list",
+              "data": [
+                {
+                  "id": "cus_1"
+                },
+                {
+                  "id": "cus_2"
+                }
+              ],
+              "has_more": true
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/customers",
+            "query": {
+              "limit": "2",
+              "starting_after": "cus_2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "object": "list",
+              "data": [
+                {
+                  "id": "cus_3"
+                }
+              ],
+              "has_more": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "cus_1"
+          },
+          {
+            "id": "cus_2"
+          },
+          {
+            "id": "cus_3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a list that has more says where it goes on",
+      "operation": "payment-intents.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/payment_intents"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "data": [
+                {
+                  "id": "pi_9"
+                }
+              ],
+              "has_more": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "pi_9"
+          }
+        ],
+        "next": "pi_9"
+      }
+    },
+    {
+      "name": "a refund with the node's idempotency key",
+      "operation": "refunds.create",
+      "body": {
+        "payment_intent": "pi_9",
+        "amount": 500
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/refunds",
+            "body": "payment_intent=pi_9&amount=500",
+            "headers": {
+              "idempotency-key": "run-1/node/1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "re_1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an id that would reach another path is refused before anything is sent",
+      "operation": "customers.get",
+      "params": {
+        "id": "../charges"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

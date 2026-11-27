@@ -1,0 +1,9 @@
+{
+  "id": "pushgateway",
+  "version": "1.0.0",
+  "label": "Prometheus Pushgateway",
+  "kind": "http-api",
+  "schemes": ["basic", "bearer"],
+  "destination": "https://<host>:9091",
+  "help": "The Pushgateway's address and the login or token of the proxy in front of it (its own web configuration's basic login does too). What is pushed stays until it is deleted."
+}

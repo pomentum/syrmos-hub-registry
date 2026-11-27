@@ -1,0 +1,121 @@
+{
+  "id": "firestore",
+  "version": "1.0.0",
+  "label": "Firestore",
+  "service": "firestore",
+  "summary": "Firestore's documents through its REST API: read, made, changed and deleted, and a collection listed a page at a time.",
+  "parameters": {
+    "project": {
+      "label": "Project",
+      "help": "The Google Cloud project's id",
+      "example": "acme-orders"
+    },
+    "database": {
+      "label": "Database",
+      "help": "The database's id; (default) for the project's first",
+      "example": "(default)"
+    },
+    "collection": {
+      "label": "Collection",
+      "help": "A top-level collection's id",
+      "example": "customers"
+    },
+    "document": {
+      "label": "Document",
+      "help": "The document's id in the collection",
+      "example": "ada"
+    },
+    "documentId": {
+      "label": "Document id",
+      "help": "The id a new document is made under; Firestore gives one when it is left out"
+    }
+  },
+  "operations": [
+    {
+      "id": "documents.get",
+      "label": "Read a document",
+      "summary": "Read a document by its id, its fields as Firestore types them",
+      "docs": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/get",
+      "method": "GET",
+      "path": "/projects/{project}/databases/{database}/documents/{collection}/{document}",
+      "params": ["project", "database", "collection", "document"],
+      "query": [],
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,29}$",
+        "database": "^(\\(default\\)|[a-z][a-z0-9-]{3,62})$",
+        "collection": "^[A-Za-z0-9_-]{1,100}$",
+        "document": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "documents.create",
+      "label": "Make a document",
+      "summary": "Make a document in a collection from its fields ({ fields: { name: { stringValue: ... } } })",
+      "docs": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/createDocument",
+      "method": "POST",
+      "path": "/projects/{project}/databases/{database}/documents/{collection}",
+      "params": ["project", "database", "collection"],
+      "query": ["documentId"],
+      "body": "json",
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,29}$",
+        "database": "^(\\(default\\)|[a-z][a-z0-9-]{3,62})$",
+        "collection": "^[A-Za-z0-9_-]{1,100}$"
+      }
+    },
+    {
+      "id": "documents.patch",
+      "label": "Change a document",
+      "summary": "Write a document's fields, making it when it is not there",
+      "docs": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/patch",
+      "method": "PATCH",
+      "path": "/projects/{project}/databases/{database}/documents/{collection}/{document}",
+      "params": ["project", "database", "collection", "document"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,29}$",
+        "database": "^(\\(default\\)|[a-z][a-z0-9-]{3,62})$",
+        "collection": "^[A-Za-z0-9_-]{1,100}$",
+        "document": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "documents.delete",
+      "label": "Delete a document",
+      "summary": "Delete a document by its id",
+      "docs": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/delete",
+      "method": "DELETE",
+      "path": "/projects/{project}/databases/{database}/documents/{collection}/{document}",
+      "params": ["project", "database", "collection", "document"],
+      "query": [],
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,29}$",
+        "database": "^(\\(default\\)|[a-z][a-z0-9-]{3,62})$",
+        "collection": "^[A-Za-z0-9_-]{1,100}$",
+        "document": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "documents.list",
+      "label": "List a collection",
+      "summary": "The documents of a collection, a page at a time",
+      "docs": "https://firebase.google.com/docs/firestore/reference/rest/v1/projects.databases.documents/list",
+      "method": "GET",
+      "path": "/projects/{project}/databases/{database}/documents/{collection}",
+      "params": ["project", "database", "collection"],
+      "query": ["pageSize", "orderBy"],
+      "items": "documents",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,29}$",
+        "database": "^(\\(default\\)|[a-z][a-z0-9-]{3,62})$",
+        "collection": "^[A-Za-z0-9_-]{1,100}$"
+      }
+    }
+  ]
+}

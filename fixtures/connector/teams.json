@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a conversation as a message activity",
+      "operation": "messages.post",
+      "params": {
+        "region": "emea",
+        "conversation": "19:abc@thread.tacv2"
+      },
+      "body": "Deployed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/emea/v3/conversations/19:abc@thread.tacv2/activities",
+            "body": {
+              "type": "message",
+              "text": "Deployed"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "a2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": "a2"
+        }
+      }
+    },
+    {
+      "name": "a reply to an activity, on a service address that carries the tenant",
+      "operation": "messages.reply",
+      "params": {
+        "region": "amer/72f988bf-86f1-41af-91ab-2d7cd011db47",
+        "conversation": "19:abc",
+        "activity": "a1"
+      },
+      "body": "Yes",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/amer/72f988bf-86f1-41af-91ab-2d7cd011db47/v3/conversations/19:abc/activities/a1",
+            "body": {
+              "type": "message",
+              "text": "Yes"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "a2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a card sent as the payload's own activity",
+      "operation": "messages.post",
+      "params": {
+        "region": "teams",
+        "conversation": "19:abc"
+      },
+      "body": {
+        "attachments": [
+          {
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "content": {}
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/teams/v3/conversations/19:abc/activities",
+            "body": {
+              "type": "message",
+              "attachments": [
+                {
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "content": {}
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "a2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an update by the activity's id",
+      "operation": "messages.update",
+      "params": {
+        "region": "emea",
+        "conversation": "19:abc",
+        "activity": "a2"
+      },
+      "body": "Fixed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/emea/v3/conversations/19:abc/activities/a2",
+            "body": {
+              "type": "message",
+              "text": "Fixed"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "a2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a delete by the activity's id",
+      "operation": "messages.delete",
+      "params": {
+        "region": "emea",
+        "conversation": "19:abc",
+        "activity": "a2"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/emea/v3/conversations/19:abc/activities/a2"
+          },
+          "answer": {
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "a region that would leave the service's path is refused before anything is sent",
+      "operation": "messages.post",
+      "params": {
+        "region": "../evil",
+        "conversation": "19:abc"
+      },
+      "body": "x",
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

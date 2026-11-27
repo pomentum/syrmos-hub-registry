@@ -1,0 +1,409 @@
+{
+  "id": "azure-devops",
+  "version": "1.1.0",
+  "label": "Azure DevOps",
+  "service": "azure-devops",
+  "summary": "Azure DevOps: repositories, pipelines and builds, and Azure Boards' work items; a run's artifact downloaded, approvals listed and decided after a review, attachments uploaded.",
+  "query": {
+    "api-version": "7.1"
+  },
+  "operations": [
+    {
+      "id": "repos.list",
+      "label": "List repositories",
+      "summary": "List repositories",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories",
+      "params": ["project"],
+      "query": [],
+      "items": "value"
+    },
+    {
+      "id": "branches.list",
+      "label": "List branches",
+      "summary": "List branches",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/refs",
+      "params": ["project", "repositoryId"],
+      "query": ["filter", "$top"],
+      "items": "value",
+      "paging": "continuation",
+      "fixed": {
+        "filter": "heads/"
+      }
+    },
+    {
+      "id": "commits.list",
+      "label": "List commits",
+      "summary": "List commits",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/commits",
+      "params": ["project", "repositoryId"],
+      "query": [
+        "searchCriteria.itemVersion.version",
+        "searchCriteria.itemPath",
+        "searchCriteria.$top",
+        "searchCriteria.$skip"
+      ],
+      "items": "value"
+    },
+    {
+      "id": "commits.get",
+      "label": "Get a commit",
+      "summary": "Get a commit",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}",
+      "params": ["project", "repositoryId", "commitId"],
+      "query": []
+    },
+    {
+      "id": "contents.get",
+      "label": "Get a file's contents",
+      "summary": "Get a file's contents",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/items",
+      "params": ["project", "repositoryId"],
+      "query": ["path", "versionDescriptor.version", "versionDescriptor.versionType"],
+      "fixed": {
+        "includeContent": "true",
+        "$format": "json"
+      }
+    },
+    {
+      "id": "statuses.create",
+      "label": "Create a commit status",
+      "summary": "Create a commit status",
+      "method": "POST",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/commits/{commitId}/statuses",
+      "params": ["project", "repositoryId", "commitId"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "pulls.list",
+      "label": "List pull requests",
+      "summary": "List pull requests",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/pullrequests",
+      "params": ["project", "repositoryId"],
+      "query": [
+        "searchCriteria.status",
+        "searchCriteria.sourceRefName",
+        "searchCriteria.targetRefName",
+        "$top",
+        "$skip"
+      ],
+      "items": "value"
+    },
+    {
+      "id": "pulls.get",
+      "label": "Get a pull request",
+      "summary": "Get a pull request",
+      "method": "GET",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/pullrequests/{pullRequestId}",
+      "params": ["project", "repositoryId", "pullRequestId"],
+      "query": []
+    },
+    {
+      "id": "pulls.create",
+      "label": "Create a pull request",
+      "summary": "Create a pull request",
+      "method": "POST",
+      "path": "/{project}/_apis/git/repositories/{repositoryId}/pullrequests",
+      "params": ["project", "repositoryId"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "workitems.get",
+      "label": "Get a work item",
+      "summary": "Get a work item",
+      "method": "GET",
+      "path": "/{project}/_apis/wit/workitems/{id}",
+      "params": ["project", "id"],
+      "query": ["$expand", "fields"]
+    },
+    {
+      "id": "workitems.create",
+      "label": "Create a work item",
+      "summary": "Create a work item",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/workitems/${type}",
+      "params": ["project", "type"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "workitems.update",
+      "label": "Update a work item",
+      "summary": "Update a work item",
+      "method": "PATCH",
+      "path": "/{project}/_apis/wit/workitems/{id}",
+      "params": ["project", "id"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["rev-test"]
+    },
+    {
+      "id": "workitems.query",
+      "label": "Query work items with WIQL",
+      "summary": "Query work items with WIQL",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/wiql",
+      "params": ["project"],
+      "query": ["$top"],
+      "body": "json"
+    },
+    {
+      "id": "pipelines.list",
+      "label": "List pipelines",
+      "summary": "List pipelines",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines",
+      "params": ["project"],
+      "query": [],
+      "items": "value",
+      "paging": "continuation"
+    },
+    {
+      "id": "builds.list",
+      "label": "List builds",
+      "summary": "List builds",
+      "method": "GET",
+      "path": "/{project}/_apis/build/builds",
+      "params": ["project"],
+      "query": ["definitions", "branchName", "statusFilter", "resultFilter", "$top"],
+      "items": "value",
+      "paging": "continuation"
+    },
+    {
+      "id": "runs.list",
+      "label": "List a pipeline's runs",
+      "summary": "List a pipeline's runs",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs",
+      "params": ["project", "pipelineId"],
+      "query": [],
+      "items": "value"
+    },
+    {
+      "id": "runs.get",
+      "label": "Get a pipeline's run",
+      "summary": "Get a pipeline's run",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs/{runId}",
+      "params": ["project", "pipelineId", "runId"],
+      "query": []
+    },
+    {
+      "id": "runs.dispatch",
+      "label": "Run a pipeline",
+      "summary": "Run a pipeline",
+      "method": "POST",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs",
+      "params": ["project", "pipelineId"],
+      "query": [],
+      "body": "json",
+      "helpers": ["follow-run"]
+    },
+    {
+      "id": "runs.logs",
+      "label": "List a run's logs",
+      "summary": "List a run's logs",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs/{runId}/logs",
+      "params": ["project", "pipelineId", "runId"],
+      "query": [],
+      "items": "logs"
+    },
+    {
+      "id": "runs.log",
+      "label": "Get one log of a run",
+      "summary": "Get one log of a run",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs/{runId}/logs/{logId}",
+      "params": ["project", "pipelineId", "runId", "logId"],
+      "query": [],
+      "answer": "text",
+      "signed": "signedContent.url",
+      "fixed": {
+        "$expand": "signedContent"
+      }
+    },
+    {
+      "id": "artifacts.list",
+      "label": "List a build's artifacts",
+      "summary": "List a build's artifacts",
+      "method": "GET",
+      "path": "/{project}/_apis/build/builds/{buildId}/artifacts",
+      "params": ["project", "buildId"],
+      "query": [],
+      "items": "value"
+    },
+    {
+      "id": "issues.create",
+      "label": "Create a work item",
+      "summary": "Create a work item",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/workitems/${type}",
+      "params": ["project", "type"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["find-by-key"]
+    },
+    {
+      "id": "issues.get",
+      "label": "Get a work item",
+      "summary": "Get a work item",
+      "method": "GET",
+      "path": "/{project}/_apis/wit/workitems/{issue}",
+      "params": ["project", "issue"],
+      "query": ["$expand", "fields"]
+    },
+    {
+      "id": "issues.search",
+      "label": "Find work items with WIQL",
+      "summary": "Find work items with WIQL",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/wiql",
+      "params": ["project"],
+      "query": ["$top"],
+      "body": "json",
+      "helpers": ["batch-read"]
+    },
+    {
+      "id": "issues.update",
+      "label": "Update a work item",
+      "summary": "Update a work item",
+      "method": "PATCH",
+      "path": "/{project}/_apis/wit/workitems/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["rev-test"]
+    },
+    {
+      "id": "issues.transition",
+      "label": "Move a work item to a state",
+      "summary": "Move a work item to a state",
+      "method": "PATCH",
+      "path": "/{project}/_apis/wit/workitems/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["transition"]
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on a work item",
+      "summary": "Comment on a work item",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/workItems/{issue}/comments",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json",
+      "fixed": {
+        "api-version": "7.1-preview.4"
+      },
+      "helpers": ["comment-document"]
+    },
+    {
+      "id": "issues.assign",
+      "label": "Assign a work item",
+      "summary": "Assign a work item",
+      "method": "PATCH",
+      "path": "/{project}/_apis/wit/workitems/{issue}",
+      "params": ["project", "issue"],
+      "query": [],
+      "body": "json-patch",
+      "helpers": ["assign"]
+    },
+    {
+      "id": "projects.list",
+      "label": "List projects",
+      "summary": "List projects",
+      "method": "GET",
+      "path": "/_apis/projects",
+      "params": [],
+      "query": ["$top"],
+      "items": "value",
+      "paging": "continuation",
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "workitems.batch",
+      "label": "Read work items by their ids",
+      "summary": "Read work items by their ids",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/workitemsbatch",
+      "params": ["project"],
+      "query": [],
+      "body": "json",
+      "items": "value",
+      "internal": true
+    },
+    {
+      "id": "artifacts.download",
+      "label": "Download a run's artifact",
+      "summary": "An artifact of a pipeline run by its name, fetched from the signed address its answer names",
+      "docs": "https://learn.microsoft.com/rest/api/azure/devops/pipelines/artifacts/get",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/{pipelineId}/runs/{runId}/artifacts",
+      "params": ["project", "pipelineId", "runId"],
+      "query": ["artifactName"],
+      "fixed": {
+        "$expand": "signedContent"
+      },
+      "signed": "signedContent.url",
+      "answer": "bytes",
+      "patterns": {
+        "pipelineId": "^[0-9]{1,10}$",
+        "runId": "^[0-9]{1,10}$"
+      }
+    },
+    {
+      "id": "approvals.list",
+      "label": "List pending approvals",
+      "summary": "The approvals that wait, a page at a time",
+      "docs": "https://learn.microsoft.com/rest/api/azure/devops/approvalsandchecks/approvals/query",
+      "method": "GET",
+      "path": "/{project}/_apis/pipelines/approvals",
+      "params": ["project"],
+      "query": ["state", "$top"],
+      "fixed": {
+        "api-version": "7.1-preview.1"
+      },
+      "items": "value",
+      "paging": "continuation"
+    },
+    {
+      "id": "approvals.update",
+      "label": "Approve or reject approvals",
+      "summary": "After a syrmos review: the payload is a list of { approvalId, status, comment }",
+      "docs": "https://learn.microsoft.com/rest/api/azure/devops/approvalsandchecks/approvals/update",
+      "method": "PATCH",
+      "path": "/{project}/_apis/pipelines/approvals",
+      "params": ["project"],
+      "query": [],
+      "fixed": {
+        "api-version": "7.1-preview.1"
+      },
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "attachments.upload",
+      "label": "Upload an attachment",
+      "summary": "Upload the payload as a work item attachment named params.fileName; link it with a work item update",
+      "docs": "https://learn.microsoft.com/rest/api/azure/devops/wit/attachments/create",
+      "method": "POST",
+      "path": "/{project}/_apis/wit/attachments",
+      "params": ["project"],
+      "query": ["fileName"],
+      "body": "bytes",
+      "once": true
+    }
+  ]
+}

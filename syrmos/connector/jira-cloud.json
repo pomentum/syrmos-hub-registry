@@ -1,0 +1,151 @@
+{
+  "id": "jira-cloud",
+  "version": "1.1.0",
+  "label": "Jira Cloud",
+  "service": "jira-cloud",
+  "summary": "Jira Cloud's REST API (version 3): issues, transitions, comments and worklogs; files attached to an issue.",
+  "operations": [
+    {
+      "id": "issues.create",
+      "label": "Create an issue",
+      "summary": "Create an issue",
+      "method": "POST",
+      "path": "/rest/api/3/issue",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-by-key"]
+    },
+    {
+      "id": "issues.get",
+      "label": "Get an issue",
+      "summary": "Get an issue",
+      "method": "GET",
+      "path": "/rest/api/3/issue/{issue}",
+      "params": ["issue"],
+      "query": ["fields", "expand"]
+    },
+    {
+      "id": "issues.search",
+      "label": "Find issues with JQL",
+      "summary": "Find issues with JQL",
+      "docs": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/",
+      "method": "GET",
+      "path": "/rest/api/3/search/jql",
+      "params": [],
+      "query": ["jql", "fields", "maxResults", "expand"],
+      "items": "issues",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "nextPageToken"
+      },
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "issues.update",
+      "label": "Update an issue's fields",
+      "summary": "Update an issue's fields",
+      "method": "PUT",
+      "path": "/rest/api/3/issue/{issue}",
+      "params": ["issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "issues.transition",
+      "label": "Move an issue to a status",
+      "summary": "Move an issue to a status",
+      "method": "POST",
+      "path": "/rest/api/3/issue/{issue}/transitions",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["transition"]
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on an issue",
+      "summary": "Comment on an issue",
+      "method": "POST",
+      "path": "/rest/api/3/issue/{issue}/comment",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["comment-document"]
+    },
+    {
+      "id": "issues.assign",
+      "label": "Assign an issue",
+      "summary": "Assign an issue",
+      "method": "PUT",
+      "path": "/rest/api/3/issue/{issue}/assignee",
+      "params": ["issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["assign"]
+    },
+    {
+      "id": "worklogs.add",
+      "label": "Log time on an issue",
+      "summary": "Log time on an issue",
+      "method": "POST",
+      "path": "/rest/api/3/issue/{issue}/worklog",
+      "params": ["issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.list",
+      "label": "List projects",
+      "summary": "List projects",
+      "method": "GET",
+      "path": "/rest/api/3/project/search",
+      "params": [],
+      "query": ["query", "maxResults", "startAt"],
+      "items": "values",
+      "paging": "offset",
+      "offset": {
+        "param": "startAt",
+        "by": "items",
+        "first": 0,
+        "size": "maxResults"
+      },
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "transitions.list",
+      "label": "List an issue's transitions",
+      "summary": "List an issue's transitions",
+      "method": "GET",
+      "path": "/rest/api/3/issue/{issue}/transitions",
+      "params": ["issue"],
+      "query": [],
+      "internal": true
+    },
+    {
+      "id": "issues.attach",
+      "label": "Attach a file",
+      "summary": "Attach the payload as a file of an issue, named by params.filename",
+      "docs": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-attachments/",
+      "method": "POST",
+      "path": "/rest/api/3/issue/{issue}/attachments",
+      "params": ["issue"],
+      "query": [],
+      "body": "multipart",
+      "multipart": {
+        "field": "file",
+        "filename": "filename"
+      },
+      "headers": {
+        "fixed": {
+          "X-Atlassian-Token": "no-check"
+        }
+      },
+      "once": true,
+      "patterns": {
+        "issue": "^[A-Za-z0-9_-]{1,40}$"
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "name": "a folder's entries from a PROPFIND at depth 1, the folder itself left out",
+      "operation": "files.list",
+      "params": {
+        "path": "Reports"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "/Reports",
+            "headers": {
+              "Depth": "1"
+            }
+          },
+          "answer": {
+            "status": 207,
+            "text": "<?xml version=\"1.0\"?><d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/remote.php/dav/files/acme/Reports/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/remote.php/dav/files/acme/Reports/q3%20final.csv</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>42</d:getcontentlength><d:getlastmodified>Mon, 09 Nov 2026 10:00:00 GMT</d:getlastmodified><d:getetag>\"e1\"</d:getetag><d:getcontenttype>text/csv</d:getcontenttype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/remote.php/dav/files/acme/Reports/2025/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>"
+          }
+        }
+      ],
+      "result": {
+        "status": 207,
+        "body": [
+          {
+            "name": "q3 final.csv",
+            "folder": false,
+            "size": 42,
+            "modified": "2026-11-09T10:00:00.000Z",
+            "etag": "e1",
+            "type": "text/csv"
+          },
+          {
+            "name": "2025",
+            "folder": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "the connection's own folder",
+      "operation": "files.list-root",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PROPFIND",
+            "path": "/",
+            "headers": {
+              "Depth": "1"
+            }
+          },
+          "answer": {
+            "status": 207,
+            "text": "<?xml version=\"1.0\"?><d:multistatus xmlns:d=\"DAV:\"><d:response><d:href>/remote.php/dav/files/acme/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/remote.php/dav/files/acme/q3%20final.csv</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>42</d:getcontentlength><d:getlastmodified>Mon, 09 Nov 2026 10:00:00 GMT</d:getlastmodified><d:getetag>\"e1\"</d:getetag><d:getcontenttype>text/csv</d:getcontenttype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/remote.php/dav/files/acme/2025/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>"
+          }
+        }
+      ],
+      "result": {
+        "status": 207
+      }
+    },
+    {
+      "name": "a file written from text",
+      "operation": "files.put",
+      "params": {
+        "path": "Reports/q4.csv"
+      },
+      "body": "a,b\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/Reports/q4.csv",
+            "headers": {
+              "content-type": "text/plain; charset=utf-8"
+            }
+          },
+          "answer": {
+            "status": 201
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a move names its Destination under the folder and never overwrites",
+      "operation": "files.move",
+      "params": {
+        "path": "Reports/q4.csv",
+        "to": "Archive/q4.csv"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "MOVE",
+            "path": "/Reports/q4.csv",
+            "headers": {
+              "Destination": "Archive/q4.csv",
+              "Overwrite": "F"
+            }
+          },
+          "answer": {
+            "status": 201
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a destination that would leave the folder is refused before anything is sent",
+      "operation": "files.copy",
+      "params": {
+        "path": "Reports/q4.csv",
+        "to": "../other/q4.csv"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    },
+    {
+      "name": "a folder made",
+      "operation": "folders.make",
+      "params": {
+        "path": "Archive"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "MKCOL",
+            "path": "/Archive"
+          },
+          "answer": {
+            "status": 201
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    }
+  ]
+}

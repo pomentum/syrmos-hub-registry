@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "name": "a document read by its id",
+      "operation": "documents.get",
+      "params": {
+        "db": "orders",
+        "id": "order-1001"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/orders/order-1001"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "_id": "order-1001",
+              "_rev": "1-a",
+              "total": 12
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "_id": "order-1001",
+          "_rev": "1-a",
+          "total": 12
+        }
+      }
+    },
+    {
+      "name": "the documents a Mango query finds",
+      "operation": "documents.find",
+      "params": {
+        "db": "orders"
+      },
+      "body": {
+        "selector": {
+          "status": "open"
+        },
+        "limit": 10
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/orders/_find",
+            "body": {
+              "selector": {
+                "status": "open"
+              },
+              "limit": 10
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "docs": [
+                {
+                  "_id": "order-1001"
+                }
+              ],
+              "bookmark": "g1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "_id": "order-1001"
+          }
+        ]
+      }
+    }
+  ]
+}

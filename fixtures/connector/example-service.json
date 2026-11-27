@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "records run at once",
+      "operation": "records.run",
+      "body": {
+        "records": [
+          {
+            "text": "hi"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/v1/run",
+            "body": {
+              "records": [
+                {
+                  "text": "hi"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "records": [
+                {
+                  "text": "HI"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "records": [
+            {
+              "text": "HI"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a long job followed to its result",
+      "operation": "jobs.start",
+      "body": {
+        "records": [
+          {
+            "text": "hi"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/v1/jobs"
+          },
+          "answer": {
+            "status": 202,
+            "headers": {
+              "location": "/c/conn/v1/jobs/1",
+              "retry-after": "0"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/v1/jobs/1"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "records": [
+                {
+                  "text": "HI"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 200,
+        "body": {
+          "records": [
+            {
+              "text": "HI"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

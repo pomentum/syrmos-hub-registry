@@ -1,0 +1,655 @@
+{
+  "cases": [
+    {
+      "name": "a list goes on by its continuation token",
+      "operation": "branches.list",
+      "params": {
+        "project": "Ops",
+        "repositoryId": "r1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/Ops/_apis/git/repositories/r1/refs",
+            "query": {
+              "filter": "heads/",
+              "api-version": "7.1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "name": "refs/heads/main"
+                }
+              ]
+            },
+            "headers": {
+              "x-ms-continuationtoken": "c2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "name": "refs/heads/main"
+          }
+        ],
+        "next": "c2"
+      }
+    },
+    {
+      "name": "an active pull request between the same branches is found",
+      "operation": "pulls.create",
+      "params": {
+        "project": "Ops",
+        "repositoryId": "r1"
+      },
+      "body": {
+        "sourceRefName": "refs/heads/f",
+        "targetRefName": "refs/heads/main"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/Ops/_apis/git/repositories/r1/pullrequests",
+            "query": {
+              "searchCriteria.sourceRefName": "refs/heads/f",
+              "searchCriteria.targetRefName": "refs/heads/main",
+              "searchCriteria.status": "active",
+              "api-version": "7.1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "pullRequestId": 9
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "pullRequestId": 9
+        }
+      }
+    },
+    {
+      "name": "a work item of the same type and title is looked for first",
+      "operation": "workitems.create",
+      "params": {
+        "project": "Ops",
+        "type": "Bug"
+      },
+      "body": [
+        {
+          "op": "add",
+          "path": "/fields/System.Title",
+          "value": "Fix"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/wiql",
+            "query": {
+              "$top": "1",
+              "api-version": "7.1"
+            },
+            "body": {
+              "query": "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.WorkItemType] = 'Bug' AND [System.Title] = 'Fix' ORDER BY [System.Id]"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "workItems": []
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/workitems/$Bug",
+            "query": {
+              "api-version": "7.1"
+            },
+            "body": [
+              {
+                "op": "add",
+                "path": "/fields/System.Title",
+                "value": "Fix"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 31
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 31
+        }
+      }
+    },
+    {
+      "name": "an update is tested against the revision it read",
+      "operation": "workitems.update",
+      "params": {
+        "project": "Ops",
+        "id": 31,
+        "rev": "5"
+      },
+      "body": [
+        {
+          "op": "add",
+          "path": "/fields/System.State",
+          "value": "Done"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/Ops/_apis/wit/workitems/31",
+            "body": [
+              {
+                "op": "test",
+                "path": "/rev",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "path": "/fields/System.State",
+                "value": "Done"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 31,
+              "rev": 6
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "rev": 6
+        }
+      }
+    },
+    {
+      "name": "a pipeline run is followed until it completes",
+      "operation": "runs.dispatch",
+      "params": {
+        "project": "Ops",
+        "pipelineId": 4
+      },
+      "body": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/pipelines/4/runs"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 99,
+              "state": "inProgress"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/Ops/_apis/pipelines/4/runs/99"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 99,
+              "state": "completed",
+              "result": "succeeded"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "result": "succeeded"
+        }
+      }
+    },
+    {
+      "name": "a work item made with a key is looked for by its tag first",
+      "operation": "issues.create",
+      "params": {
+        "project": "Ops",
+        "type": "Task",
+        "key": "k1"
+      },
+      "body": [
+        {
+          "op": "add",
+          "path": "/fields/System.Title",
+          "value": "T"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/wiql",
+            "query": {
+              "$top": "1"
+            },
+            "body": {
+              "query": "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.Tags] CONTAINS 'k1' ORDER BY [System.Id]"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "workItems": []
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/workitems/$Task",
+            "body": [
+              {
+                "op": "add",
+                "path": "/fields/System.Title",
+                "value": "T"
+              },
+              {
+                "op": "add",
+                "path": "/fields/System.Tags",
+                "value": "k1"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 40
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 40
+        }
+      }
+    },
+    {
+      "name": "a query's work items are read by their ids in a batch",
+      "operation": "issues.search",
+      "params": {
+        "project": "Ops"
+      },
+      "body": {
+        "query": "SELECT [System.Id] FROM WorkItems"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/wiql",
+            "body": {
+              "query": "SELECT [System.Id] FROM WorkItems"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "workItems": [
+                {
+                  "id": 1
+                },
+                {
+                  "id": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/workitemsbatch",
+            "body": {
+              "ids": [1, 2]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": 1
+                },
+                {
+                  "id": 2
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "an issue's update is tested against its revision",
+      "operation": "issues.update",
+      "params": {
+        "project": "Ops",
+        "issue": 31,
+        "rev": 2
+      },
+      "body": [
+        {
+          "op": "add",
+          "path": "/fields/System.Title",
+          "value": "New"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/Ops/_apis/wit/workitems/31",
+            "body": [
+              {
+                "op": "test",
+                "path": "/rev",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "path": "/fields/System.Title",
+                "value": "New"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 31
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an issue moved to a state by { to }",
+      "operation": "issues.transition",
+      "params": {
+        "project": "Ops",
+        "issue": 31
+      },
+      "body": {
+        "to": "Done"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/Ops/_apis/wit/workitems/31",
+            "body": [
+              {
+                "op": "add",
+                "path": "/fields/System.State",
+                "value": "Done"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 31
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a comment as text, on the preview version the comments take",
+      "operation": "issues.comment",
+      "params": {
+        "project": "Ops",
+        "issue": 31
+      },
+      "body": "hi",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/Ops/_apis/wit/workItems/31/comments",
+            "query": {
+              "api-version": "7.1-preview.4"
+            },
+            "body": {
+              "text": "hi"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an issue assigned by { to }",
+      "operation": "issues.assign",
+      "params": {
+        "project": "Ops",
+        "issue": 31
+      },
+      "body": {
+        "to": "ada@example.com"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/Ops/_apis/wit/workitems/31",
+            "body": [
+              {
+                "op": "add",
+                "path": "/fields/System.AssignedTo",
+                "value": "ada@example.com"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 31
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the projects",
+      "operation": "projects.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/_apis/projects",
+            "query": {
+              "api-version": "7.1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "name": "Ops"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "name": "Ops"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an artifact fetched from the signed address its answer names, with no credential",
+      "operation": "artifacts.download",
+      "params": {
+        "project": "Ops",
+        "pipelineId": 4,
+        "runId": 99,
+        "artifactName": "drop"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/Ops/_apis/pipelines/4/runs/99/artifacts",
+            "query": {
+              "artifactName": "drop",
+              "$expand": "signedContent",
+              "api-version": "7.1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "name": "drop",
+              "signedContent": {
+                "url": "https://artifacts.dev.azure.com/x?sig=abc"
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/~signed",
+            "query": {
+              "url": "https://artifacts.dev.azure.com/x?sig=abc"
+            }
+          },
+          "answer": {
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "approvals that wait, a page at a time, on the approvals' preview version",
+      "operation": "approvals.list",
+      "params": {
+        "project": "Ops",
+        "state": "pending"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/Ops/_apis/pipelines/approvals",
+            "query": {
+              "state": "pending",
+              "api-version": "7.1-preview.1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": "a1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "a1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an approval approved after a review",
+      "operation": "approvals.update",
+      "params": {
+        "project": "Ops"
+      },
+      "body": [
+        {
+          "approvalId": "a1",
+          "status": "approved",
+          "comment": "Reviewed in Syrmos"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/Ops/_apis/pipelines/approvals",
+            "body": [
+              {
+                "approvalId": "a1",
+                "status": "approved",
+                "comment": "Reviewed in Syrmos"
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

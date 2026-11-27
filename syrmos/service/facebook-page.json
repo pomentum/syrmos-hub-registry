@@ -1,0 +1,10 @@
+{
+  "id": "facebook-page",
+  "version": "1.0.0",
+  "label": "Facebook Page",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://graph.facebook.com/v21.0",
+  "webhook": "meta",
+  "help": "A Page access token, long-lived, with pages_manage_posts and pages_read_engagement."
+}

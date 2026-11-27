@@ -1,0 +1,34 @@
+# Every pull request and every push to main: the package folder read with the rules syrmos-hub reads with (the kit's check), so a refusal is
+# found before anything is published. It holds no secret and writes nothing. The kit is installed at an exact version with no install script.
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: The kit, at an exact version, with no install script
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.3.0
+
+      - name: The package folder, with syrmos-hub's own rules
+        run: npx --no-install syrmos-hub-check .
+
+      - name: No published item version is changed or goes back
+        run: node scripts/published-unchanged.mjs

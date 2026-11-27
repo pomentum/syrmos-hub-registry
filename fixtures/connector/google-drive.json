@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "the files a query finds, a page and the token of the next",
+      "operation": "files.list",
+      "params": {
+        "q": "trashed = false"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/files",
+            "query": {
+              "q": "trashed = false"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "files": [
+                {
+                  "id": "f1"
+                }
+              ],
+              "nextPageToken": "x2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "f1"
+          }
+        ],
+        "next": "x2"
+      }
+    },
+    {
+      "name": "a folder made",
+      "operation": "files.create",
+      "body": {
+        "name": "Invoices",
+        "mimeType": "application/vnd.google-apps.folder"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/files",
+            "body": {
+              "name": "Invoices",
+              "mimeType": "application/vnd.google-apps.folder"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "d1",
+              "name": "Invoices"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "d1",
+          "name": "Invoices"
+        }
+      }
+    },
+    {
+      "name": "a file id that leaves its path is refused before anything is sent",
+      "operation": "files.get",
+      "params": {
+        "file": "../about"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

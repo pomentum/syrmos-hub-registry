@@ -1,0 +1,633 @@
+{
+  "id": "github",
+  "version": "1.1.0",
+  "label": "GitHub",
+  "service": "github",
+  "summary": "GitHub's REST API: repositories, pull requests, issues, releases, Actions runs and artifacts, and Projects (an organisation's or a user's): their fields and items; a run's pending deployments approved or rejected after a review.",
+  "accept": "application/vnd.github+json",
+  "operations": [
+    {
+      "id": "branches.list",
+      "label": "List branches",
+      "summary": "List branches",
+      "docs": "https://docs.github.com/rest/reference/repos#list-branches",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/branches",
+      "params": ["owner", "repo"],
+      "query": ["protected", "per_page", "page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.list",
+      "label": "List commits",
+      "summary": "List commits",
+      "docs": "https://docs.github.com/rest/commits/commits#list-commits",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/commits",
+      "params": ["owner", "repo"],
+      "query": ["sha", "path", "author", "since", "until", "per_page", "page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.get",
+      "label": "Get a commit",
+      "summary": "Get a commit",
+      "docs": "https://docs.github.com/rest/commits/commits#get-a-commit",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/commits/{ref}",
+      "params": ["owner", "repo", "ref"],
+      "query": ["page", "per_page"]
+    },
+    {
+      "id": "contents.get",
+      "label": "Get repository content",
+      "summary": "Get repository content",
+      "docs": "https://docs.github.com/rest/reference/repos#get-repository-content",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/contents/{path}",
+      "params": ["owner", "repo", "path"],
+      "query": ["ref"],
+      "slashes": ["path"]
+    },
+    {
+      "id": "contents.put",
+      "label": "Create or update file contents",
+      "summary": "Create or update file contents",
+      "docs": "https://docs.github.com/rest/reference/repos#create-or-update-file-contents",
+      "method": "PUT",
+      "path": "/repos/{owner}/{repo}/contents/{path}",
+      "params": ["owner", "repo", "path"],
+      "query": [],
+      "slashes": ["path"],
+      "body": "json"
+    },
+    {
+      "id": "statuses.create",
+      "label": "Create a commit status",
+      "summary": "Create a commit status",
+      "docs": "https://docs.github.com/rest/commits/statuses#create-a-commit-status",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/statuses/{sha}",
+      "params": ["owner", "repo", "sha"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "pulls.list",
+      "label": "List pull requests",
+      "summary": "List pull requests",
+      "docs": "https://docs.github.com/rest/reference/pulls#list-pull-requests",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "params": ["owner", "repo"],
+      "query": ["state", "head", "base", "sort", "direction", "per_page", "page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "pulls.get",
+      "label": "Get a pull request",
+      "summary": "Get a pull request",
+      "docs": "https://docs.github.com/rest/reference/pulls#get-a-pull-request",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "params": ["owner", "repo", "pull_number"],
+      "query": []
+    },
+    {
+      "id": "pulls.create",
+      "label": "Create a pull request",
+      "summary": "Create a pull request",
+      "docs": "https://docs.github.com/rest/reference/pulls#create-a-pull-request",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "issues.list",
+      "label": "List repository issues",
+      "summary": "List repository issues",
+      "docs": "https://docs.github.com/rest/reference/issues#list-repository-issues",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues",
+      "params": ["owner", "repo"],
+      "query": [
+        "milestone",
+        "state",
+        "assignee",
+        "creator",
+        "mentioned",
+        "labels",
+        "sort",
+        "direction",
+        "since",
+        "per_page",
+        "page"
+      ],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "issues.get",
+      "label": "Get an issue",
+      "summary": "Get an issue",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues/{issue}",
+      "params": ["owner", "repo", "issue"],
+      "query": []
+    },
+    {
+      "id": "issues.create",
+      "label": "Create an issue",
+      "summary": "Create an issue",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-by-key"]
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on an issue",
+      "summary": "Comment on an issue",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues/{issue}/comments",
+      "params": ["owner", "repo", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["comment-document"]
+    },
+    {
+      "id": "releases.list",
+      "label": "List releases",
+      "summary": "List releases",
+      "docs": "https://docs.github.com/rest/reference/repos#list-releases",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/releases",
+      "params": ["owner", "repo"],
+      "query": ["per_page", "page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "releases.get",
+      "label": "Get a release by tag name",
+      "summary": "Get a release by tag name",
+      "docs": "https://docs.github.com/rest/reference/repos#get-a-release-by-tag-name",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/releases/tags/{tag}",
+      "params": ["owner", "repo", "tag"],
+      "query": []
+    },
+    {
+      "id": "releases.create",
+      "label": "Create a release",
+      "summary": "Create a release",
+      "docs": "https://docs.github.com/rest/reference/repos#create-a-release",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/releases",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "releases.upload-asset",
+      "label": "Upload a release asset",
+      "summary": "Upload a release asset",
+      "docs": "https://docs.github.com/rest/reference/repos#upload-a-release-asset",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/releases/{release_id}/assets",
+      "params": ["owner", "repo", "release_id"],
+      "query": ["name", "label"],
+      "body": "bytes",
+      "sibling": "uploads.github.com"
+    },
+    {
+      "id": "runs.list",
+      "label": "List workflow runs for a repository",
+      "summary": "List workflow runs for a repository",
+      "docs": "https://docs.github.com/rest/reference/actions#list-workflow-runs-for-a-repository",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs",
+      "params": ["owner", "repo"],
+      "query": [
+        "actor",
+        "branch",
+        "event",
+        "status",
+        "per_page",
+        "page",
+        "created",
+        "exclude_pull_requests",
+        "check_suite_id",
+        "head_sha"
+      ],
+      "items": "workflow_runs",
+      "paging": "link"
+    },
+    {
+      "id": "runs.get",
+      "label": "Get a workflow run",
+      "summary": "Get a workflow run",
+      "docs": "https://docs.github.com/rest/reference/actions#get-a-workflow-run",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}",
+      "params": ["owner", "repo", "run_id"],
+      "query": ["exclude_pull_requests"]
+    },
+    {
+      "id": "runs.dispatch",
+      "label": "Create a workflow dispatch event",
+      "summary": "Create a workflow dispatch event",
+      "docs": "https://docs.github.com/rest/reference/actions#create-a-workflow-dispatch-event",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
+      "params": ["owner", "repo", "workflow_id"],
+      "query": [],
+      "body": "json",
+      "helpers": ["follow-run"]
+    },
+    {
+      "id": "runs.jobs",
+      "label": "List jobs for a workflow run",
+      "summary": "List jobs for a workflow run",
+      "docs": "https://docs.github.com/rest/reference/actions#list-jobs-for-a-workflow-run",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
+      "params": ["owner", "repo", "run_id"],
+      "query": ["filter", "per_page", "page"],
+      "items": "jobs",
+      "paging": "link"
+    },
+    {
+      "id": "runs.logs",
+      "label": "Download workflow run logs",
+      "summary": "Download workflow run logs",
+      "docs": "https://docs.github.com/rest/reference/actions#download-workflow-run-logs",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}/logs",
+      "params": ["owner", "repo", "run_id"],
+      "query": [],
+      "answer": "bytes"
+    },
+    {
+      "id": "runs.log",
+      "label": "Download job logs for a workflow run",
+      "summary": "Download job logs for a workflow run",
+      "docs": "https://docs.github.com/rest/reference/actions#download-job-logs-for-a-workflow-run",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/jobs/{job_id}/logs",
+      "params": ["owner", "repo", "job_id"],
+      "query": [],
+      "answer": "text"
+    },
+    {
+      "id": "artifacts.list",
+      "label": "List workflow run artifacts",
+      "summary": "List workflow run artifacts",
+      "docs": "https://docs.github.com/rest/reference/actions#list-workflow-run-artifacts",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts",
+      "params": ["owner", "repo", "run_id"],
+      "query": ["per_page", "page"],
+      "items": "artifacts",
+      "paging": "link"
+    },
+    {
+      "id": "artifacts.download",
+      "label": "Download an artifact",
+      "summary": "Download an artifact",
+      "docs": "https://docs.github.com/rest/reference/actions#download-an-artifact",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}",
+      "params": ["owner", "repo", "artifact_id", "archive_format"],
+      "query": [],
+      "answer": "bytes"
+    },
+    {
+      "id": "issues.search",
+      "label": "Find issues with GitHub's search",
+      "summary": "Find issues with GitHub's search",
+      "method": "GET",
+      "path": "/search/issues",
+      "params": [],
+      "query": ["q", "sort", "order", "per_page"],
+      "items": "items",
+      "paging": "link",
+      "helpers": ["page-size"]
+    },
+    {
+      "id": "issues.update",
+      "label": "Update an issue",
+      "summary": "Update an issue",
+      "method": "PATCH",
+      "path": "/repos/{owner}/{repo}/issues/{issue}",
+      "params": ["owner", "repo", "issue"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "issues.transition",
+      "label": "Close or reopen an issue",
+      "summary": "Close or reopen an issue",
+      "method": "PATCH",
+      "path": "/repos/{owner}/{repo}/issues/{issue}",
+      "params": ["owner", "repo", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["transition"]
+    },
+    {
+      "id": "issues.assign",
+      "label": "Assign an issue",
+      "summary": "Assign an issue",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues/{issue}/assignees",
+      "params": ["owner", "repo", "issue"],
+      "query": [],
+      "body": "json",
+      "helpers": ["assign"]
+    },
+    {
+      "id": "runs.list-workflow",
+      "label": "List workflow runs for a workflow",
+      "summary": "List workflow runs for a workflow",
+      "docs": "https://docs.github.com/rest/reference/actions#list-workflow-runs",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs",
+      "params": ["owner", "repo", "workflow_id"],
+      "query": [
+        "actor",
+        "branch",
+        "event",
+        "status",
+        "per_page",
+        "page",
+        "created",
+        "exclude_pull_requests",
+        "check_suite_id",
+        "head_sha"
+      ],
+      "items": "workflow_runs",
+      "internal": true
+    },
+    {
+      "id": "projects.list",
+      "label": "List an organisation's projects",
+      "summary": "List an organisation's projects",
+      "docs": "https://docs.github.com/rest/projects/projects#list-organization-projects",
+      "method": "GET",
+      "path": "/orgs/{org}/projectsV2",
+      "params": ["org"],
+      "query": ["q", "before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.get",
+      "label": "Get an organisation's project",
+      "summary": "Get an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/projects",
+      "method": "GET",
+      "path": "/orgs/{org}/projectsV2/{project_number}",
+      "params": ["org", "project_number"],
+      "query": []
+    },
+    {
+      "id": "projects.fields",
+      "label": "List the fields of an organisation's project",
+      "summary": "List the fields of an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/fields",
+      "method": "GET",
+      "path": "/orgs/{org}/projectsV2/{project_number}/fields",
+      "params": ["org", "project_number"],
+      "query": ["before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.items",
+      "label": "List the items of an organisation's project",
+      "summary": "List the items of an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "GET",
+      "path": "/orgs/{org}/projectsV2/{project_number}/items",
+      "params": ["org", "project_number"],
+      "query": ["q", "fields", "before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.item-get",
+      "label": "Get an item of an organisation's project",
+      "summary": "Get an item of an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "GET",
+      "path": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}",
+      "params": ["org", "project_number", "item_id"],
+      "query": ["fields"]
+    },
+    {
+      "id": "projects.item-add",
+      "label": "Add an issue or pull request to an organisation's project",
+      "summary": "Add an issue or pull request to an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "POST",
+      "path": "/orgs/{org}/projectsV2/{project_number}/items",
+      "params": ["org", "project_number"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.item-update",
+      "label": "Set an item's field values in an organisation's project",
+      "summary": "Set an item's field values in an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "PATCH",
+      "path": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}",
+      "params": ["org", "project_number", "item_id"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.item-delete",
+      "label": "Remove an item from an organisation's project",
+      "summary": "Remove an item from an organisation's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "DELETE",
+      "path": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}",
+      "params": ["org", "project_number", "item_id"],
+      "query": [],
+      "once": true
+    },
+    {
+      "id": "projects.list-user",
+      "label": "List a user's projects",
+      "summary": "List a user's projects",
+      "docs": "https://docs.github.com/rest/projects/projects#list-projects-for-user",
+      "method": "GET",
+      "path": "/users/{username}/projectsV2",
+      "params": ["username"],
+      "query": ["q", "before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.get-user",
+      "label": "Get a user's project",
+      "summary": "Get a user's project",
+      "docs": "https://docs.github.com/rest/projects/projects",
+      "method": "GET",
+      "path": "/users/{username}/projectsV2/{project_number}",
+      "params": ["username", "project_number"],
+      "query": []
+    },
+    {
+      "id": "projects.fields-user",
+      "label": "List the fields of a user's project",
+      "summary": "List the fields of a user's project",
+      "docs": "https://docs.github.com/rest/projects/fields",
+      "method": "GET",
+      "path": "/users/{username}/projectsV2/{project_number}/fields",
+      "params": ["username", "project_number"],
+      "query": ["before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.items-user",
+      "label": "List the items of a user's project",
+      "summary": "List the items of a user's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "GET",
+      "path": "/users/{username}/projectsV2/{project_number}/items",
+      "params": ["username", "project_number"],
+      "query": ["q", "fields", "before", "after", "per_page"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "projects.item-get-user",
+      "label": "Get an item of a user's project",
+      "summary": "Get an item of a user's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "GET",
+      "path": "/users/{username}/projectsV2/{project_number}/items/{item_id}",
+      "params": ["username", "project_number", "item_id"],
+      "query": ["fields"]
+    },
+    {
+      "id": "projects.item-add-user",
+      "label": "Add an issue or pull request to a user's project",
+      "summary": "Add an issue or pull request to a user's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "POST",
+      "path": "/users/{username}/projectsV2/{project_number}/items",
+      "params": ["username", "project_number"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "projects.item-update-user",
+      "label": "Set an item's field values in a user's project",
+      "summary": "Set an item's field values in a user's project",
+      "docs": "https://docs.github.com/rest/projects/items",
+      "method": "PATCH",
+      "path": "/users/{username}/projectsV2/{project_number}/items/{item_id}",
+      "params": ["username", "project_number", "item_id"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "runs.pending",
+      "label": "List a run's pending deployments",
+      "summary": "The environments a run waits on a review for",
+      "docs": "https://docs.github.com/rest/actions/workflow-runs#get-pending-deployments-for-a-workflow-run",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments",
+      "params": ["owner", "repo", "run_id"],
+      "query": [],
+      "patterns": {
+        "run_id": "^[0-9]{1,20}$"
+      }
+    },
+    {
+      "id": "runs.review",
+      "label": "Approve or reject a run's deployments",
+      "summary": "After a syrmos review: the payload's environment_ids, state (approved or rejected) and comment",
+      "docs": "https://docs.github.com/rest/actions/workflow-runs#review-pending-deployments-for-a-workflow-run",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments",
+      "params": ["owner", "repo", "run_id"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "run_id": "^[0-9]{1,20}$"
+      }
+    }
+  ],
+  "parameters": {
+    "owner": {
+      "label": "Owner",
+      "help": "The account or organisation that owns the repository",
+      "example": "acme"
+    },
+    "repo": {
+      "label": "Repository",
+      "help": "The repository's name, without its owner",
+      "example": "orders"
+    },
+    "issue": {
+      "label": "Issue",
+      "help": "The issue's or pull request's number",
+      "example": "42"
+    },
+    "org": {
+      "label": "Organisation",
+      "help": "The organisation that owns the project",
+      "example": "acme"
+    },
+    "username": {
+      "label": "User",
+      "help": "The user who owns the project",
+      "example": "octocat"
+    },
+    "project_number": {
+      "label": "Project",
+      "help": "The project's number, from its address",
+      "example": "3"
+    },
+    "item_id": {
+      "label": "Item",
+      "help": "The item's id in the project, from a list of its items",
+      "example": "1001"
+    },
+    "workflow_id": {
+      "label": "Workflow",
+      "help": "The workflow's file name or id",
+      "example": "release.yml"
+    },
+    "run_id": {
+      "label": "Run",
+      "help": "The workflow run's id",
+      "example": "30433642"
+    },
+    "tag": {
+      "label": "Tag",
+      "help": "The release's tag",
+      "example": "v1.2.0"
+    },
+    "q": {
+      "label": "Query",
+      "help": "GitHub's search words and qualifiers"
+    }
+  }
+}

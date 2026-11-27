@@ -1,0 +1,382 @@
+{
+  "cases": [
+    {
+      "name": "events sent as the payload says, in one request",
+      "operation": "events.send",
+      "params": {},
+      "body": [
+        {
+          "type": "noteOn",
+          "channel": 1,
+          "note": 60,
+          "velocity": 100
+        },
+        {
+          "type": "noteOff",
+          "channel": 1,
+          "note": 60,
+          "at": 500
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "send",
+              "events": [
+                {
+                  "type": "noteOn",
+                  "channel": 1,
+                  "note": 60,
+                  "velocity": 100
+                },
+                {
+                  "type": "noteOff",
+                  "channel": 1,
+                  "note": 60,
+                  "at": 500
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 202,
+            "body": {
+              "events": 2
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "events": 2
+        }
+      }
+    },
+    {
+      "name": "a note, timed by the spur",
+      "operation": "note.play",
+      "params": {
+        "channel": 10,
+        "note": 36,
+        "velocity": 120,
+        "duration": 250
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "note",
+              "channel": 10,
+              "note": 36,
+              "velocity": 120,
+              "duration": 250
+            }
+          },
+          "answer": {
+            "status": 202,
+            "body": {
+              "events": 2
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "events": 2
+        }
+      }
+    },
+    {
+      "name": "a controller",
+      "operation": "cc.set",
+      "params": {
+        "channel": 1,
+        "controller": 74,
+        "value": 90
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "cc",
+              "channel": 1,
+              "controller": 74,
+              "value": 90
+            }
+          },
+          "answer": {
+            "status": 202,
+            "body": {
+              "events": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "events": 1
+        }
+      }
+    },
+    {
+      "name": "a program change",
+      "operation": "program.change",
+      "params": {
+        "channel": 2,
+        "program": 5
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "program",
+              "channel": 2,
+              "program": 5
+            }
+          },
+          "answer": {
+            "status": 202,
+            "body": {
+              "events": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "events": 1
+        }
+      }
+    },
+    {
+      "name": "the clock started at a tempo",
+      "operation": "clock.set",
+      "params": {
+        "bpm": 120,
+        "run": "true"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "clock",
+              "bpm": 120,
+              "run": "true"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "bpm": 120,
+              "run": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "bpm": 120,
+          "run": true
+        }
+      }
+    },
+    {
+      "name": "every note released",
+      "operation": "notes.release",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "panic"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "released": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "released": true
+        }
+      }
+    },
+    {
+      "name": "a port unplugged, named by its code",
+      "operation": "note.play",
+      "params": {
+        "channel": 1,
+        "note": 60,
+        "velocity": 100,
+        "duration": 100
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "note",
+              "channel": 1,
+              "note": 60,
+              "velocity": 100,
+              "duration": 100
+            }
+          },
+          "answer": {
+            "status": 410,
+            "body": {
+              "detail": "the machine has no such MIDI port now"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "midi_port_gone"
+      }
+    },
+    {
+      "name": "a cell on no spur, named by its code",
+      "operation": "notes.release",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "panic"
+            }
+          },
+          "answer": {
+            "status": 409,
+            "body": {
+              "detail": "synth is a MIDI port of a spur"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "midi_not_on_a_spur"
+      }
+    },
+    {
+      "name": "a device's clock followed, its bars told under a meter",
+      "operation": "clock.follow",
+      "params": {
+        "from": "digitakt",
+        "hold": 8,
+        "meter": "3/4",
+        "beats": "bar"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "follow",
+              "from": "digitakt",
+              "hold": 8,
+              "meter": "3/4",
+              "beats": "bar"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "from": "digitakt",
+              "following": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "from": "digitakt",
+          "following": true
+        }
+      }
+    },
+    {
+      "name": "a device followed through a loop, with the guard on",
+      "operation": "clock.follow",
+      "params": {
+        "from": "daw",
+        "loopGuard": "true"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "follow",
+              "from": "daw",
+              "loopGuard": "true"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "from": "daw",
+              "following": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "from": "daw",
+          "following": true
+        }
+      }
+    },
+    {
+      "name": "a port followed is never clocked",
+      "operation": "clock.follow",
+      "params": {
+        "from": "synth"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "follow",
+              "from": "synth"
+            }
+          },
+          "answer": {
+            "status": 400,
+            "body": {
+              "detail": "a port followed is never clocked: the clock would come back as its own input",
+              "code": "midi_event_invalid"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "midi_event_invalid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "s3",
+  "version": "1.0.0",
+  "label": "S3 object storage",
+  "kind": "s3",
+  "summary": "Objects of an S3 connection's bucket, under its prefix: get as text, bytes or JSON, put, delete, head and list. The gateway signs each call and holds it to the bucket and prefix.",
+  "operations": [
+    {
+      "id": "objects.get",
+      "label": "Get an object as text",
+      "summary": "Read an object, its bytes as UTF-8 text",
+      "method": "GET",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "answer": "text",
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "objects.get-bytes",
+      "label": "Get an object's bytes",
+      "summary": "Read an object as bytes",
+      "method": "GET",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "answer": "bytes",
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "objects.get-json",
+      "label": "Get an object as JSON",
+      "summary": "Read an object and parse it as JSON",
+      "method": "GET",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "objects.put",
+      "label": "Put an object",
+      "summary": "Write the payload as an object: bytes as they are, text as UTF-8, base64 text as its bytes (params.encoding), anything else as JSON; params.contentType names its type",
+      "method": "PUT",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      },
+      "helpers": ["object-body"]
+    },
+    {
+      "id": "objects.delete",
+      "label": "Delete an object",
+      "summary": "Delete an object",
+      "method": "DELETE",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "objects.head",
+      "label": "Read an object's facts",
+      "summary": "Its size, time, ETag and type, from a head",
+      "method": "HEAD",
+      "path": "/{key}",
+      "params": ["key"],
+      "query": [],
+      "slashes": ["key"],
+      "patterns": {
+        "key": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      },
+      "helpers": ["head-info"]
+    },
+    {
+      "id": "objects.list",
+      "label": "List objects",
+      "summary": "A page of the keys under a prefix (params.prefix, params.max-keys up to 1000); msg.next goes on",
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "query": ["prefix", "max-keys"],
+      "helpers": ["s3-list"]
+    }
+  ]
+}

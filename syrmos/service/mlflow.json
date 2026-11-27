@@ -1,0 +1,9 @@
+{
+  "id": "mlflow",
+  "version": "1.0.0",
+  "label": "MLflow tracking",
+  "kind": "http-api",
+  "schemes": ["bearer", "basic"],
+  "destination": "https://<host>",
+  "help": "The tracking server's address, and a token or a user and its password; a run's metrics go to POST /api/2.0/mlflow/runs/log-batch."
+}

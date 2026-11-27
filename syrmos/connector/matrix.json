@@ -1,0 +1,19 @@
+{
+  "id": "matrix",
+  "version": "1.0.0",
+  "label": "Matrix rooms",
+  "kind": "matrix",
+  "summary": "Messages to a room a Matrix connection was bound with: the gateway builds the homeserver's request, its transaction id from the call's key, and refuses an encrypted room.",
+  "operations": [
+    {
+      "id": "messages.send",
+      "label": "Send a message",
+      "summary": "Post the payload's text to a room ({ body: text }); make the text with a syrmos map before it",
+      "method": "PUT",
+      "path": "/{room}",
+      "params": ["room"],
+      "query": [],
+      "body": "json"
+    }
+  ]
+}

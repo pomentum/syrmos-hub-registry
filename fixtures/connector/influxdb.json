@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "points written as line protocol",
+      "operation": "write",
+      "params": {
+        "org": "acme",
+        "bucket": "pipelines",
+        "precision": "s"
+      },
+      "body": "runs,pipeline=orders ok=12i,failed=1i 1762819200",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/v2/write",
+            "query": {
+              "org": "acme",
+              "bucket": "pipelines",
+              "precision": "s"
+            },
+            "body": "runs,pipeline=orders ok=12i,failed=1i 1762819200"
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "the server's health",
+      "operation": "health",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/health"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "status": "pass",
+              "version": "v2.7.11"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "status": "pass"
+        }
+      }
+    }
+  ]
+}

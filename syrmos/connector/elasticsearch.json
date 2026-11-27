@@ -1,0 +1,103 @@
+{
+  "id": "elasticsearch",
+  "version": "1.0.0",
+  "label": "Elasticsearch",
+  "service": "elasticsearch",
+  "summary": "Elasticsearch's document APIs: index, read, delete and search documents, and bulk indexing.",
+  "operations": [
+    {
+      "id": "documents.add",
+      "label": "Add a document",
+      "summary": "Index a document under an id the engine gives",
+      "method": "POST",
+      "path": "/{index}/_doc",
+      "params": ["index"],
+      "query": ["refresh"],
+      "body": "json",
+      "patterns": {
+        "index": "^(?![_+-])(?!\\.{1,2}$)[a-z0-9._+-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.put",
+      "label": "Put a document",
+      "summary": "Index a document under its id",
+      "method": "PUT",
+      "path": "/{index}/_doc/{id}",
+      "params": ["index", "id"],
+      "query": ["refresh"],
+      "body": "json",
+      "patterns": {
+        "index": "^(?![_+-])(?!\\.{1,2}$)[a-z0-9._+-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.get",
+      "label": "Get a document",
+      "summary": "Read a document by its id",
+      "method": "GET",
+      "path": "/{index}/_doc/{id}",
+      "params": ["index", "id"],
+      "query": [],
+      "pick": "_source",
+      "patterns": {
+        "index": "^(?![_+-])(?!\\.{1,2}$)[a-z0-9._+-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.delete",
+      "label": "Delete a document",
+      "summary": "Delete a document by its id",
+      "method": "DELETE",
+      "path": "/{index}/_doc/{id}",
+      "params": ["index", "id"],
+      "query": ["refresh"],
+      "patterns": {
+        "index": "^(?![_+-])(?!\\.{1,2}$)[a-z0-9._+-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.search",
+      "label": "Search",
+      "summary": "Search one or more indices; the hits are the answer",
+      "method": "POST",
+      "path": "/{index}/_search",
+      "params": ["index"],
+      "query": [],
+      "lists": ["index"],
+      "body": "json",
+      "items": "hits.hits",
+      "patterns": {
+        "index": "^(?![_+-])[a-z0-9._+*,-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.delete-by-query",
+      "label": "Delete by query",
+      "summary": "Delete the documents a query matches",
+      "method": "POST",
+      "path": "/{index}/_delete_by_query",
+      "params": ["index"],
+      "query": ["refresh"],
+      "lists": ["index"],
+      "body": "json",
+      "patterns": {
+        "index": "^(?![_+-])[a-z0-9._+*,-]{1,255}$"
+      }
+    },
+    {
+      "id": "documents.bulk",
+      "label": "Bulk index",
+      "summary": "Index a list of documents in bulks under 8 MB",
+      "method": "POST",
+      "path": "/{index}/_bulk",
+      "params": ["index"],
+      "query": ["refresh"],
+      "body": "json",
+      "helpers": ["ndjson-bulk"],
+      "patterns": {
+        "index": "^(?![_+-])(?!\\.{1,2}$)[a-z0-9._+-]{1,255}$"
+      }
+    }
+  ]
+}

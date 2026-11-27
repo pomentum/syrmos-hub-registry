@@ -1,0 +1,267 @@
+{
+  "cases": [
+    {
+      "name": "an issue made with a key is looked for by its label first",
+      "operation": "issues.create",
+      "params": {
+        "project": "OPS",
+        "key": "k1"
+      },
+      "body": {
+        "fields": {
+          "project": {
+            "key": "OPS"
+          },
+          "summary": "T"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/2/search",
+            "query": {
+              "jql": "project = \"OPS\" AND labels = \"k1\" ORDER BY created ASC",
+              "maxResults": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "issues": [],
+              "total": 0
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/2/issue",
+            "body": {
+              "fields": {
+                "project": {
+                  "key": "OPS"
+                },
+                "summary": "T",
+                "labels": ["k1"]
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "key": "OPS-2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a search goes on from a start that counts the items read",
+      "operation": "issues.search",
+      "params": {
+        "jql": "project = OPS"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/2/search",
+            "query": {
+              "jql": "project = OPS",
+              "maxResults": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "issues": [
+                {
+                  "key": "OPS-1"
+                }
+              ],
+              "total": 250
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "key": "OPS-1"
+          }
+        ],
+        "next": "1"
+      }
+    },
+    {
+      "name": "an issue moved by a transition's name",
+      "operation": "issues.transition",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": {
+        "to": "Done"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/2/issue/OPS-1/transitions"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "transitions": [
+                {
+                  "id": "31",
+                  "name": "Done",
+                  "to": {
+                    "name": "Done"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/2/issue/OPS-1/transitions",
+            "body": {
+              "transition": {
+                "id": "31"
+              }
+            }
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {
+        "status": 204
+      }
+    },
+    {
+      "name": "a comment as text",
+      "operation": "issues.comment",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": "Built.",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/2/issue/OPS-1/comment",
+            "body": {
+              "body": "Built."
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "an issue assigned to a user's name",
+      "operation": "issues.assign",
+      "params": {
+        "issue": "OPS-1"
+      },
+      "body": {
+        "to": "ada"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/rest/api/2/issue/OPS-1/assignee",
+            "body": {
+              "name": "ada"
+            }
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {
+        "status": 204
+      }
+    },
+    {
+      "name": "the projects",
+      "operation": "projects.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/rest/api/2/project"
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "key": "OPS"
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "key": "OPS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a file attached as one part of a multipart form, the XSRF check off as Jira asks",
+      "operation": "issues.attach",
+      "params": {
+        "issue": "OPS-1",
+        "filename": "report.csv"
+      },
+      "body": "a,b\n1,2\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/api/2/issue/OPS-1/attachments",
+            "headers": {
+              "X-Atlassian-Token": "no-check"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": "10"
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "10"
+          }
+        ]
+      }
+    }
+  ]
+}

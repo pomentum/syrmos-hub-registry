@@ -1,0 +1,9 @@
+{
+  "id": "mistral",
+  "version": "1.0.0",
+  "label": "Mistral",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "https://api.mistral.ai/v1",
+  "help": "The provider's API key."
+}

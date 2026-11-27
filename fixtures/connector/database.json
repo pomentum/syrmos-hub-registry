@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "name": "a query: the node's statement and its values in one request, the rows answered",
+      "operation": "query",
+      "params": {
+        "statement": "SELECT id FROM customers WHERE email = $1",
+        "values": ["ada@example.test"]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "statement": "SELECT id FROM customers WHERE email = $1",
+              "values": ["ada@example.test"]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "rows": [{ "id": 7 }],
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "rows": [{ "id": 7 }]
+        }
+      }
+    },
+    {
+      "name": "a MongoDB operation: the statement as written and its values, the document found answered",
+      "operation": "document",
+      "params": {
+        "statement": "{\"collection\":\"customers\",\"operation\":\"find-one\",\"filter\":{\"email\":\"$1\"}}",
+        "values": ["ada@example.test"]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "statement": "{\"collection\":\"customers\",\"operation\":\"find-one\",\"filter\":{\"email\":\"$1\"}}",
+              "values": ["ada@example.test"]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "rows": [{ "name": "Ada" }],
+              "truncated": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "rows": [{ "name": "Ada" }]
+        }
+      }
+    },
+    {
+      "name": "a Redis command: the statement as written and its values, the reply answered",
+      "operation": "command",
+      "params": {
+        "statement": "HGET customer:$1 name",
+        "values": [7]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "statement": "HGET customer:$1 name",
+              "values": [7]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": "Ada"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "value": "Ada"
+        }
+      }
+    },
+    {
+      "name": "a statement the cell's deployed flows do not hold, named by its code",
+      "operation": "command",
+      "params": {
+        "statement": "GET other"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "statement": "GET other"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "cache runs only the statements of the cell's deployed flows"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "database_statement_not_deployed"
+      }
+    }
+  ]
+}

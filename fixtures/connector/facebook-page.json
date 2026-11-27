@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "name": "a post to the Page's feed",
+      "operation": "feed.post",
+      "params": {
+        "page": "42"
+      },
+      "body": "Open on Sunday",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/42/feed",
+            "body": {
+              "message": "Open on Sunday"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "42_7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the feed a page at a time, the next address made the connection's, its access token left out",
+      "operation": "feed.list",
+      "params": {
+        "page": "42"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/42/feed"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "data": [
+                {
+                  "id": "42_7"
+                }
+              ],
+              "paging": {
+                "next": "https://graph.facebook.com/v21.0/42/feed?access_token=EAAB&limit=25&after=QVFI"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "42_7"
+          }
+        ],
+        "next": "http://127.0.0.1:1882/c/conn/v21.0/42/feed?limit=25&after=QVFI"
+      }
+    },
+    {
+      "name": "the next page read from the address the last one gave",
+      "operation": "feed.list",
+      "params": {
+        "page": "42"
+      },
+      "next": "http://127.0.0.1:1882/c/conn/v21.0/42/feed?limit=25&after=QVFI",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/v21.0/42/feed",
+            "query": {
+              "limit": "25",
+              "after": "QVFI"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "data": [
+                {
+                  "id": "42_6"
+                }
+              ],
+              "paging": {}
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "42_6"
+          }
+        ]
+      }
+    }
+  ]
+}

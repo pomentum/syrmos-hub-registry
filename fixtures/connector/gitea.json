@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "name": "a list of branches",
+      "operation": "branches.list",
+      "params": {
+        "owner": "acme",
+        "repo": "shop"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/branches"
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "name": "main"
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "name": "main"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an open pull request from the same branch is found among the open ones",
+      "operation": "pulls.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop"
+      },
+      "body": {
+        "head": "feature",
+        "base": "main",
+        "title": "Feature"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/pulls",
+            "query": {
+              "state": "open",
+              "limit": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "number": 2,
+                "head": {
+                  "ref": "feature"
+                },
+                "base": {
+                  "ref": "main"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "number": 2
+        }
+      }
+    },
+    {
+      "name": "a release whose tag is there is found, not made",
+      "operation": "releases.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop"
+      },
+      "body": {
+        "tag_name": "v1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/releases/tags/v1"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 4
+            }
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "id": 4
+        }
+      }
+    },
+    {
+      "name": "a file made from its content in base64",
+      "operation": "contents.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "filepath": "docs/notes.md"
+      },
+      "body": {
+        "content": "SGVsbG8=",
+        "message": "notes"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/contents/docs/notes.md",
+            "body": {
+              "content": "SGVsbG8=",
+              "message": "notes"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "content": {
+                "sha": "s1"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a release's asset uploaded as one file of a multipart form, named by params.name",
+      "operation": "releases.upload-asset",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "id": 7,
+        "name": "shop.tar.gz"
+      },
+      "body": "bytes of the archive",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/releases/7/assets",
+            "query": {
+              "name": "shop.tar.gz"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 3,
+              "name": "shop.tar.gz"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "name": "shop.tar.gz"
+        }
+      }
+    }
+  ]
+}

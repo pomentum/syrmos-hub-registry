@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "a site library's folder, a page and the address of the next",
+      "operation": "items.list",
+      "params": {
+        "drive": "sites/s1/drive",
+        "item": "root"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/sites/s1/drive/items/root/children"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": "a",
+                  "name": "Invoices"
+                }
+              ],
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/sites/s1/drive/items/root/children?$skiptoken=x2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an item found by its path",
+      "operation": "items.by-path",
+      "params": {
+        "drive": "users/ada@example.com/drive",
+        "path": "Invoices/2026/march.pdf"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/ada@example.com/drive/root:/Invoices/2026/march.pdf"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "f1",
+              "name": "march.pdf"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "f1",
+          "name": "march.pdf"
+        }
+      }
+    },
+    {
+      "name": "a folder made in the library's top",
+      "operation": "folders.create",
+      "params": {
+        "drive": "sites/s1/drive",
+        "parent": "root"
+      },
+      "body": {
+        "name": "Bookings",
+        "folder": {}
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/sites/s1/drive/items/root/children",
+            "body": {
+              "name": "Bookings",
+              "folder": {}
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "d1",
+              "name": "Bookings"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": "d1"
+        }
+      }
+    },
+    {
+      "name": "a drive that is none of the four forms is refused before anything is sent",
+      "operation": "items.get",
+      "params": {
+        "drive": "../../admin",
+        "item": "root"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

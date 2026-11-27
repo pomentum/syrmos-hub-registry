@@ -1,0 +1,10 @@
+{
+  "id": "telegram",
+  "version": "1.0.0",
+  "label": "Telegram",
+  "kind": "http-api",
+  "schemes": ["path"],
+  "destination": "https://api.telegram.org/bot{secret}",
+  "webhook": "telegram",
+  "help": "The bot's token from @BotFather, kept as the connection's secret and put in the address by the gateway."
+}

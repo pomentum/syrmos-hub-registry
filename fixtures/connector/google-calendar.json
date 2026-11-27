@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "name": "the events of a window, a page and the token of the next",
+      "operation": "events.list",
+      "params": {
+        "calendar": "primary",
+        "timeMin": "2026-11-10T00:00:00Z",
+        "singleEvents": "true"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/calendars/primary/events",
+            "query": {
+              "timeMin": "2026-11-10T00:00:00Z",
+              "singleEvents": "true"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "e1"
+                }
+              ],
+              "nextPageToken": "n2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "e1"
+          }
+        ],
+        "next": "n2"
+      }
+    },
+    {
+      "name": "a booking made as an event, its guests told",
+      "operation": "events.insert",
+      "params": {
+        "calendar": "primary",
+        "sendUpdates": "all"
+      },
+      "body": {
+        "summary": "Table for two",
+        "start": {
+          "dateTime": "2026-11-12T19:00:00Z"
+        },
+        "end": {
+          "dateTime": "2026-11-12T21:00:00Z"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/calendars/primary/events",
+            "query": {
+              "sendUpdates": "all"
+            },
+            "body": {
+              "summary": "Table for two",
+              "start": {
+                "dateTime": "2026-11-12T19:00:00Z"
+              },
+              "end": {
+                "dateTime": "2026-11-12T21:00:00Z"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "b1",
+              "status": "confirmed"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "b1",
+          "status": "confirmed"
+        }
+      }
+    },
+    {
+      "name": "when a calendar is busy",
+      "operation": "freebusy.query",
+      "body": {
+        "timeMin": "2026-11-12T00:00:00Z",
+        "timeMax": "2026-11-13T00:00:00Z",
+        "items": [
+          {
+            "id": "primary"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/freeBusy",
+            "body": {
+              "timeMin": "2026-11-12T00:00:00Z",
+              "timeMax": "2026-11-13T00:00:00Z",
+              "items": [
+                {
+                  "id": "primary"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "calendars": {
+                "primary": {
+                  "busy": [
+                    {
+                      "start": "2026-11-12T19:00:00Z",
+                      "end": "2026-11-12T21:00:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an order Google does not have is refused before anything is sent",
+      "operation": "events.list",
+      "params": {
+        "calendar": "primary",
+        "orderBy": "price"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

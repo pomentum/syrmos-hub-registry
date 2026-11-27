@@ -1,0 +1,13 @@
+{
+  "id": "jira-cloud-oauth",
+  "version": "1.0.0",
+  "label": "Jira Cloud (a person's consent)",
+  "kind": "http-api",
+  "service": "jira-cloud",
+  "schemes": ["authorization-code"],
+  "destination": "https://api.atlassian.com/ex/jira/<cloud-id>",
+  "tokenUrl": "https://auth.atlassian.com/oauth/token",
+  "authorizeUrl": "https://auth.atlassian.com/authorize?audience=api.atlassian.com",
+  "scope": "read:jira-work write:jira-work offline_access",
+  "help": "An OAuth 2.0 (3LO) app made in Atlassian's developer console, its client id and secret; the site's cloud id from https://<site>.atlassian.net/_edge/tenant_info."
+}

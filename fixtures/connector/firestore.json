@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "a collection listed a page at a time, the next page's token answered",
+      "operation": "documents.list",
+      "params": {
+        "project": "acme-orders",
+        "database": "(default)",
+        "collection": "customers",
+        "pageSize": 1
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/acme-orders/databases/(default)/documents/customers",
+            "query": {
+              "pageSize": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "documents": [
+                {
+                  "name": "c1"
+                }
+              ],
+              "nextPageToken": "p2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "name": "c1"
+          }
+        ],
+        "next": "p2"
+      }
+    },
+    {
+      "name": "a document made under the id given",
+      "operation": "documents.create",
+      "params": {
+        "project": "acme-orders",
+        "database": "(default)",
+        "collection": "customers",
+        "documentId": "ada"
+      },
+      "body": {
+        "fields": {
+          "name": {
+            "stringValue": "Ada"
+          }
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/acme-orders/databases/(default)/documents/customers",
+            "query": {
+              "documentId": "ada"
+            },
+            "body": {
+              "fields": {
+                "name": {
+                  "stringValue": "Ada"
+                }
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "name": "projects/acme-orders/databases/(default)/documents/customers/ada"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "name": "projects/acme-orders/databases/(default)/documents/customers/ada"
+        }
+      }
+    }
+  ]
+}

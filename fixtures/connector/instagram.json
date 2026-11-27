@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "name": "an image staged as a container",
+      "operation": "media.stage",
+      "params": {
+        "account": "17841400000000000"
+      },
+      "body": {
+        "image_url": "https://cdn.example.com/a.jpg",
+        "caption": "Open on Sunday"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/17841400000000000/media",
+            "body": {
+              "image_url": "https://cdn.example.com/a.jpg",
+              "caption": "Open on Sunday"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "17900000000000000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a container published",
+      "operation": "media.publish",
+      "params": {
+        "account": "17841400000000000",
+        "creation_id": "17900000000000000"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/17841400000000000/media_publish",
+            "body": {
+              "creation_id": "17900000000000000"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "17910000000000000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the account's media a page at a time, its next address the connection's without its access token",
+      "operation": "media.list",
+      "params": {
+        "account": "17841400000000000"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/17841400000000000/media"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "data": [
+                {
+                  "id": "1"
+                }
+              ],
+              "paging": {
+                "next": "https://graph.facebook.com/v21.0/17841400000000000/media?access_token=T&after=QQ"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "1"
+          }
+        ],
+        "next": "http://127.0.0.1:1882/c/conn/17841400000000000/media?after=QQ"
+      }
+    }
+  ]
+}

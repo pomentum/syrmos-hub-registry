@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "a status posted with its visibility, as a reply",
+      "operation": "statuses.post",
+      "params": {
+        "visibility": "unlisted",
+        "in_reply_to_id": "100"
+      },
+      "body": "Released",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/api/v1/statuses",
+            "body": {
+              "visibility": "unlisted",
+              "in_reply_to_id": "100",
+              "status": "Released"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "110"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "110"
+        }
+      }
+    },
+    {
+      "name": "the home timeline a page at a time, by the Link header",
+      "operation": "timelines.home",
+      "params": {
+        "limit": 20
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/timelines/home",
+            "query": {
+              "limit": "20"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": "120"
+              }
+            ],
+            "headers": {
+              "link": "</c/conn/api/v1/timelines/home?max_id=119>; rel=\"next\", </c/conn/api/v1/timelines/home?min_id=120>; rel=\"prev\""
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "120"
+          }
+        ],
+        "next": "/c/conn/api/v1/timelines/home?max_id=119"
+      }
+    },
+    {
+      "name": "a status deleted, never tried again",
+      "operation": "statuses.delete",
+      "params": {
+        "id": "110"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/api/v1/statuses/110"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "110"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

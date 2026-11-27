@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a chat, the result unwrapped",
+      "operation": "messages.send",
+      "params": {
+        "chat": "-100"
+      },
+      "body": "Deployed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/sendMessage",
+            "body": {
+              "chat_id": "-100",
+              "text": "Deployed"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "result": {
+                "message_id": 7,
+                "chat": {
+                  "id": -100
+                },
+                "text": "Deployed"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "message_id": 7
+        }
+      }
+    },
+    {
+      "name": "a reply with buttons, the payload merged",
+      "operation": "messages.send",
+      "params": {
+        "chat": "-100",
+        "reply_to": "5"
+      },
+      "body": {
+        "text": "Confirm?",
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Yes",
+                "callback_data": "yes"
+              }
+            ]
+          ]
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/sendMessage",
+            "body": {
+              "chat_id": "-100",
+              "reply_parameters": {
+                "message_id": "5"
+              },
+              "text": "Confirm?",
+              "reply_markup": {
+                "inline_keyboard": [
+                  [
+                    {
+                      "text": "Yes",
+                      "callback_data": "yes"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "result": {
+                "message_id": 7,
+                "chat": {
+                  "id": -100
+                },
+                "text": "Deployed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a button's callback answered",
+      "operation": "callbacks.answer",
+      "params": {
+        "callback": "4242",
+        "text": "Booked"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/answerCallbackQuery",
+            "body": {
+              "callback_query_id": "4242",
+              "text": "Booked"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ok": true,
+              "result": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a chat that is neither an id nor a name is refused before anything is sent",
+      "operation": "messages.send",
+      "params": {
+        "chat": "../getMe"
+      },
+      "body": "x",
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

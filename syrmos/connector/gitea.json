@@ -1,0 +1,228 @@
+{
+  "id": "gitea",
+  "version": "1.1.0",
+  "label": "Gitea or Forgejo",
+  "service": "gitea",
+  "summary": "Gitea's and Forgejo's API: repositories, pull requests, issues and releases; files created, updated and deleted, and a release's asset uploaded.",
+  "operations": [
+    {
+      "id": "branches.list",
+      "label": "List branches",
+      "summary": "List branches",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/branches",
+      "params": ["owner", "repo"],
+      "query": ["page", "limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.list",
+      "label": "List commits",
+      "summary": "List commits",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/commits",
+      "params": ["owner", "repo"],
+      "query": ["sha", "path", "page", "limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "commits.get",
+      "label": "Get a commit",
+      "summary": "Get a commit",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/git/commits/{sha}",
+      "params": ["owner", "repo", "sha"],
+      "query": []
+    },
+    {
+      "id": "contents.get",
+      "label": "Get a file's contents",
+      "summary": "Get a file's contents",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/contents/{path}",
+      "params": ["owner", "repo", "path"],
+      "query": ["ref"],
+      "slashes": ["path"]
+    },
+    {
+      "id": "statuses.create",
+      "label": "Create a commit status",
+      "summary": "Create a commit status",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/statuses/{sha}",
+      "params": ["owner", "repo", "sha"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "pulls.list",
+      "label": "List pull requests",
+      "summary": "List pull requests",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "params": ["owner", "repo"],
+      "query": ["state", "sort", "page", "limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "pulls.get",
+      "label": "Get a pull request",
+      "summary": "Get a pull request",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "params": ["owner", "repo", "pull_number"],
+      "query": []
+    },
+    {
+      "id": "pulls.create",
+      "label": "Create a pull request",
+      "summary": "Create a pull request",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "issues.list",
+      "label": "List issues",
+      "summary": "List issues",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues",
+      "params": ["owner", "repo"],
+      "query": ["state", "labels", "type", "page", "limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "issues.get",
+      "label": "Get an issue",
+      "summary": "Get an issue",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues/{issue_number}",
+      "params": ["owner", "repo", "issue_number"],
+      "query": []
+    },
+    {
+      "id": "issues.create",
+      "label": "Create an issue",
+      "summary": "Create an issue",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "issues.comment",
+      "label": "Comment on an issue",
+      "summary": "Comment on an issue",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues/{issue_number}/comments",
+      "params": ["owner", "repo", "issue_number"],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "releases.list",
+      "label": "List releases",
+      "summary": "List releases",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/releases",
+      "params": ["owner", "repo"],
+      "query": ["page", "limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "releases.get",
+      "label": "Get a release by its tag",
+      "summary": "Get a release by its tag",
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/releases/tags/{tag}",
+      "params": ["owner", "repo", "tag"],
+      "query": []
+    },
+    {
+      "id": "releases.create",
+      "label": "Create a release",
+      "summary": "Create a release",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/releases",
+      "params": ["owner", "repo"],
+      "query": [],
+      "body": "json",
+      "helpers": ["find-before-create"]
+    },
+    {
+      "id": "contents.create",
+      "label": "Create a file",
+      "summary": "Create a file from the payload (content in base64, message, branch)",
+      "docs": "https://gitea.com/api/swagger#/repository/repoCreateFile",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/contents/{filepath}",
+      "params": ["owner", "repo", "filepath"],
+      "query": [],
+      "slashes": ["filepath"],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "filepath": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "contents.update",
+      "label": "Update a file",
+      "summary": "Change a file from the payload (content in base64, the sha it was read at, message)",
+      "docs": "https://gitea.com/api/swagger#/repository/repoUpdateFile",
+      "method": "PUT",
+      "path": "/repos/{owner}/{repo}/contents/{filepath}",
+      "params": ["owner", "repo", "filepath"],
+      "query": [],
+      "slashes": ["filepath"],
+      "body": "json",
+      "patterns": {
+        "filepath": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "contents.delete",
+      "label": "Delete a file",
+      "summary": "Delete a file from the payload (the sha it was read at, message)",
+      "docs": "https://gitea.com/api/swagger#/repository/repoDeleteFile",
+      "method": "DELETE",
+      "path": "/repos/{owner}/{repo}/contents/{filepath}",
+      "params": ["owner", "repo", "filepath"],
+      "query": [],
+      "slashes": ["filepath"],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "filepath": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$)).{1,1024}$"
+      }
+    },
+    {
+      "id": "releases.upload-asset",
+      "label": "Upload a release's asset",
+      "summary": "Upload the payload as a file of a release (params.id), named by params.name",
+      "docs": "https://gitea.com/api/swagger#/repository/repoCreateReleaseAttachment",
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/releases/{id}/assets",
+      "params": ["owner", "repo", "id"],
+      "query": ["name"],
+      "body": "multipart",
+      "multipart": {
+        "field": "attachment",
+        "filename": "name"
+      },
+      "once": true,
+      "patterns": {
+        "id": "^[0-9]{1,20}$"
+      }
+    }
+  ]
+}

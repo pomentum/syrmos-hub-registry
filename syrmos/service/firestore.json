@@ -1,0 +1,11 @@
+{
+  "id": "firestore",
+  "version": "1.0.0",
+  "label": "Firestore",
+  "kind": "http-api",
+  "schemes": ["google-service-account"],
+  "destination": "https://firestore.googleapis.com/v1",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "scope": "https://www.googleapis.com/auth/datastore",
+  "help": "A service account's key file from Google Cloud's console, with a role on the project's Firestore (Cloud Datastore User reads and writes documents)."
+}

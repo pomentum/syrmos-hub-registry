@@ -1,0 +1,65 @@
+{
+  "id": "opcua",
+  "version": "1.0.0",
+  "label": "OPC UA",
+  "kind": "opcua",
+  "summary": "An OPC UA server on the spur's site: its nodes' values read and its address space browsed by the spur's own agent, at the address the spur's machine names and only the nodes it gives, with no security or signed and encrypted with the server's certificate pinned; never through the platform. Read only: a write changes equipment and is not offered.",
+  "parameters": {
+    "node": {
+      "label": "Node",
+      "help": "The node whose children to list, by its id as OPC UA writes it (ns=<namespace>;s=<name>, or i=<number>); one the spur's machine gives",
+      "example": "ns=2;s=Line1"
+    }
+  },
+  "operations": [
+    {
+      "id": "nodes.read",
+      "label": "Read nodes",
+      "summary": "The values of the nodes the payload lists (their ids, at most 100), each with its type, its status and when the server and its source last saw it; a node the server does not have is said in its status",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read"
+        },
+        "payload": "nodes"
+      },
+      "body": "json",
+      "codes": {
+        "400": "opcua_request_invalid",
+        "403": "opcua_not_allowed",
+        "409": "opcua_not_on_a_spur",
+        "421": "opcua_certificate_mismatch",
+        "502": "opcua_server_unreachable"
+      }
+    },
+    {
+      "id": "nodes.browse",
+      "label": "Browse a node",
+      "summary": "The nodes one level under a node, by its hierarchical references, each with its id, names and class; only those the spur's machine gives",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "browse"
+        },
+        "params": ["node"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "opcua_request_invalid",
+        "403": "opcua_not_allowed",
+        "409": "opcua_not_on_a_spur",
+        "421": "opcua_certificate_mismatch",
+        "502": "opcua_server_unreachable"
+      },
+      "patterns": {
+        "node": "^(?:ns=[0-9]{1,5};)?[isgb]=[ -~]{1,240}$"
+      }
+    }
+  ]
+}

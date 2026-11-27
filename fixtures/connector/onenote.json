@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "a page created from HTML",
+      "operation": "pages.create",
+      "params": {
+        "owner": "me",
+        "section": "1-abc"
+      },
+      "body": "<html><head><title>Standup</title></head><body><p>Done: the import.</p></body></html>",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/me/onenote/sections/1-abc/pages",
+            "body": "<html><head><title>Standup</title></head><body><p>Done: the import.</p></body></html>",
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "1-p1",
+              "title": "Standup"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": "1-p1"
+        }
+      }
+    },
+    {
+      "name": "a section's pages, a page and the address of the next",
+      "operation": "pages.list",
+      "params": {
+        "owner": "users/u1",
+        "section": "1-abc"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/u1/onenote/sections/1-abc/pages"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": "1-p1"
+                }
+              ],
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/u1/onenote/sections/1-abc/pages?$skip=20"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "1-p1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a page read as HTML",
+      "operation": "pages.content",
+      "params": {
+        "owner": "me",
+        "page": "1-p1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me/onenote/pages/1-p1/content"
+          },
+          "answer": {
+            "status": 200,
+            "text": "<html><body><p>Done</p></body></html>"
+          }
+        }
+      ],
+      "result": {
+        "body": "<html><body><p>Done</p></body></html>"
+      }
+    }
+  ]
+}

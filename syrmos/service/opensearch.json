@@ -1,0 +1,10 @@
+{
+  "id": "opensearch",
+  "version": "1.0.0",
+  "label": "OpenSearch",
+  "kind": "http-api",
+  "schemes": ["basic", "header", "sigv4"],
+  "destination": "https://<host>:9200",
+  "header": "Authorization",
+  "help": "A user and its password, or under Authorization a value your cluster takes; Amazon OpenSearch signs with SigV4, its service es (aoss when serverless). On a private address, a platform operator binds it inside."
+}

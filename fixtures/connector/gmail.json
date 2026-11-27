@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "name": "messages found by search words, a page and the token of the next",
+      "operation": "messages.list",
+      "params": {
+        "user": "me",
+        "q": "is:unread"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/me/messages",
+            "query": {
+              "q": "is:unread"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "messages": [
+                {
+                  "id": "a1",
+                  "threadId": "t1"
+                }
+              ],
+              "nextPageToken": "p2"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "a1",
+            "threadId": "t1"
+          }
+        ],
+        "next": "p2"
+      }
+    },
+    {
+      "name": "a written message sent as raw",
+      "operation": "messages.send",
+      "params": {
+        "user": "me"
+      },
+      "body": "VG86IGFkYUBleGFtcGxlLmNvbQ",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/users/me/messages/send",
+            "body": {
+              "raw": "VG86IGFkYUBleGFtcGxlLmNvbQ"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "s1",
+              "threadId": "t9"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "s1",
+          "threadId": "t9"
+        }
+      }
+    },
+    {
+      "name": "a mailbox that is not an address is refused before anything is sent",
+      "operation": "messages.get",
+      "params": {
+        "user": "../admin",
+        "id": "a1"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    },
+    {
+      "name": "a reply written from its fields",
+      "operation": "messages.compose",
+      "params": {
+        "user": "me"
+      },
+      "body": {
+        "to": "Ada <ada@example.test>",
+        "subject": "Your table",
+        "text": "Booked for two at 19:00.",
+        "inReplyTo": "<m1@example.test>",
+        "threadId": "t1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/users/me/messages/send",
+            "body": {
+              "raw": "TUlNRS1WZXJzaW9uOiAxLjANClRvOiBBZGEgPGFkYUBleGFtcGxlLnRlc3Q-DQpTdWJqZWN0OiBZb3VyIHRhYmxlDQpJbi1SZXBseS1UbzogPG0xQGV4YW1wbGUudGVzdD4NClJlZmVyZW5jZXM6IDxtMUBleGFtcGxlLnRlc3Q-DQpDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgNCkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6IGJhc2U2NA0KDQpRbTl2YTJWa0lHWnZjaUIwZDI4Z1lYUWdNVGs2TURBdQ",
+              "threadId": "t1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "m2",
+              "threadId": "t1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "m2",
+          "threadId": "t1"
+        }
+      }
+    },
+    {
+      "name": "a header that would carry a line break is refused before anything is sent",
+      "operation": "messages.compose",
+      "params": {
+        "user": "me"
+      },
+      "body": {
+        "to": "ada@example.test",
+        "subject": "x\r\nBcc: eve@example.test",
+        "text": "y"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

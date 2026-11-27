@@ -1,0 +1,13 @@
+{
+  "id": "graph",
+  "version": "1.0.0",
+  "label": "Microsoft Graph",
+  "kind": "http-api",
+  "schemes": ["client-credentials", "private-key-jwt"],
+  "destination": "https://graph.microsoft.com/v1.0",
+  "tokenUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/token",
+  "scope": "https://graph.microsoft.com/.default",
+  "redirects": ["*.sharepoint.com", "*.svc.ms"],
+  "webhook": "graph",
+  "help": "An Entra application's client id and secret (or its certificate), with the application permissions the pipelines need."
+}

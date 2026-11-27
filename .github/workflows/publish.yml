@@ -1,0 +1,44 @@
+# Publishes the package to npm when a maintainer pushes a tag `v<version>`, from a GitHub-hosted runner, with npm's trusted publishing (no token)
+# and `--provenance`: npm then holds a signed statement that this exact package was built from this repository by this workflow, which
+# syrmos-hub requires before it lists a version. It needs this repository public (npm records no provenance for a private one) and the
+# package's trusted publisher set on npmjs.com (see docs/PUBLISHING.md).
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: The tag is the package's version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "the tag $GITHUB_REF_NAME is not v$version"; exit 1; }
+
+      - name: The kit, at an exact version, with no install script
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.3.0
+
+      - name: The package folder, with syrmos-hub's own rules
+        run: npx --no-install syrmos-hub-check .
+
+      - name: No published item version is changed or goes back
+        run: node scripts/published-unchanged.mjs
+
+      - name: Publish with provenance
+        run: npm publish --provenance --access public

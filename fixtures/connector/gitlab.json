@@ -1,0 +1,391 @@
+{
+  "cases": [
+    {
+      "name": "a list of merge requests",
+      "operation": "pulls.list",
+      "params": {
+        "project": "42"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/merge_requests"
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "iid": 1
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "iid": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "a merge request between the same branches is looked for first",
+      "operation": "pulls.create",
+      "params": {
+        "project": "42"
+      },
+      "body": {
+        "source_branch": "f",
+        "target_branch": "main",
+        "title": "F"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/merge_requests",
+            "query": {
+              "state": "opened",
+              "source_branch": "f",
+              "target_branch": "main"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": []
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/merge_requests"
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "iid": 3
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "iid": 3
+        }
+      }
+    },
+    {
+      "name": "an issue made with a key is looked for by its label first",
+      "operation": "issues.create",
+      "params": {
+        "project": "42",
+        "key": "k1"
+      },
+      "body": {
+        "title": "T"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/issues",
+            "query": {
+              "labels": "k1",
+              "state": "all",
+              "per_page": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": []
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/issues",
+            "body": {
+              "title": "T",
+              "labels": "k1"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "iid": 5
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a note as text",
+      "operation": "issues.comment",
+      "params": {
+        "project": "42",
+        "issue": 5
+      },
+      "body": "hi",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/issues/5/notes",
+            "body": {
+              "body": "hi"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a release whose tag is not there yet is made",
+      "operation": "releases.create",
+      "params": {
+        "project": "42"
+      },
+      "body": {
+        "tag_name": "v1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/releases/v1"
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "message": "404 Not found"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/releases"
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "tag_name": "v1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a pipeline run is followed until its status ends",
+      "operation": "runs.dispatch",
+      "params": {
+        "project": "42"
+      },
+      "body": {
+        "ref": "main"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/pipeline",
+            "body": {
+              "ref": "main"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 77,
+              "status": "created"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/pipelines/77"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 77,
+              "status": "success"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 77,
+          "status": "success"
+        }
+      }
+    },
+    {
+      "name": "a search's page is at most 100 issues",
+      "operation": "issues.search",
+      "params": {
+        "project": "42",
+        "search": "x"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects/42/issues",
+            "query": {
+              "search": "x",
+              "per_page": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "iid": 1
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "iid": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "an issue closed by { to }",
+      "operation": "issues.transition",
+      "params": {
+        "project": "42",
+        "issue": 5
+      },
+      "body": {
+        "to": "closed"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/projects/42/issues/5",
+            "body": {
+              "state_event": "close"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "state": "closed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an issue assigned to a user's id",
+      "operation": "issues.assign",
+      "params": {
+        "project": "42",
+        "issue": 5
+      },
+      "body": {
+        "to": "12"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/projects/42/issues/5",
+            "body": {
+              "assignee_ids": [12]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "iid": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the projects the connection is a member of, at most 100 a page",
+      "operation": "projects.list",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/projects",
+            "query": {
+              "membership": "true",
+              "per_page": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": 42
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 42
+          }
+        ]
+      }
+    },
+    {
+      "name": "a file uploaded to a project, its markdown answered",
+      "operation": "uploads.create",
+      "params": {
+        "project": "42",
+        "filename": "report.csv"
+      },
+      "body": "a,b\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/projects/42/uploads"
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "markdown": "[report.csv](/uploads/x/report.csv)"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    }
+  ]
+}

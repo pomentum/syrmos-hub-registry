@@ -1,0 +1,14 @@
+{
+  "id": "graph-oauth",
+  "version": "1.0.0",
+  "label": "Microsoft Graph (a person's consent)",
+  "kind": "http-api",
+  "service": "graph",
+  "schemes": ["authorization-code"],
+  "destination": "https://graph.microsoft.com/v1.0",
+  "tokenUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/token",
+  "authorizeUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/authorize",
+  "scope": "https://graph.microsoft.com/.default offline_access",
+  "redirects": ["*.sharepoint.com", "*.svc.ms"],
+  "help": "An Entra application's client id and secret, its delegated permissions (Files.ReadWrite, Mail.Send and the rest) granted; the person connecting signs in when connected."
+}

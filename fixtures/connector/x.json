@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "a post of the payload's text",
+      "operation": "posts.create",
+      "body": "Released 1.2",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/tweets",
+            "body": {
+              "text": "Released 1.2"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "data": {
+                "id": "1850000000000000000",
+                "text": "Released 1.2"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a reply names the post it answers",
+      "operation": "posts.create",
+      "params": {
+        "reply_to": "1850000000000000000"
+      },
+      "body": "And tested",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/tweets",
+            "body": {
+              "reply": {
+                "in_reply_to_tweet_id": "1850000000000000000"
+              },
+              "text": "And tested"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "data": {
+                "id": "1850000000000000001"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a post deleted, never tried again",
+      "operation": "posts.delete",
+      "params": {
+        "id": "1850000000000000000"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/tweets/1850000000000000000"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "data": {
+                "deleted": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

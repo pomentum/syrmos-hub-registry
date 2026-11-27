@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "name": "a bulk sent as newline-delimited JSON",
+      "operation": "documents.bulk",
+      "params": {
+        "index": "docs"
+      },
+      "body": [
+        {
+          "t": "a"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/docs/_bulk",
+            "body": "{\"index\":{}}\n{\"t\":\"a\"}\n",
+            "headers": {
+              "content-type": "application/x-ndjson"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "errors": false,
+              "items": []
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "indexed": 1
+        },
+        "sent": 1,
+        "calls": 1
+      }
+    },
+    {
+      "name": "a search answers its hits",
+      "operation": "documents.search",
+      "params": {
+        "index": "logs-*,docs"
+      },
+      "body": {
+        "query": {
+          "match_all": {}
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/logs-*,docs/_search"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "hits": {
+                "hits": [
+                  {
+                    "_id": "a"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "_id": "a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an index that would reach another API is refused before anything is sent",
+      "operation": "documents.get",
+      "params": {
+        "index": "_cat",
+        "id": "x"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

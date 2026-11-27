@@ -1,0 +1,158 @@
+{
+  "id": "bitbucket",
+  "version": "1.0.0",
+  "label": "Bitbucket Cloud",
+  "service": "bitbucket",
+  "summary": "Bitbucket Cloud's REST API 2.0 with an access token: branches, commits, pull requests and their comments, and pipelines run and followed. Lists go on by the next address in the answer.",
+  "parameters": {
+    "workspace": {
+      "label": "Workspace",
+      "help": "The workspace's id",
+      "example": "acme"
+    },
+    "repo": {
+      "label": "Repository",
+      "help": "The repository's slug",
+      "example": "orders"
+    },
+    "pull": {
+      "label": "Pull request",
+      "help": "The pull request's id"
+    },
+    "pipeline": {
+      "label": "Pipeline",
+      "help": "The pipeline's uuid, with its braces"
+    },
+    "pagelen": {
+      "label": "Page size",
+      "help": "At most 100"
+    }
+  },
+  "operations": [
+    {
+      "id": "branches.list",
+      "label": "List branches",
+      "summary": "A repository's branches, a page at a time",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-refs/",
+      "method": "GET",
+      "path": "/repositories/{workspace}/{repo}/refs/branches",
+      "params": ["workspace", "repo"],
+      "query": ["pagelen", "q"],
+      "items": "values",
+      "paging": "url",
+      "next": {
+        "answer": "next",
+        "under": "/2.0"
+      },
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$"
+      }
+    },
+    {
+      "id": "commits.list",
+      "label": "List commits",
+      "summary": "A repository's commits, a page at a time",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-commits/",
+      "method": "GET",
+      "path": "/repositories/{workspace}/{repo}/commits",
+      "params": ["workspace", "repo"],
+      "query": ["pagelen", "include"],
+      "items": "values",
+      "paging": "url",
+      "next": {
+        "answer": "next",
+        "under": "/2.0"
+      },
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$"
+      }
+    },
+    {
+      "id": "pulls.list",
+      "label": "List pull requests",
+      "summary": "A repository's pull requests, a page at a time (params.state)",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/",
+      "method": "GET",
+      "path": "/repositories/{workspace}/{repo}/pullrequests",
+      "params": ["workspace", "repo"],
+      "query": ["state", "pagelen"],
+      "items": "values",
+      "paging": "url",
+      "next": {
+        "answer": "next",
+        "under": "/2.0"
+      },
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$"
+      }
+    },
+    {
+      "id": "pulls.create",
+      "label": "Create a pull request",
+      "summary": "Create a pull request from the payload (title, source, destination)",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/",
+      "method": "POST",
+      "path": "/repositories/{workspace}/{repo}/pullrequests",
+      "params": ["workspace", "repo"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$"
+      }
+    },
+    {
+      "id": "pulls.comment",
+      "label": "Comment on a pull request",
+      "summary": "Comment with the payload's text",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/",
+      "method": "POST",
+      "path": "/repositories/{workspace}/{repo}/pullrequests/{pull}/comments",
+      "params": ["workspace", "repo", "pull"],
+      "query": [],
+      "body": "json",
+      "helpers": ["comment-document"],
+      "once": true,
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$",
+        "pull": "^[0-9]{1,10}$"
+      }
+    },
+    {
+      "id": "pipelines.run",
+      "label": "Run a pipeline",
+      "summary": "Run the pipeline of a branch or a custom one from the payload's target",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pipelines/",
+      "method": "POST",
+      "path": "/repositories/{workspace}/{repo}/pipelines",
+      "params": ["workspace", "repo"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$"
+      }
+    },
+    {
+      "id": "pipelines.get",
+      "label": "Get a pipeline",
+      "summary": "A pipeline run by its uuid, with its state",
+      "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pipelines/",
+      "method": "GET",
+      "path": "/repositories/{workspace}/{repo}/pipelines/{pipeline}",
+      "params": ["workspace", "repo", "pipeline"],
+      "query": [],
+      "patterns": {
+        "workspace": "^[A-Za-z0-9_.-]{1,100}$",
+        "repo": "^[A-Za-z0-9_.-]{1,100}$",
+        "pipeline": "^\\{[0-9a-f-]{36}\\}$"
+      }
+    }
+  ]
+}

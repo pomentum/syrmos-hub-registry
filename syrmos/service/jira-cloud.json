@@ -1,0 +1,15 @@
+{
+  "id": "jira-cloud",
+  "version": "1.0.1",
+  "label": "Jira Cloud",
+  "kind": "http-api",
+  "schemes": ["basic"],
+  "destination": "https://<site>.atlassian.net",
+  "webhook": "jira",
+  "login": {
+    "label": "E-mail and API token",
+    "user": "E-mail",
+    "password": "API token"
+  },
+  "help": "The account's e-mail address and an API token made at id.atlassian.com."
+}

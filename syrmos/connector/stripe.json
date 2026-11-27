@@ -1,0 +1,225 @@
+{
+  "id": "stripe",
+  "version": "1.0.0",
+  "label": "Stripe",
+  "service": "stripe",
+  "summary": "Stripe's API with a secret or restricted key: customers, payment intents and refunds, and events. A body is the payload as an object, sent form-encoded as Stripe takes it; each call carries the node's idempotency key, so a create sent again is the one Stripe made. Lists go on from their last item.",
+  "parameters": {
+    "id": {
+      "label": "Id",
+      "help": "The object's id, from the answer that made it",
+      "example": "cus_NffrFeUfNV2Hib"
+    },
+    "limit": {
+      "label": "Page size",
+      "help": "1 to 100, 10 when left out"
+    },
+    "customer": {
+      "label": "Customer",
+      "help": "Only the objects of this customer's id"
+    },
+    "type": {
+      "label": "Event type",
+      "help": "Only events of this type",
+      "example": "payment_intent.succeeded"
+    }
+  },
+  "operations": [
+    {
+      "id": "customers.create",
+      "label": "Create a customer",
+      "summary": "Create a customer from the payload (email, name, metadata)",
+      "docs": "https://docs.stripe.com/api/customers/create",
+      "method": "POST",
+      "path": "/customers",
+      "params": [],
+      "query": [],
+      "body": "form"
+    },
+    {
+      "id": "customers.get",
+      "label": "Get a customer",
+      "summary": "Read a customer by its id",
+      "docs": "https://docs.stripe.com/api/customers/retrieve",
+      "method": "GET",
+      "path": "/customers/{id}",
+      "params": ["id"],
+      "query": [],
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "customers.update",
+      "label": "Update a customer",
+      "summary": "Change a customer by its id",
+      "docs": "https://docs.stripe.com/api/customers/update",
+      "method": "POST",
+      "path": "/customers/{id}",
+      "params": ["id"],
+      "query": [],
+      "body": "form",
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "customers.list",
+      "label": "List customers",
+      "summary": "Customers a page at a time, newest first (params.email narrows)",
+      "docs": "https://docs.stripe.com/api/customers/list",
+      "method": "GET",
+      "path": "/customers",
+      "params": [],
+      "query": ["email", "limit"],
+      "items": "data",
+      "paging": "after-last",
+      "last": {
+        "param": "starting_after",
+        "field": "id",
+        "more": "has_more"
+      }
+    },
+    {
+      "id": "payment-intents.create",
+      "label": "Create a payment intent",
+      "summary": "Create a payment intent from the payload (amount, currency, customer, metadata)",
+      "docs": "https://docs.stripe.com/api/payment_intents/create",
+      "method": "POST",
+      "path": "/payment_intents",
+      "params": [],
+      "query": [],
+      "body": "form"
+    },
+    {
+      "id": "payment-intents.get",
+      "label": "Get a payment intent",
+      "summary": "Read a payment intent by its id",
+      "docs": "https://docs.stripe.com/api/payment_intents/retrieve",
+      "method": "GET",
+      "path": "/payment_intents/{id}",
+      "params": ["id"],
+      "query": [],
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "payment-intents.confirm",
+      "label": "Confirm a payment intent",
+      "summary": "Confirm a payment intent by its id",
+      "docs": "https://docs.stripe.com/api/payment_intents/confirm",
+      "method": "POST",
+      "path": "/payment_intents/{id}/confirm",
+      "params": ["id"],
+      "query": [],
+      "body": "form",
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "payment-intents.capture",
+      "label": "Capture a payment intent",
+      "summary": "Capture an authorised payment intent by its id",
+      "docs": "https://docs.stripe.com/api/payment_intents/capture",
+      "method": "POST",
+      "path": "/payment_intents/{id}/capture",
+      "params": ["id"],
+      "query": [],
+      "body": "form",
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "payment-intents.cancel",
+      "label": "Cancel a payment intent",
+      "summary": "Cancel a payment intent by its id",
+      "docs": "https://docs.stripe.com/api/payment_intents/cancel",
+      "method": "POST",
+      "path": "/payment_intents/{id}/cancel",
+      "params": ["id"],
+      "query": [],
+      "body": "form",
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "payment-intents.list",
+      "label": "List payment intents",
+      "summary": "Payment intents a page at a time (params.customer narrows)",
+      "docs": "https://docs.stripe.com/api/payment_intents/list",
+      "method": "GET",
+      "path": "/payment_intents",
+      "params": [],
+      "query": ["customer", "limit"],
+      "items": "data",
+      "paging": "after-last",
+      "last": {
+        "param": "starting_after",
+        "field": "id",
+        "more": "has_more"
+      }
+    },
+    {
+      "id": "refunds.create",
+      "label": "Create a refund",
+      "summary": "Refund a payment intent from the payload (payment_intent, amount, reason)",
+      "docs": "https://docs.stripe.com/api/refunds/create",
+      "method": "POST",
+      "path": "/refunds",
+      "params": [],
+      "query": [],
+      "body": "form"
+    },
+    {
+      "id": "refunds.get",
+      "label": "Get a refund",
+      "summary": "Read a refund by its id",
+      "docs": "https://docs.stripe.com/api/refunds/retrieve",
+      "method": "GET",
+      "path": "/refunds/{id}",
+      "params": ["id"],
+      "query": [],
+      "patterns": {
+        "id": "^[A-Za-z0-9_]{1,255}$"
+      }
+    },
+    {
+      "id": "refunds.list",
+      "label": "List refunds",
+      "summary": "Refunds a page at a time",
+      "docs": "https://docs.stripe.com/api/refunds/list",
+      "method": "GET",
+      "path": "/refunds",
+      "params": [],
+      "query": ["payment_intent", "limit"],
+      "items": "data",
+      "paging": "after-last",
+      "last": {
+        "param": "starting_after",
+        "field": "id",
+        "more": "has_more"
+      }
+    },
+    {
+      "id": "events.list",
+      "label": "List events",
+      "summary": "Events a page at a time, newest first (params.type narrows)",
+      "docs": "https://docs.stripe.com/api/events/list",
+      "method": "GET",
+      "path": "/events",
+      "params": [],
+      "query": ["type", "limit"],
+      "items": "data",
+      "paging": "after-last",
+      "last": {
+        "param": "starting_after",
+        "field": "id",
+        "more": "has_more"
+      }
+    }
+  ]
+}

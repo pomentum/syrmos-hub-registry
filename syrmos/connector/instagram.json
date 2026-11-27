@@ -1,0 +1,70 @@
+{
+  "id": "instagram",
+  "version": "1.0.0",
+  "label": "Instagram",
+  "service": "instagram",
+  "summary": "An Instagram business account through Meta's Graph API as the person who connected it: an image or a reel staged as a container, then published; the account's media read a page at a time. Its events come in through the meta form.",
+  "parameters": {
+    "account": {
+      "label": "Account",
+      "help": "The Instagram business account's id"
+    },
+    "creation_id": {
+      "label": "Container",
+      "help": "The container's id, from the answer that staged it"
+    }
+  },
+  "operations": [
+    {
+      "id": "media.stage",
+      "label": "Stage a post",
+      "summary": "Stage the payload (image_url or video_url, caption, media_type) as a container to publish",
+      "docs": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "method": "POST",
+      "path": "/{account}/media",
+      "params": ["account"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "account": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "media.publish",
+      "label": "Publish a post",
+      "summary": "Publish a staged container (params.creation_id)",
+      "docs": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media_publish",
+      "method": "POST",
+      "path": "/{account}/media_publish",
+      "params": ["account"],
+      "query": [],
+      "send": {
+        "params": ["creation_id"]
+      },
+      "once": true,
+      "patterns": {
+        "account": "^[0-9]{1,30}$",
+        "creation_id": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "media.list",
+      "label": "List the account's media",
+      "summary": "Its posts, newest first, a page at a time",
+      "docs": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "method": "GET",
+      "path": "/{account}/media",
+      "params": ["account"],
+      "query": ["fields", "limit"],
+      "items": "data",
+      "paging": "url",
+      "next": {
+        "answer": "paging.next",
+        "under": "/v21.0"
+      },
+      "patterns": {
+        "account": "^[0-9]{1,30}$"
+      }
+    }
+  ]
+}

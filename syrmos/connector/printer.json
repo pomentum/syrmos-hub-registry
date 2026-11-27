@@ -1,0 +1,105 @@
+{
+  "id": "printer",
+  "version": "1.0.0",
+  "label": "Printer",
+  "kind": "printer",
+  "summary": "A printer of the spur's machine or site, as the machine's local policy gives it: a print queue of its own system (CUPS on Linux, by IPP on its loopback; the print spooler on Windows), a label printer's raw port, or a USB line printer, printed to by the spur's own agent, never through the platform. A target given to read alone answers its status and prints nothing. The spur renders nothing itself: a CUPS queue takes PDF, PNG and text, and a raw target, or a Windows queue, takes the printer's own language.",
+  "parameters": {
+    "format": {
+      "label": "Format",
+      "help": "What the payload is: pdf, png or text through a CUPS queue; zpl (text) or raw (base64 of the printer's own language) to a raw port, a line printer or a Windows queue",
+      "example": "pdf"
+    },
+    "title": {
+      "label": "Title",
+      "help": "The job's name in the queue; Syrmos unless set",
+      "example": "Invoice 42"
+    },
+    "job": {
+      "label": "Job",
+      "help": "A job's number, as printing it answered; only jobs this spur printed on this target since its agent started",
+      "example": "17"
+    }
+  },
+  "operations": [
+    {
+      "id": "job.print",
+      "label": "Print a document",
+      "summary": "The payload is the document, at most 7 MiB: text as it is for text and zpl, base64 for pdf, png and raw. A queue answers the job's number and state; a raw target the bytes it took",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "print"
+        },
+        "params": ["format", "title"],
+        "payload": "document"
+      },
+      "body": "json",
+      "codes": {
+        "400": "printer_request_invalid",
+        "403": "printer_target_not_allowed",
+        "404": "printer_not_found",
+        "409": "printer_not_on_a_spur",
+        "413": "printer_document_too_large",
+        "415": "printer_format_not_taken",
+        "502": "printer_unreachable"
+      },
+      "patterns": {
+        "format": "^(?:pdf|png|text|zpl|raw)$",
+        "title": "^[\\x20-\\x7e]{1,127}$"
+      }
+    },
+    {
+      "id": "job.status",
+      "label": "Read a job's state",
+      "summary": "A job's state in a queue: pending, held, processing, stopped, canceled, aborted or completed (gone: the Windows spooler no longer holds it), and why",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "job"
+        },
+        "params": ["job"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "printer_request_invalid",
+        "403": "printer_target_not_allowed",
+        "404": "printer_not_found",
+        "409": "printer_not_on_a_spur",
+        "502": "printer_unreachable"
+      },
+      "patterns": {
+        "job": "^[1-9][0-9]{0,9}$"
+      }
+    },
+    {
+      "id": "printer.status",
+      "label": "Read the printer's state",
+      "summary": "A queue's state (idle, processing or stopped), its reasons (media-empty, paused), whether it takes jobs and how many it holds; a raw target says only that it is there",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "status"
+        },
+        "params": []
+      },
+      "body": "json",
+      "codes": {
+        "400": "printer_request_invalid",
+        "403": "printer_target_not_allowed",
+        "404": "printer_not_found",
+        "409": "printer_not_on_a_spur",
+        "502": "printer_unreachable"
+      }
+    }
+  ]
+}

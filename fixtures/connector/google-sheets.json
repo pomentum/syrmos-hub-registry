@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "a booking appended as a row",
+      "operation": "values.append",
+      "params": {
+        "spreadsheet": "s1",
+        "range": "Bookings!A1",
+        "valueInputOption": "USER_ENTERED"
+      },
+      "body": {
+        "values": [["2026-11-12", "19:00", "Ada", 2]]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/spreadsheets/s1/values/Bookings!A1:append",
+            "query": {
+              "valueInputOption": "USER_ENTERED"
+            },
+            "body": {
+              "values": [["2026-11-12", "19:00", "Ada", 2]]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "updates": {
+                "updatedRows": 1
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "updates": {
+            "updatedRows": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "a range read as rows",
+      "operation": "values.get",
+      "params": {
+        "spreadsheet": "s1",
+        "range": "Bookings!A1:D"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/spreadsheets/s1/values/Bookings!A1:D"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "range": "Bookings!A1:D2",
+              "values": [["Date", "Time"]]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "range": "Bookings!A1:D2",
+          "values": [["Date", "Time"]]
+        }
+      }
+    },
+    {
+      "name": "a way of reading values Google does not have is refused before anything is sent",
+      "operation": "values.update",
+      "params": {
+        "spreadsheet": "s1",
+        "range": "A1",
+        "valueInputOption": "GUESS"
+      },
+      "body": {
+        "values": [[1]]
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

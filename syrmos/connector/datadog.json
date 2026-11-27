@@ -1,0 +1,42 @@
+{
+  "id": "datadog",
+  "version": "1.0.0",
+  "label": "Datadog",
+  "service": "datadog",
+  "summary": "A pipeline's figures and events sent to Datadog: series as the payload's { series: [{ metric, type, points: [{ timestamp, value }], tags }] }, an event as { title, text, tags }, and the key checked.",
+  "operations": [
+    {
+      "id": "series.submit",
+      "label": "Submit series",
+      "summary": "Submit the payload's series",
+      "docs": "https://docs.datadoghq.com/api/latest/metrics/#submit-metrics",
+      "method": "POST",
+      "path": "/api/v2/series",
+      "params": [],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "events.post",
+      "label": "Post an event",
+      "summary": "Post the payload as an event of the event stream",
+      "docs": "https://docs.datadoghq.com/api/latest/events/#post-an-event",
+      "method": "POST",
+      "path": "/api/v1/events",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "key.validate",
+      "label": "Check the key",
+      "summary": "Whether the connection's API key is valid",
+      "docs": "https://docs.datadoghq.com/api/latest/authentication/#validate-api-key",
+      "method": "GET",
+      "path": "/api/v1/validate",
+      "params": [],
+      "query": []
+    }
+  ]
+}

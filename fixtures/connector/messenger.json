@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "name": "a text sent to a person as a response",
+      "operation": "messages.text",
+      "params": {
+        "page": "42",
+        "to": "7001"
+      },
+      "body": "We open at 9",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/42/messages",
+            "body": {
+              "messaging_type": "RESPONSE",
+              "recipient": {
+                "id": "7001"
+              },
+              "message": {
+                "text": "We open at 9"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "recipient_id": "7001",
+              "message_id": "m_AbC"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "message_id": "m_AbC"
+        }
+      }
+    },
+    {
+      "name": "an update outside the window sent with an approved tag",
+      "operation": "messages.text",
+      "params": {
+        "page": "42",
+        "to": "7001",
+        "messaging_type": "MESSAGE_TAG",
+        "tag": "ACCOUNT_UPDATE"
+      },
+      "body": "Your account changed",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/42/messages",
+            "body": {
+              "messaging_type": "MESSAGE_TAG",
+              "recipient": {
+                "id": "7001"
+              },
+              "tag": "ACCOUNT_UPDATE",
+              "message": {
+                "text": "Your account changed"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "recipient_id": "7001",
+              "message_id": "m_AbC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a message object with quick replies",
+      "operation": "messages.send",
+      "params": {
+        "page": "42",
+        "to": "7001"
+      },
+      "body": {
+        "text": "Pick one",
+        "quick_replies": [
+          {
+            "content_type": "text",
+            "title": "Yes",
+            "payload": "YES"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/42/messages",
+            "body": {
+              "messaging_type": "RESPONSE",
+              "recipient": {
+                "id": "7001"
+              },
+              "message": {
+                "text": "Pick one",
+                "quick_replies": [
+                  {
+                    "content_type": "text",
+                    "title": "Yes",
+                    "payload": "YES"
+                  }
+                ]
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "recipient_id": "7001",
+              "message_id": "m_AbC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a sender action alone, with the recipient and nothing else",
+      "operation": "actions.send",
+      "params": {
+        "page": "42",
+        "to": "7001",
+        "action": "typing_on"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/42/messages",
+            "body": {
+              "recipient": {
+                "id": "7001"
+              },
+              "sender_action": "typing_on"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "recipient_id": "7001"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "an action Messenger does not have is refused before anything is sent",
+      "operation": "actions.send",
+      "params": {
+        "page": "42",
+        "to": "7001",
+        "action": "dance"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}

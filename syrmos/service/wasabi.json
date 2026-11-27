@@ -1,0 +1,10 @@
+{
+  "id": "wasabi",
+  "version": "1.0.0",
+  "label": "Wasabi",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "https://s3.<region>.wasabisys.com",
+  "addressing": "virtual",
+  "help": "A Wasabi access key and secret key, for a sub-user allowed this bucket only."
+}

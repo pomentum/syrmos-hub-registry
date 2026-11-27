@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "name": "mail sent as a user",
+      "operation": "mail.send",
+      "params": {
+        "user": "ada@example.com"
+      },
+      "body": {
+        "message": {
+          "subject": "Report"
+        }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/users/ada@example.com/sendMail",
+            "body": {
+              "message": {
+                "subject": "Report"
+              }
+            }
+          },
+          "answer": {
+            "status": 202
+          }
+        }
+      ],
+      "result": {
+        "status": 202
+      }
+    },
+    {
+      "name": "messages a page at a time by @odata.nextLink, the base path left out",
+      "operation": "messages.list",
+      "params": {
+        "user": "ada@example.com",
+        "$top": 10
+      },
+      "pages": 2,
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/ada@example.com/messages",
+            "query": {
+              "$top": "10"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": "m1"
+                }
+              ],
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/ada@example.com/messages?$skip=10"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/ada@example.com/messages",
+            "query": {
+              "$skip": "10"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [
+                {
+                  "id": "m2"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "m1"
+          },
+          {
+            "id": "m2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a file written at its path in a drive",
+      "operation": "files.put",
+      "params": {
+        "drive": "b!x",
+        "path": "Reports/q3.csv"
+      },
+      "body": "a,b\n1,2\n",
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/drives/b!x/root:/Reports/q3.csv:/content"
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": "f1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a next address outside the base path is not followed",
+      "operation": "events.list",
+      "params": {
+        "user": "ada@example.com"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/ada@example.com/events"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "value": [],
+              "@odata.nextLink": "https://graph.microsoft.com/beta/users/x/events"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": []
+      }
+    }
+  ]
+}

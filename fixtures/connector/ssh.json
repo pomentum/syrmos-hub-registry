@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "a named command run with its values, its output answered",
+      "operation": "run",
+      "params": {
+        "command": "restart",
+        "values": { "service": "orders" }
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "command": "restart", "values": { "service": "orders" } }
+          },
+          "answer": {
+            "status": 200,
+            "body": { "exit": 0, "stdout": "restarted orders", "stderr": "", "truncated": false }
+          }
+        }
+      ],
+      "result": {
+        "body": { "exit": 0, "stdout": "restarted orders", "stderr": "", "truncated": false }
+      }
+    },
+    {
+      "name": "a command that exits other than 0 fails the step by its code",
+      "operation": "run",
+      "params": { "command": "restart", "values": { "service": "orders" } },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "command": "restart", "values": { "service": "orders" } }
+          },
+          "answer": {
+            "status": 422,
+            "body": {
+              "exit": 1,
+              "stdout": "",
+              "stderr": "no such service",
+              "truncated": false,
+              "detail": "restart exited with 1"
+            }
+          }
+        }
+      ],
+      "error": { "code": "ssh_exit" }
+    },
+    {
+      "name": "a command's name that is not one refused before the call",
+      "operation": "run",
+      "params": { "command": "rm -rf /" },
+      "exchanges": [],
+      "error": { "code": "connector_invalid_input" }
+    }
+  ]
+}

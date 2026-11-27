@@ -1,0 +1,17 @@
+{
+  "name": "@pomentum/syrmos-hub-registry",
+  "version": "1.0.0",
+  "description": "Pomentum's connectors and services for Syrmos, published on syrmos-hub.",
+  "license": "Apache-2.0",
+  "author": "Pomentum",
+  "homepage": "https://www.pomentum.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pomentum/syrmos-hub-registry.git"
+  },
+  "keywords": ["syrmos-hub-item", "syrmos", "pomentum", "connectors"],
+  "files": ["syrmos"],
+  "publishConfig": {
+    "access": "public"
+  }
+}

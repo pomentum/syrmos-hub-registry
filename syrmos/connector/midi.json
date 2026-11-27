@@ -1,0 +1,262 @@
+{
+  "id": "midi",
+  "version": "1.1.3",
+  "label": "MIDI",
+  "kind": "midi",
+  "summary": "A MIDI port of the spur the cell runs on: events played now or at a time ahead, the spur's clock or a device's followed, every held note released; played by the spur's own agent, never through the platform, so it plays on when the network is gone.",
+  "parameters": {
+    "channel": {
+      "label": "Channel",
+      "help": "1 to 16, as players count them",
+      "example": "1"
+    },
+    "note": {
+      "label": "Note",
+      "help": "0 to 127; middle C is 60",
+      "example": "60"
+    },
+    "velocity": {
+      "label": "Velocity",
+      "help": "1 to 127",
+      "example": "100"
+    },
+    "duration": {
+      "label": "Length",
+      "help": "How long the note sounds, in milliseconds, at most 60000",
+      "example": "500"
+    },
+    "controller": {
+      "label": "Controller",
+      "help": "0 to 127 (1 the modulation wheel, 7 the volume, 74 a filter's cutoff on many synths)",
+      "example": "74"
+    },
+    "value": {
+      "label": "Value",
+      "help": "0 to 127",
+      "example": "64"
+    },
+    "program": {
+      "label": "Program",
+      "help": "0 to 127; a synth often shows it one higher",
+      "example": "0"
+    },
+    "bpm": {
+      "label": "Tempo",
+      "help": "Beats a minute, 20 to 300",
+      "example": "120"
+    },
+    "run": {
+      "label": "Running",
+      "help": "true starts the clock or changes its tempo; false stops it and releases the port's notes",
+      "example": "true"
+    },
+    "from": {
+      "label": "Follow",
+      "help": "Another MIDI connection of this cell, whose port plays the clock to follow: a drum machine, a synth or a DAW as master",
+      "example": "digitakt",
+      "connection": "midi"
+    },
+    "hold": {
+      "label": "Hold",
+      "help": "Beats the clock goes on at its last tempo when the source falls silent, before the port is sent Stop; 1 to 64, eight unless set",
+      "example": "8"
+    },
+    "meter": {
+      "label": "Meter",
+      "help": "Beats a bar over the note a beat is, as 4/4, 3/4 or 6/8: the bars told are counted under it, since MIDI clock carries no time signature",
+      "example": "4/4"
+    },
+    "beats": {
+      "label": "Tell",
+      "help": "none, bar or beat: what of the song's place the followed connection's events also tell",
+      "example": "bar"
+    },
+    "loopGuard": {
+      "label": "Loop guard",
+      "help": "true when the spur's own clock can come back into the port followed (a synth's soft thru, a chain closed round): its echo is refused",
+      "example": "false"
+    }
+  },
+  "operations": [
+    {
+      "id": "events.send",
+      "label": "Send events",
+      "summary": "The payload's events, a list of MIDI messages as JSON ({\"type\": \"noteOn\", \"channel\": 1, \"note\": 60, \"velocity\": 100}), each played now or `at` milliseconds ahead; one that does not read refuses them all",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "send"
+        },
+        "payload": "events"
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      }
+    },
+    {
+      "id": "note.play",
+      "label": "Play a note",
+      "summary": "One note on, and its note off after its length: the spur times it, whatever the pipeline does next",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "note"
+        },
+        "params": ["channel", "note", "velocity", "duration"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      },
+      "patterns": {
+        "channel": "^(?:[1-9]|1[0-6])$",
+        "note": "^(?:[0-9]|[1-9][0-9]|1[01][0-9]|12[0-7])$",
+        "velocity": "^(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-7])$",
+        "duration": "^(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|60000)$"
+      }
+    },
+    {
+      "id": "cc.set",
+      "label": "Set a controller",
+      "summary": "A control change: a knob, a fader or a pedal, by its controller number",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "cc"
+        },
+        "params": ["channel", "controller", "value"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      },
+      "patterns": {
+        "channel": "^(?:[1-9]|1[0-6])$",
+        "controller": "^(?:[0-9]|[1-9][0-9]|1[01][0-9]|12[0-7])$",
+        "value": "^(?:[0-9]|[1-9][0-9]|1[01][0-9]|12[0-7])$"
+      }
+    },
+    {
+      "id": "program.change",
+      "label": "Change the program",
+      "summary": "A program change: the sound or patch a channel plays",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "program"
+        },
+        "params": ["channel", "program"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      },
+      "patterns": {
+        "channel": "^(?:[1-9]|1[0-6])$",
+        "program": "^(?:[0-9]|[1-9][0-9]|1[01][0-9]|12[0-7])$"
+      }
+    },
+    {
+      "id": "clock.set",
+      "label": "Start, change or stop the clock",
+      "summary": "The spur's own clock on the port, 24 pulses a quarter note with Start and Stop; it keeps time on its own, with or without the network. A port that follows a device goes back to its own clock, or with false stops following",
+      "docs": "The spur writes every pulse on its grid. When the system holds the port's writes, a short hold is caught up and one past a beat is resynchronised with Stop, a Song Position and Continue. Many synths ignore the Song Position and resume where they stopped, and many run on their own clock when pulses stop coming; such a synth can end off the grid after a long hold until its next Start (the spur's status counts each resync). Set a synth's USB to MIDI only when the spur clocks it; where its USB audio is wanted too, clock it on its DIN MIDI through an interface. Plug every MIDI device in before the clock starts and unplug none while it runs: on Windows one that comes or goes holds the other ports' writes for about 30 s.",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "clock"
+        },
+        "params": ["bpm", "run"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      },
+      "patterns": {
+        "bpm": "^(?:[2-9][0-9]|[12][0-9]{2}|300)(?:\\.[0-9]{1,2})?$",
+        "run": "^(?:true|false)$"
+      }
+    },
+    {
+      "id": "clock.follow",
+      "label": "Follow a device's clock",
+      "summary": "The port is clocked by the clock that comes into another MIDI connection of this cell, steadied and with its count kept, its own clock stopped; the transport, tempo and song's place are told on the followed connection's events",
+      "docs": "The followed device is the master: its Start, Stop and Continue go out at once, and between Start and Stop every pulse it sends goes out, none added and none dropped. The device must send its transport (on many synths a setting of its own, such as Transport Send) or the port is clocked but never started. A port follows one device; several ports may follow the same one; a port followed is never clocked. What happens is told on the followed connection's events (the webhook of a MIDI input), each of the type clock: start, stop, continue, position (a Song Position, in sixteenths, while stopped), tempo (when it moves), lost (the device silent: the clock held), back (heard again after Stop), count (pulses heard and sent differ), and bar or beat when asked. They come late by the pipeline's own event loop: never play notes on them. Set the clock with Start, change or stop the clock to take the port back.",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "follow"
+        },
+        "params": ["from", "hold", "meter", "beats", "loopGuard"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "midi_event_invalid",
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      },
+      "patterns": {
+        "from": "^[a-z0-9][a-z0-9-]{0,62}$",
+        "hold": "^(?:[1-9]|[1-5][0-9]|6[0-4])$",
+        "meter": "^(?:[1-9]|[12][0-9]|3[0-2])/(?:1|2|4|8|16|32)$",
+        "beats": "^(?:none|bar|beat)$",
+        "loopGuard": "^(?:true|false)$"
+      }
+    },
+    {
+      "id": "notes.release",
+      "label": "Release every note",
+      "summary": "A panic: every note held on the port released, then All Notes Off on every channel",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "panic"
+        }
+      },
+      "body": "json",
+      "codes": {
+        "403": "midi_port_not_allowed",
+        "409": "midi_not_on_a_spur",
+        "410": "midi_port_gone"
+      }
+    }
+  ]
+}

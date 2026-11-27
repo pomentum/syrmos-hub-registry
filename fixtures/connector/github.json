@@ -1,0 +1,660 @@
+{
+  "cases": [
+    {
+      "name": "a list a page at a time, with where it goes on",
+      "operation": "issues.list",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "state": "open"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/issues",
+            "query": {
+              "state": "open"
+            },
+            "headers": {
+              "accept": "application/vnd.github+json"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "number": 1
+              }
+            ],
+            "headers": {
+              "link": "</c/conn/repos/acme/shop/issues?state=open&page=2>; rel=\"next\""
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 200,
+        "body": [
+          {
+            "number": 1
+          }
+        ],
+        "next": "/c/conn/repos/acme/shop/issues?state=open&page=2"
+      }
+    },
+    {
+      "name": "a pull request open from the same branch is found, not made",
+      "operation": "pulls.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop"
+      },
+      "body": {
+        "head": "feature",
+        "base": "main",
+        "title": "Feature"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/pulls",
+            "query": {
+              "state": "open",
+              "head": "acme:feature",
+              "base": "main"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "number": 7
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "found": true,
+        "body": {
+          "number": 7
+        }
+      }
+    },
+    {
+      "name": "an issue made with a key is looked for by its label first",
+      "operation": "issues.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "key": "rel-1"
+      },
+      "body": {
+        "title": "Release"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/search/issues",
+            "query": {
+              "q": "repo:acme/shop is:issue label:\"rel-1\"",
+              "per_page": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": []
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues",
+            "body": {
+              "title": "Release",
+              "labels": ["rel-1"]
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "number": 9
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "number": 9
+        }
+      }
+    },
+    {
+      "name": "a comment as text",
+      "operation": "issues.comment",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "issue": 7
+      },
+      "body": "Built.",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues/7/comments",
+            "body": {
+              "body": "Built."
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a release whose tag is not there yet is made",
+      "operation": "releases.create",
+      "params": {
+        "owner": "acme",
+        "repo": "shop"
+      },
+      "body": {
+        "tag_name": "v1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/releases/tags/v1"
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "message": "Not Found"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/releases",
+            "body": {
+              "tag_name": "v1"
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 3
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": 3
+        }
+      }
+    },
+    {
+      "name": "a dispatched workflow is followed to its run's end",
+      "operation": "runs.dispatch",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "workflow_id": "ci.yml"
+      },
+      "body": {
+        "ref": "main"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/actions/workflows/ci.yml/dispatches",
+            "body": {
+              "ref": "main",
+              "return_run_details": true
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "workflow_run_id": 55
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/repos/acme/shop/actions/runs/55"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 55,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 55,
+          "conclusion": "success"
+        }
+      }
+    },
+    {
+      "name": "a search's page is at most 100 issues",
+      "operation": "issues.search",
+      "params": {
+        "q": "is:open"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/search/issues",
+            "query": {
+              "q": "is:open",
+              "per_page": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "number": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "number": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "an issue closed by { to }",
+      "operation": "issues.transition",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "issue": 7
+      },
+      "body": {
+        "to": "closed"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/repos/acme/shop/issues/7",
+            "body": {
+              "state": "closed"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "state": "closed"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "state": "closed"
+        }
+      }
+    },
+    {
+      "name": "an issue assigned by { to }",
+      "operation": "issues.assign",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "issue": 7
+      },
+      "body": {
+        "to": "ada"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues/7/assignees",
+            "body": {
+              "assignees": ["ada"]
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "number": 7
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    },
+    {
+      "name": "a 429 waited out within the node's retries",
+      "operation": "issues.comment",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "issue": 7
+      },
+      "body": "Built.",
+      "retries": 1,
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues/7/comments"
+          },
+          "answer": {
+            "status": 429,
+            "headers": {
+              "retry-after": "1"
+            },
+            "body": {
+              "message": "rate limited"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues/7/comments",
+            "body": {
+              "body": "Built."
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 2
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": 2
+        }
+      }
+    },
+    {
+      "name": "a provider's refusal fails the call with its status",
+      "operation": "issues.comment",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "issue": 7
+      },
+      "body": "Built.",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/issues/7/comments"
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "message": "Resource not accessible by integration"
+            }
+          }
+        }
+      ],
+      "error": {
+        "status": 403
+      }
+    },
+    {
+      "name": "a project's items a page at a time, by the cursor in the Link header",
+      "operation": "projects.items",
+      "params": {
+        "org": "acme",
+        "project_number": 3,
+        "per_page": 50
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/orgs/acme/projectsV2/3/items",
+            "query": {
+              "per_page": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": 1001
+              }
+            ],
+            "headers": {
+              "link": "</c/conn/orgs/acme/projectsV2/3/items?per_page=50&after=Y3Vyc29y>; rel=\"next\""
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 1001
+          }
+        ],
+        "next": "/c/conn/orgs/acme/projectsV2/3/items?per_page=50&after=Y3Vyc29y"
+      }
+    },
+    {
+      "name": "an issue added to a project by its repository and number",
+      "operation": "projects.item-add",
+      "params": {
+        "org": "acme",
+        "project_number": 3
+      },
+      "body": {
+        "type": "Issue",
+        "owner": "acme",
+        "repo": "orders",
+        "number": 42
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/orgs/acme/projectsV2/3/items",
+            "body": {
+              "type": "Issue",
+              "owner": "acme",
+              "repo": "orders",
+              "number": 42
+            }
+          },
+          "answer": {
+            "status": 201,
+            "body": {
+              "id": 1002
+            }
+          }
+        }
+      ],
+      "result": {
+        "status": 201,
+        "body": {
+          "id": 1002
+        }
+      }
+    },
+    {
+      "name": "an item's field values set by the fields' ids",
+      "operation": "projects.item-update",
+      "params": {
+        "org": "acme",
+        "project_number": 3,
+        "item_id": 1002
+      },
+      "body": {
+        "fields": [
+          {
+            "id": 7,
+            "value": "opt-done"
+          }
+        ]
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/orgs/acme/projectsV2/3/items/1002",
+            "body": {
+              "fields": [
+                {
+                  "id": 7,
+                  "value": "opt-done"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 1002
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a project's fields, to find the ids an update names",
+      "operation": "projects.fields",
+      "params": {
+        "org": "acme",
+        "project_number": 3
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/orgs/acme/projectsV2/3/fields"
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": 7,
+                "name": "Status",
+                "data_type": "single_select"
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 7,
+            "name": "Status"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a user's projects",
+      "operation": "projects.list-user",
+      "params": {
+        "username": "octocat"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/octocat/projectsV2"
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "number": 1
+              }
+            ]
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "number": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "a run's deployments approved after a review",
+      "operation": "runs.review",
+      "params": {
+        "owner": "acme",
+        "repo": "shop",
+        "run_id": 55
+      },
+      "body": {
+        "environment_ids": [161171787],
+        "state": "approved",
+        "comment": "Reviewed in Syrmos"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/repos/acme/shop/actions/runs/55/pending_deployments",
+            "body": {
+              "environment_ids": [161171787],
+              "state": "approved",
+              "comment": "Reviewed in Syrmos"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": [
+              {
+                "id": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

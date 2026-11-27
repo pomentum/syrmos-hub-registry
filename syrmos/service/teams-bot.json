@@ -1,0 +1,11 @@
+{
+  "id": "teams-bot",
+  "version": "1.0.0",
+  "label": "Microsoft Teams bot",
+  "kind": "http-api",
+  "schemes": ["client-credentials"],
+  "destination": "https://smba.trafficmanager.net",
+  "tokenUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/token",
+  "scope": "https://api.botframework.com/.default",
+  "help": "The bot's Entra application: its id as the client and a client secret, in the directory it was made in (botframework.com for a multi-tenant bot)."
+}

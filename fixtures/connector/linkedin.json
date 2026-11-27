@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "a public post as the person, on the connector's API version",
+      "operation": "posts.create",
+      "params": {
+        "author": "urn:li:person:abc123"
+      },
+      "body": "Released 1.2",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/rest/posts",
+            "body": {
+              "visibility": "PUBLIC",
+              "lifecycleState": "PUBLISHED",
+              "author": "urn:li:person:abc123",
+              "commentary": "Released 1.2"
+            },
+            "headers": {
+              "LinkedIn-Version": "202510",
+              "X-Restli-Protocol-Version": "2.0.0"
+            }
+          },
+          "answer": {
+            "status": 201
+          }
+        }
+      ],
+      "result": {
+        "status": 201
+      }
+    }
+  ]
+}

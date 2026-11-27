@@ -1,0 +1,146 @@
+{
+  "id": "modbus",
+  "version": "1.0.0",
+  "label": "Modbus",
+  "kind": "modbus",
+  "summary": "A Modbus device on the spur's site, over TCP or a serial line (RTU): its coils, discrete inputs and registers read by the spur's own agent from the address or the line the spur's machine names, never through the platform. Read only: a write changes equipment and is not offered.",
+  "parameters": {
+    "unit": {
+      "label": "Unit",
+      "help": "The device's unit id: 1 to 247 on a serial line, 0 to 255 over TCP; 1 unless set (many TCP devices answer 1 or 255)",
+      "example": "1"
+    },
+    "address": {
+      "label": "Address",
+      "help": "The first one to read, counted from 0 as the protocol counts (a device's documentation may count from 1)",
+      "example": "0"
+    },
+    "count": {
+      "label": "Count",
+      "help": "How many to read from the address",
+      "example": "10"
+    }
+  },
+  "operations": [
+    {
+      "id": "coils.read",
+      "label": "Read coils",
+      "summary": "On and off outputs, each 0 or 1, at most 2000; the answer's values, in order from the address",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read",
+          "table": "coils"
+        },
+        "params": ["unit", "address", "count"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "modbus_request_invalid",
+        "403": "modbus_target_not_allowed",
+        "409": "modbus_not_on_a_spur",
+        "422": "modbus_exception",
+        "502": "modbus_device_unreachable",
+        "504": "modbus_device_silent"
+      },
+      "patterns": {
+        "unit": "^(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$",
+        "address": "^(?:0|[1-9][0-9]{0,4})$",
+        "count": "^(?:[1-9][0-9]{0,3})$"
+      }
+    },
+    {
+      "id": "discrete-inputs.read",
+      "label": "Read discrete inputs",
+      "summary": "On and off inputs, each 0 or 1, at most 2000; the answer's values, in order from the address",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read",
+          "table": "discrete-inputs"
+        },
+        "params": ["unit", "address", "count"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "modbus_request_invalid",
+        "403": "modbus_target_not_allowed",
+        "409": "modbus_not_on_a_spur",
+        "422": "modbus_exception",
+        "502": "modbus_device_unreachable",
+        "504": "modbus_device_silent"
+      },
+      "patterns": {
+        "unit": "^(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$",
+        "address": "^(?:0|[1-9][0-9]{0,4})$",
+        "count": "^(?:[1-9][0-9]{0,3})$"
+      }
+    },
+    {
+      "id": "holding-registers.read",
+      "label": "Read holding registers",
+      "summary": "16-bit registers a device keeps, each 0 to 65535, at most 125; the answer's values, in order from the address",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read",
+          "table": "holding-registers"
+        },
+        "params": ["unit", "address", "count"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "modbus_request_invalid",
+        "403": "modbus_target_not_allowed",
+        "409": "modbus_not_on_a_spur",
+        "422": "modbus_exception",
+        "502": "modbus_device_unreachable",
+        "504": "modbus_device_silent"
+      },
+      "patterns": {
+        "unit": "^(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$",
+        "address": "^(?:0|[1-9][0-9]{0,4})$",
+        "count": "^(?:[1-9][0-9]{0,3})$"
+      }
+    },
+    {
+      "id": "input-registers.read",
+      "label": "Read input registers",
+      "summary": "16-bit registers a device measures, each 0 to 65535, at most 125; the answer's values, in order from the address",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read",
+          "table": "input-registers"
+        },
+        "params": ["unit", "address", "count"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "modbus_request_invalid",
+        "403": "modbus_target_not_allowed",
+        "409": "modbus_not_on_a_spur",
+        "422": "modbus_exception",
+        "502": "modbus_device_unreachable",
+        "504": "modbus_device_silent"
+      },
+      "patterns": {
+        "unit": "^(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$",
+        "address": "^(?:0|[1-9][0-9]{0,4})$",
+        "count": "^(?:[1-9][0-9]{0,3})$"
+      }
+    }
+  ]
+}
