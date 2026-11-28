@@ -7,8 +7,8 @@ under the namespace `pomentum` (the scope's name).
 
 1. **This repository is public.** npm records no provenance for a package built from a private repository, and syrmos-hub takes no version
    without provenance. A public repository also has GitHub-hosted runners free.
-2. **syrmos-hub lists the scope as Pomentum's.** Its `publishers/policy.json` holds a decision for `pomentum` (`allow`, `mark`, `name`). Without it
-   the hub refuses the reserved name. (Released with syrmos-hub's `main`.)
+2. **syrmos-hub lists the scope as Pomentum's.** The hub's own policy holds a decision for the scope `pomentum`: it lifts the reserved-name refusal, gives the
+   Pomentum mark and pins this repository as the only one the package may be built from. Without it the hub refuses the package. (Released.)
 3. **npm trusts this workflow.** With the repository public, from a machine logged in to npm as `pomentum` (the command asks for the security key):
 
    ```
