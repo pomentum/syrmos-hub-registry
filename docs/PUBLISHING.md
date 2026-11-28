@@ -47,8 +47,8 @@ connector has. Syrmos's conformance suite, which plays them, runs on Syrmos's si
 
 1. Change the documents under `syrmos/`. For each one you changed, raise its `version` and keep the previous document at `syrmos/<kind>/<id>/<version>.json`.
 2. Raise the package `version` in `package.json` by one patch.
-3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.3.0 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
-   (Earlier versions beside the current one need the kit 0.3.1 or later: raise its pin in both workflows once it is published.)
+3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.3.1 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
+   (Earlier versions beside the current one need the kit 0.3.1 or later, which the workflows pin.)
 4. Merge to `main` (the `check` workflow runs), then tag and push: `git tag v<version>` and `git push origin v<version>`.
 5. The `publish` workflow publishes with provenance. syrmos-hub reads npm on every release (every push to its `main` and every night), and
    the package's page there says what it accepted and refused.

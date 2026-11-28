@@ -32,7 +32,7 @@ jobs:
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "the tag $GITHUB_REF_NAME is not v$version"; exit 1; }
 
       - name: The kit, at an exact version, with no install script
-        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.3.0
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.3.1
 
       - name: The package folder, with syrmos-hub's own rules
         run: npx --no-install syrmos-hub-check .
