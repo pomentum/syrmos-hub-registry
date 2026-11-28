@@ -30,5 +30,8 @@ jobs:
       - name: The package folder, with syrmos-hub's own rules
         run: npx --no-install syrmos-hub-check .
 
-      - name: No published item version is changed or goes back
+      - name: No published item version is changed, lost or goes back
         run: node scripts/published-unchanged.mjs
+
+      - name: The fixtures still match the connectors
+        run: node scripts/check-fixtures.mjs

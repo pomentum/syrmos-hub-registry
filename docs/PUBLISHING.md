@@ -25,28 +25,30 @@ Then tag `v1.0.0`: the workflow publishes with provenance.
 
 Two numbers, and only one of them matters.
 
-- **An item's own version** (the `version` inside its document) is the one Syrmos sees: `pomentum/github@1.1.0`. Raise it when that
-  document changes, by what changed: patch for a fix, minor for something added, major for something that breaks. The hub refuses a number
-  that understates its change.
+- **An item's own version** (the `version` inside its document) is the one Syrmos sees. Raise it when that document changes, by what changed: patch
+  for a fix, minor for something added, major for something that breaks. The hub refuses a number that understates its change.
 - **The package version** is only a label of a release. Raise the patch number, one step, every release. The hub does not read it.
 
-Three things follow, all from "a version never changes":
+What follows from "a version never changes":
 
-1. **Never edit an item version once it is published, and never go back.** The hub keeps the first content it reads of an item version and
-   refuses every other. A mistake is fixed by a higher version of that item, never by reverting. `scripts/published-unchanged.mjs` stops a
-   release that does either.
-2. **Release in batches.** Publishing runs only on a tag. A release a month, or when something is ready, is enough: every release holds
-   every item at its current version, so only the newest matters, and nobody reads the older ones for anything but history.
-3. **To remove an item, delete its document and release.** It stays listed while an older release that holds it is among the newest 10 the hub
-   reads; it leaves when they pass, or at once if you `npm deprecate` those releases (the hub skips deprecated ones). Never unpublish.
+1. **Keep every earlier version of an item beside its current one.** When you raise an item's version, move the document it had to
+   `syrmos/<kind>/<id>/<version>.json` and keep it for good. The newest release then holds the item's whole history, and the history does not fade as
+   older releases leave the ten the hub reads. `scripts/published-unchanged.mjs` stops a release that loses one.
+2. **Never edit a published version, and never go back.** The hub keeps the content an item version was published with and refuses every other. A
+   mistake is fixed by a higher version of that item, never by reverting. The same script stops a release that does either.
+3. **Release in batches.** Publishing runs only on a tag. A release a month, or when something is ready, is enough.
+4. **To remove an item, delete its documents, history included, and release.** It stays listed while an older release that holds it is among the newest
+   10 the hub reads; it leaves when they pass, or at once if you `npm deprecate` those releases (the hub skips deprecated ones). Never unpublish.
 
-An older version of an item stays listed only while a release that holds it is among those 10. Installations that already took it keep it.
+`scripts/check-fixtures.mjs` keeps the connectors' fixtures from drifting: every connector has its file and every case names an operation the
+connector has. Syrmos's conformance suite, which plays them, runs on Syrmos's side.
 
 ## Each release
 
-1. Change the documents under `syrmos/`, and raise the `version` of each one you changed.
+1. Change the documents under `syrmos/`. For each one you changed, raise its `version` and keep the previous document at `syrmos/<kind>/<id>/<version>.json`.
 2. Raise the package `version` in `package.json` by one patch.
-3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.3.0 syrmos-hub-check .` and `node scripts/published-unchanged.mjs`
+3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.3.0 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
+   (Earlier versions beside the current one need the kit 0.3.1 or later: raise its pin in both workflows once it is published.)
 4. Merge to `main` (the `check` workflow runs), then tag and push: `git tag v<version>` and `git push origin v<version>`.
 5. The `publish` workflow publishes with provenance. syrmos-hub reads npm on every release (every push to its `main` and every night), and
    the package's page there says what it accepted and refused.
@@ -57,7 +59,9 @@ An older version of an item stays listed only while a release that holds it is a
 |---|---|
 | `syrmos/service/<id>.json`, `syrmos/connector/<id>.json` | The documents, published (at most 300 files; each id is the file's name) |
 | `fixtures/connector/<id>.json` | What each connector's conformance suite plays: kept here, never published (the hub reads only `syrmos/`) |
-| `scripts/published-unchanged.mjs` | The guard of rule 1, run by both workflows: the newest published package against this folder |
+| `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document (none yet) |
+| `scripts/published-unchanged.mjs` | The guard of rules 1 and 2, run by both workflows: the newest published package against this folder |
+| `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows |
 | `package.json`, `README.md`, `LICENSE` | The package. The README is shown on every item's page |
 
 The licence is the package's: Apache-2.0 for every document. A pack's own `licence` would have to equal it.
