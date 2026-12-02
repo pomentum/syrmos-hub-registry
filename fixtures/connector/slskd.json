@@ -32,7 +32,8 @@
       "name": "a search with its responses",
       "operation": "searches.get",
       "params": {
-        "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f"
+        "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "includeResponses": "true"
       },
       "exchanges": [
         {
@@ -111,7 +112,7 @@
         {
           "request": {
             "method": "POST",
-            "path": "/transfers/downloads/some%20user",
+            "path": "/transfers/downloads/some user",
             "body": [
               {
                 "filename": "musicalbumone.flac",
@@ -211,27 +212,6 @@
           "isPrivileged": false
         }
       }
-    },
-    {
-      "name": "a message sent to a user as a JSON string",
-      "operation": "conversations.send",
-      "params": {
-        "username": "some-user"
-      },
-      "body": "hello",
-      "exchanges": [
-        {
-          "request": {
-            "method": "POST",
-            "path": "/conversations/some-user",
-            "body": "hello"
-          },
-          "answer": {
-            "status": 200
-          }
-        }
-      ],
-      "result": {}
     },
     {
       "name": "an id that is not a GUID is refused before anything is sent",

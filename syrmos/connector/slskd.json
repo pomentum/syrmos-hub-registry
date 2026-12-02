@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "label": "slskd (Soulseek)",
   "service": "slskd",
-  "summary": "slskd's API, a Soulseek client you run yourself: its connection to the network, searches, downloads and uploads, other users and their shares, rooms and private messages, and the shares it offers. A key with the role read only reads; one with read and write also searches, queues and cancels.",
+  "summary": "slskd's API, a Soulseek client you run yourself: its connection to the network, searches, downloads and uploads, other users and their shares, rooms and private conversations to read, and the shares it offers. A key with the role read only reads; one with read and write also searches, queues and cancels. Sending a message and disconnecting are not offered: slskd takes a bare JSON string for them, which a connector's payload cannot be.",
   "parameters": {
     "id": {
       "label": "Id",
@@ -73,18 +73,6 @@
       "path": "/server",
       "params": [],
       "query": [],
-      "once": true
-    },
-    {
-      "id": "server.disconnect",
-      "label": "Disconnect from Soulseek",
-      "summary": "Disconnect from the Soulseek network; the payload is the message to give as the reason, a JSON string",
-      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ServerController.cs",
-      "method": "DELETE",
-      "path": "/server",
-      "params": [],
-      "query": [],
-      "body": "json",
       "once": true
     },
     {
@@ -467,23 +455,6 @@
       }
     },
     {
-      "id": "rooms.say",
-      "label": "Say something in a room",
-      "summary": "Send a message to a joined room; the payload is the message, a JSON string",
-      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
-      "method": "POST",
-      "path": "/rooms/joined/{roomName}/messages",
-      "params": [
-        "roomName"
-      ],
-      "query": [],
-      "body": "json",
-      "patterns": {
-        "roomName": "^[^/?#]{1,100}$"
-      },
-      "once": true
-    },
-    {
       "id": "conversations.list",
       "label": "List conversations",
       "summary": "The private conversations slskd holds, with their unread counts",
@@ -507,23 +478,6 @@
       "patterns": {
         "username": "^[^/?#]{1,100}$"
       }
-    },
-    {
-      "id": "conversations.send",
-      "label": "Send a private message",
-      "summary": "Send a message to a user; the payload is the message, a JSON string",
-      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/ConversationsController.cs",
-      "method": "POST",
-      "path": "/conversations/{username}",
-      "params": [
-        "username"
-      ],
-      "query": [],
-      "body": "json",
-      "patterns": {
-        "username": "^[^/?#]{1,100}$"
-      },
-      "once": true
     },
     {
       "id": "shares.list",
