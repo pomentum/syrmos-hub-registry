@@ -1,7 +1,7 @@
 # Publishing this package
 
 For the maintainers. The package is `@pomentum/syrmos-hub-registry`; syrmos-hub finds it by its keyword `syrmos-hub-item`, checks it and lists it
-under the namespace `pomentum` (the scope's name).
+under the namespace `syrmos`, which the hub's policy gives this scope (the npm scope itself is `@pomentum`).
 
 ## What must be true first
 
