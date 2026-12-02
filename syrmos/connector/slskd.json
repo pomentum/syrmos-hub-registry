@@ -1,0 +1,550 @@
+{
+  "id": "slskd",
+  "version": "1.0.0",
+  "label": "slskd (Soulseek)",
+  "service": "slskd",
+  "summary": "slskd's API, a Soulseek client you run yourself: its connection to the network, searches, downloads and uploads, other users and their shares, rooms and private messages, and the shares it offers. A key with the role read only reads; one with read and write also searches, queues and cancels.",
+  "parameters": {
+    "id": {
+      "label": "Id",
+      "help": "The search's or the transfer's id, a GUID slskd gave",
+      "example": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f"
+    },
+    "username": {
+      "label": "User",
+      "help": "A Soulseek user's name",
+      "example": "some-user"
+    },
+    "roomName": {
+      "label": "Room",
+      "help": "The room's name, as the network lists it",
+      "example": "Metal"
+    }
+  },
+  "operations": [
+    {
+      "id": "application.state",
+      "label": "Get the application's state",
+      "summary": "The server's state, the version, the connection and the shares' scan, as the application reports them",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ApplicationController.cs",
+      "method": "GET",
+      "path": "/application",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "application.version",
+      "label": "Get the version",
+      "summary": "The version of slskd that is running",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ApplicationController.cs",
+      "method": "GET",
+      "path": "/application/version",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "application.latest",
+      "label": "Check for a newer version",
+      "summary": "The newest release of slskd, with whether this one is behind it; forceCheck asks again instead of using the last answer",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ApplicationController.cs",
+      "method": "GET",
+      "path": "/application/version/latest",
+      "params": [],
+      "query": [
+        "forceCheck"
+      ]
+    },
+    {
+      "id": "server.state",
+      "label": "Get the Soulseek connection's state",
+      "summary": "Whether slskd is connected to and logged in on the Soulseek network, and the address and user it uses",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ServerController.cs",
+      "method": "GET",
+      "path": "/server",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "server.connect",
+      "label": "Connect to Soulseek",
+      "summary": "Connect to the Soulseek network with the credentials slskd is set up with",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ServerController.cs",
+      "method": "PUT",
+      "path": "/server",
+      "params": [],
+      "query": [],
+      "once": true
+    },
+    {
+      "id": "server.disconnect",
+      "label": "Disconnect from Soulseek",
+      "summary": "Disconnect from the Soulseek network; the payload is the message to give as the reason, a JSON string",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Core/API/Controllers/ServerController.cs",
+      "method": "DELETE",
+      "path": "/server",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "searches.list",
+      "label": "List searches",
+      "summary": "Every search slskd holds, with its state and how many responses and files it found",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "GET",
+      "path": "/searches",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "searches.create",
+      "label": "Start a search",
+      "summary": "Start a search on the network; the payload holds searchText and, optionally, an id and the limits fileLimit, responseLimit, searchTimeout, filterResponses, minimumResponseFileCount, minimumPeerUploadSpeed and maximumPeerQueueLength",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "POST",
+      "path": "/searches",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "searches.get",
+      "label": "Get a search",
+      "summary": "A search's state; includeResponses adds the responses found so far",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "GET",
+      "path": "/searches/{id}",
+      "params": [
+        "id"
+      ],
+      "query": [
+        "includeResponses"
+      ],
+      "patterns": {
+        "id": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      }
+    },
+    {
+      "id": "searches.responses",
+      "label": "Get a search's responses",
+      "summary": "The responses a search has found: each peer with its files",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "GET",
+      "path": "/searches/{id}/responses",
+      "params": [
+        "id"
+      ],
+      "query": [],
+      "patterns": {
+        "id": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      }
+    },
+    {
+      "id": "searches.stop",
+      "label": "Stop a search",
+      "summary": "Stop a running search; what it found stays",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "PUT",
+      "path": "/searches/{id}",
+      "params": [
+        "id"
+      ],
+      "query": [],
+      "patterns": {
+        "id": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      "once": true
+    },
+    {
+      "id": "searches.delete",
+      "label": "Delete a search",
+      "summary": "Delete a search and its responses from slskd",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Search/API/Controllers/SearchesController.cs",
+      "method": "DELETE",
+      "path": "/searches/{id}",
+      "params": [
+        "id"
+      ],
+      "query": [],
+      "patterns": {
+        "id": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      "once": true
+    },
+    {
+      "id": "downloads.list",
+      "label": "List downloads",
+      "summary": "Every download, by user, with its state and progress; includeRemoved adds the ones already removed",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "GET",
+      "path": "/transfers/downloads",
+      "params": [],
+      "query": [
+        "includeRemoved"
+      ]
+    },
+    {
+      "id": "downloads.user",
+      "label": "List a user's downloads",
+      "summary": "The downloads from one user",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "GET",
+      "path": "/transfers/downloads/{username}",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "downloads.get",
+      "label": "Get a download",
+      "summary": "One download's state and progress",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "GET",
+      "path": "/transfers/downloads/{username}/{id}",
+      "params": [
+        "username",
+        "id"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$",
+        "id": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "downloads.position",
+      "label": "Get a download's place in the queue",
+      "summary": "Where a queued download stands in the other user's queue",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "GET",
+      "path": "/transfers/downloads/{username}/{id}/position",
+      "params": [
+        "username",
+        "id"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$",
+        "id": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "downloads.enqueue",
+      "label": "Queue downloads",
+      "summary": "Ask a user for files; the payload is a list of objects with filename and size, as a search or a browse listed them",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "POST",
+      "path": "/transfers/downloads/{username}",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      },
+      "once": true
+    },
+    {
+      "id": "downloads.cancel",
+      "label": "Cancel a download",
+      "summary": "Cancel a download; remove true also takes it off the list",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "DELETE",
+      "path": "/transfers/downloads/{username}/{id}",
+      "params": [
+        "username",
+        "id"
+      ],
+      "query": [
+        "remove"
+      ],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$",
+        "id": "^[^/?#]{1,100}$"
+      },
+      "once": true
+    },
+    {
+      "id": "downloads.clear",
+      "label": "Clear completed downloads",
+      "summary": "Take every completed download off the list",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "DELETE",
+      "path": "/transfers/downloads/all/completed",
+      "params": [],
+      "query": [],
+      "once": true
+    },
+    {
+      "id": "uploads.list",
+      "label": "List uploads",
+      "summary": "Every upload to other users, with its state and progress; includeRemoved adds the ones already removed",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "GET",
+      "path": "/transfers/uploads",
+      "params": [],
+      "query": [
+        "includeRemoved"
+      ]
+    },
+    {
+      "id": "uploads.cancel",
+      "label": "Cancel an upload",
+      "summary": "Cancel an upload; remove true also takes it off the list",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "DELETE",
+      "path": "/transfers/uploads/{username}/{id}",
+      "params": [
+        "username",
+        "id"
+      ],
+      "query": [
+        "remove"
+      ],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$",
+        "id": "^[^/?#]{1,100}$"
+      },
+      "once": true
+    },
+    {
+      "id": "uploads.clear",
+      "label": "Clear completed uploads",
+      "summary": "Take every completed upload off the list",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Transfers/API/Controllers/TransfersController.cs",
+      "method": "DELETE",
+      "path": "/transfers/uploads/all/completed",
+      "params": [],
+      "query": [],
+      "once": true
+    },
+    {
+      "id": "users.status",
+      "label": "Get a user's status",
+      "summary": "Whether a user is online, away or offline, and whether they are privileged",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "GET",
+      "path": "/users/{username}/status",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "users.info",
+      "label": "Get a user's information",
+      "summary": "What a user has shared about themselves: description, picture, upload slots and queue length",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "GET",
+      "path": "/users/{username}/info",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "users.endpoint",
+      "label": "Get a user's address",
+      "summary": "The address a user's client is reached at",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "GET",
+      "path": "/users/{username}/endpoint",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "users.browse",
+      "label": "Browse a user's shares",
+      "summary": "Every directory and file a user shares; it may take long and a big collection gives a big answer",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "GET",
+      "path": "/users/{username}/browse",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "users.browse.status",
+      "label": "Get a browse's progress",
+      "summary": "How far a browse of a user's shares has come",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "GET",
+      "path": "/users/{username}/browse/status",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "users.directory",
+      "label": "Get a user's directory",
+      "summary": "The files of one directory of a user's shares; the payload holds directory",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Users/API/Controllers/UsersController.cs",
+      "method": "POST",
+      "path": "/users/{username}/directory",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "rooms.available",
+      "label": "List the rooms",
+      "summary": "Every room of the network, with its number of users",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
+      "method": "GET",
+      "path": "/rooms/available",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "rooms.joined",
+      "label": "List the joined rooms",
+      "summary": "The rooms slskd has joined",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
+      "method": "GET",
+      "path": "/rooms/joined",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "rooms.users",
+      "label": "List a room's users",
+      "summary": "The users in a joined room",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
+      "method": "GET",
+      "path": "/rooms/joined/{roomName}/users",
+      "params": [
+        "roomName"
+      ],
+      "query": [],
+      "patterns": {
+        "roomName": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "rooms.messages",
+      "label": "List a room's messages",
+      "summary": "The messages of a joined room",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
+      "method": "GET",
+      "path": "/rooms/joined/{roomName}/messages",
+      "params": [
+        "roomName"
+      ],
+      "query": [],
+      "patterns": {
+        "roomName": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "rooms.say",
+      "label": "Say something in a room",
+      "summary": "Send a message to a joined room; the payload is the message, a JSON string",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/RoomsController.cs",
+      "method": "POST",
+      "path": "/rooms/joined/{roomName}/messages",
+      "params": [
+        "roomName"
+      ],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "roomName": "^[^/?#]{1,100}$"
+      },
+      "once": true
+    },
+    {
+      "id": "conversations.list",
+      "label": "List conversations",
+      "summary": "The private conversations slskd holds, with their unread counts",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/ConversationsController.cs",
+      "method": "GET",
+      "path": "/conversations",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "conversations.messages",
+      "label": "List a conversation's messages",
+      "summary": "The messages of the conversation with one user",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/ConversationsController.cs",
+      "method": "GET",
+      "path": "/conversations/{username}/messages",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      }
+    },
+    {
+      "id": "conversations.send",
+      "label": "Send a private message",
+      "summary": "Send a message to a user; the payload is the message, a JSON string",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Messaging/API/Controllers/ConversationsController.cs",
+      "method": "POST",
+      "path": "/conversations/{username}",
+      "params": [
+        "username"
+      ],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "username": "^[^/?#]{1,100}$"
+      },
+      "once": true
+    },
+    {
+      "id": "shares.list",
+      "label": "List the shares",
+      "summary": "The directories slskd shares, with their sizes and when each was scanned",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Shares/API/Controllers/SharesController.cs",
+      "method": "GET",
+      "path": "/shares",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "shares.rescan",
+      "label": "Scan the shares again",
+      "summary": "Start a scan of the shared directories, which refreshes what other users can see",
+      "docs": "https://github.com/slskd/slskd/blob/master/src/slskd/Shares/API/Controllers/SharesController.cs",
+      "method": "PUT",
+      "path": "/shares",
+      "params": [],
+      "query": [],
+      "once": true
+    }
+  ]
+}

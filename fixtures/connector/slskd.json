@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "name": "the application's state",
+      "operation": "application.state",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/application"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "version": {
+                "current": "0.22.0"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "version": {
+            "current": "0.22.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "a search with its responses",
+      "operation": "searches.get",
+      "params": {
+        "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/searches/6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+            "query": {
+              "includeResponses": "true"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+              "state": "Completed, ResponseLimitReached",
+              "responseCount": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+          "state": "Completed, ResponseLimitReached",
+          "responseCount": 1
+        }
+      }
+    },
+    {
+      "name": "a search started",
+      "operation": "searches.create",
+      "params": {},
+      "body": {
+        "searchText": "field recordings",
+        "responseLimit": 50
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/searches",
+            "body": {
+              "searchText": "field recordings",
+              "responseLimit": 50
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+              "state": "InProgress"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+          "state": "InProgress"
+        }
+      }
+    },
+    {
+      "name": "files queued from a user, whose name is encoded in the path",
+      "operation": "downloads.enqueue",
+      "params": {
+        "username": "some user"
+      },
+      "body": [
+        {
+          "filename": "musicalbumone.flac",
+          "size": 31457280
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/transfers/downloads/some%20user",
+            "body": [
+              {
+                "filename": "musicalbumone.flac",
+                "size": 31457280
+              }
+            ]
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "enqueued": [
+                {
+                  "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f"
+                }
+              ],
+              "failed": []
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "enqueued": [
+            {
+              "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f"
+            }
+          ],
+          "failed": []
+        }
+      }
+    },
+    {
+      "name": "a download cancelled and taken off the list",
+      "operation": "downloads.cancel",
+      "params": {
+        "username": "some-user",
+        "id": "6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "remove": "true"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/transfers/downloads/some-user/6f1c2d3e-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+            "query": {
+              "remove": "true"
+            }
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "completed uploads cleared",
+      "operation": "uploads.clear",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/transfers/uploads/all/completed"
+          },
+          "answer": {
+            "status": 204
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "a user's status",
+      "operation": "users.status",
+      "params": {
+        "username": "some-user"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/users/some-user/status"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "presence": "Online",
+              "isPrivileged": false
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "presence": "Online",
+          "isPrivileged": false
+        }
+      }
+    },
+    {
+      "name": "a message sent to a user as a JSON string",
+      "operation": "conversations.send",
+      "params": {
+        "username": "some-user"
+      },
+      "body": "hello",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/conversations/some-user",
+            "body": "hello"
+          },
+          "answer": {
+            "status": 200
+          }
+        }
+      ],
+      "result": {}
+    },
+    {
+      "name": "an id that is not a GUID is refused before anything is sent",
+      "operation": "searches.delete",
+      "params": {
+        "id": "../application"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    },
+    {
+      "name": "a user name with a slash is refused before anything is sent",
+      "operation": "users.browse",
+      "params": {
+        "username": "a/b"
+      },
+      "exchanges": [],
+      "error": {
+        "code": "connector_invalid_input"
+      }
+    }
+  ]
+}
