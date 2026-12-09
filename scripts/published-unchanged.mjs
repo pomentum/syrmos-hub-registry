@@ -26,13 +26,13 @@ function versionsIn(root) {
     const dir = join(root, "syrmos", kind);
     if (!existsSync(dir)) continue;
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isFile() && entry.name.endsWith(".json")) {
+      if (entry.isFile() && entry.name.endsWith(".json") && !entry.name.endsWith(".fixtures.json")) {
         const id = entry.name.replace(/\.json$/, "");
         const doc = JSON.parse(readFileSync(join(dir, entry.name), "utf8"));
         versions.set(`${kind}/${id}@${doc.version}`, canonical(doc));
         current.set(`${kind}/${id}`, doc.version);
       } else if (entry.isDirectory()) {
-        for (const file of readdirSync(join(dir, entry.name)).filter((f) => f.endsWith(".json"))) {
+        for (const file of readdirSync(join(dir, entry.name)).filter((f) => f.endsWith(".json") && !f.endsWith(".fixtures.json"))) {
           const doc = JSON.parse(readFileSync(join(dir, entry.name, file), "utf8"));
           versions.set(`${kind}/${entry.name}@${doc.version}`, canonical(doc));
         }

@@ -41,7 +41,7 @@ What follows from "a version never changes":
    10 the hub reads; it leaves when they pass, or at once if you `npm deprecate` those releases (the hub skips deprecated ones). Never unpublish.
 
 `scripts/check-fixtures.mjs` keeps the connectors' fixtures from drifting: every connector has its file and every case names an operation the
-connector has. Syrmos's conformance suite, which plays them, runs on Syrmos's side.
+connector has. The kit's check plays them with Syrmos's own engine, and so does the hub before it signs: a connector whose fixtures fail is refused. A pass shows the connector agrees with the fixtures written here, nothing of the provider's API.
 
 ## Each release
 
@@ -49,6 +49,7 @@ connector has. Syrmos's conformance suite, which plays them, runs on Syrmos's si
 2. Raise the package `version` in `package.json` by one patch.
 3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.4.0 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
    (Earlier versions beside the current one need the kit 0.3.1 or later (0.4.0 is the one on npm now), which the workflows pin.)
+   Fixtures beside the documents need the kit 0.5.0 or later, and the hub that reads them (hub ADR-0014): raise the workflows' pin to the kit's version once it is on npm, and merge this layout only then.
 4. Merge to `main` (the `check` workflow runs), then tag and push: `git tag v<version>` and `git push origin v<version>`.
 5. The `publish` workflow publishes with provenance. syrmos-hub reads npm on every release (every push to its `main` and every night), and
    the package's page there says what it accepted and refused.
@@ -58,10 +59,10 @@ connector has. Syrmos's conformance suite, which plays them, runs on Syrmos's si
 | Path | What |
 |---|---|
 | `syrmos/service/<id>.json`, `syrmos/connector/<id>.json` | The documents, published (at most 300 files; each id is the file's name) |
-| `fixtures/connector/<id>.json` | What each connector's conformance suite plays: kept here, never published (the hub reads only `syrmos/`) |
+| `syrmos/connector/<id>.fixtures.json` | What each connector's fixtures play: published with the connector, and never changed once its version is published |
 | `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document (none yet) |
 | `scripts/published-unchanged.mjs` | The guard of rules 1 and 2, run by both workflows: the newest published package against this folder |
-| `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows |
+| `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows (the engine plays them in the kit's check) |
 | `package.json`, `README.md`, `LICENSE` | The package. The README is shown on every item's page |
 
 The licence is the package's: Apache-2.0 for every document. A pack's own `licence` would have to equal it.
