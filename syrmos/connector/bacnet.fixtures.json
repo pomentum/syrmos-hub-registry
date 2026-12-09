@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "name": "the devices that answered",
+      "operation": "discover",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "discover"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "devices": [
+                {
+                  "device": 1234,
+                  "vendor": 999,
+                  "maxApdu": 1476
+                }
+              ],
+              "time": "2026-12-08T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "devices": [
+            {
+              "device": 1234,
+              "vendor": 999,
+              "maxApdu": 1476
+            }
+          ],
+          "time": "2026-12-08T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "a present value read with its status flags",
+      "operation": "property.read",
+      "params": {
+        "device": "1234",
+        "object": "analog-input:1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "device": "1234",
+              "object": "analog-input:1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "device": 1234,
+              "object": "analog-input:1",
+              "property": "present-value",
+              "type": "real",
+              "value": 21.5,
+              "statusFlags": {
+                "inAlarm": false,
+                "fault": false,
+                "overridden": false,
+                "outOfService": false
+              },
+              "time": "2026-12-08T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "device": 1234,
+          "object": "analog-input:1",
+          "property": "present-value",
+          "type": "real",
+          "value": 21.5,
+          "statusFlags": {
+            "inAlarm": false,
+            "fault": false,
+            "overridden": false,
+            "outOfService": false
+          },
+          "time": "2026-12-08T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "many references as the payload lists them",
+      "operation": "properties.read",
+      "params": {
+        "device": "1234"
+      },
+      "body": [
+        {
+          "object": "analog-input:1"
+        },
+        {
+          "object": "analog-input:1",
+          "property": "units"
+        }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read-many",
+              "device": "1234",
+              "references": [
+                {
+                  "object": "analog-input:1"
+                },
+                {
+                  "object": "analog-input:1",
+                  "property": "units"
+                }
+              ]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "device": 1234,
+              "values": [
+                {
+                  "object": "analog-input:1",
+                  "property": "present-value",
+                  "type": "real",
+                  "value": 21.5
+                },
+                {
+                  "object": "analog-input:1",
+                  "property": "units",
+                  "type": "enumerated",
+                  "value": 62
+                }
+              ],
+              "time": "2026-12-08T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "device": 1234,
+          "values": [
+            {
+              "object": "analog-input:1",
+              "property": "present-value",
+              "type": "real",
+              "value": 21.5
+            },
+            {
+              "object": "analog-input:1",
+              "property": "units",
+              "type": "enumerated",
+              "value": 62
+            }
+          ],
+          "time": "2026-12-08T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "a device's objects listed",
+      "operation": "objects.list",
+      "params": {
+        "device": "1234"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "objects",
+              "device": "1234"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "device": 1234,
+              "objects": ["analog-input:1", "binary-value:1"],
+              "time": "2026-12-08T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "device": 1234,
+          "objects": ["analog-input:1", "binary-value:1"],
+          "time": "2026-12-08T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "an object the machine does not give refused",
+      "operation": "property.read",
+      "params": {
+        "device": "1234",
+        "object": "analog-output:1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "device": "1234",
+              "object": "analog-output:1"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "This machine does not give the object analog-output:1",
+              "code": "bacnet_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "bacnet_not_allowed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "name": "an integrity poll, the events first",
+      "operation": "integrity",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "integrity"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "points": [
+                {
+                  "group": 2,
+                  "variation": 2,
+                  "type": "binary-input",
+                  "index": 3,
+                  "value": true,
+                  "flags": ["ONLINE"],
+                  "time": "2026-12-08T10:00:00Z",
+                  "event": true
+                },
+                {
+                  "group": 30,
+                  "variation": 1,
+                  "type": "analog-input",
+                  "index": 0,
+                  "value": 231,
+                  "flags": ["ONLINE"],
+                  "event": false
+                }
+              ],
+              "truncated": false,
+              "indications": ["DEVICE_RESTART"]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "points": [
+            {
+              "group": 2,
+              "variation": 2,
+              "type": "binary-input",
+              "index": 3,
+              "value": true,
+              "flags": ["ONLINE"],
+              "time": "2026-12-08T10:00:00Z",
+              "event": true
+            },
+            {
+              "group": 30,
+              "variation": 1,
+              "type": "analog-input",
+              "index": 0,
+              "value": 231,
+              "flags": ["ONLINE"],
+              "event": false
+            }
+          ],
+          "truncated": false,
+          "indications": ["DEVICE_RESTART"]
+        }
+      }
+    },
+    {
+      "name": "one event class polled",
+      "operation": "poll",
+      "params": {
+        "class": "1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "poll",
+              "class": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "points": [
+                {
+                  "group": 2,
+                  "variation": 2,
+                  "type": "binary-input",
+                  "index": 3,
+                  "value": true,
+                  "flags": ["ONLINE"],
+                  "time": "2026-12-08T10:00:00Z",
+                  "event": true
+                }
+              ],
+              "truncated": false,
+              "indications": []
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "points": [
+            {
+              "group": 2,
+              "variation": 2,
+              "type": "binary-input",
+              "index": 3,
+              "value": true,
+              "flags": ["ONLINE"],
+              "time": "2026-12-08T10:00:00Z",
+              "event": true
+            }
+          ],
+          "truncated": false,
+          "indications": []
+        }
+      }
+    },
+    {
+      "name": "a range of analog inputs read",
+      "operation": "read",
+      "params": {
+        "group": "30",
+        "variation": "0",
+        "start": "0",
+        "stop": "0"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "group": "30",
+              "variation": "0",
+              "start": "0",
+              "stop": "0"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "points": [
+                {
+                  "group": 30,
+                  "variation": 1,
+                  "type": "analog-input",
+                  "index": 0,
+                  "value": 231,
+                  "flags": ["ONLINE"],
+                  "event": false
+                }
+              ],
+              "truncated": false,
+              "indications": []
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "points": [
+            {
+              "group": 30,
+              "variation": 1,
+              "type": "analog-input",
+              "index": 0,
+              "value": 231,
+              "flags": ["ONLINE"],
+              "event": false
+            }
+          ],
+          "truncated": false,
+          "indications": []
+        }
+      }
+    },
+    {
+      "name": "an index the outstation does not have",
+      "operation": "read",
+      "params": {
+        "group": "30",
+        "start": "90",
+        "stop": "99"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "group": "30",
+              "start": "90",
+              "stop": "99"
+            }
+          },
+          "answer": {
+            "status": 422,
+            "body": {
+              "detail": "dnp3: READ rejected: PARAMETER_ERROR",
+              "code": "dnp3_refused"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "dnp3_refused"
+      }
+    }
+  ]
+}

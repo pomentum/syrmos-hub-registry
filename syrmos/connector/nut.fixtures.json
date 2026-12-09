@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "name": "the UPSs listed",
+      "operation": "ups.list",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "ups.list"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "upses": [
+                {
+                  "ups": "desk",
+                  "description": "Under the desk"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "upses": [
+            {
+              "ups": "desk",
+              "description": "Under the desk"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a UPS read",
+      "operation": "vars.list",
+      "params": {
+        "ups": "desk"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "vars.list",
+              "ups": "desk"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ups": "desk",
+              "vars": {
+                "ups.status": "OL",
+                "battery.charge": "100"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "ups": "desk",
+          "vars": {
+            "ups.status": "OL",
+            "battery.charge": "100"
+          }
+        }
+      }
+    },
+    {
+      "name": "one variable",
+      "operation": "var.get",
+      "params": {
+        "ups": "desk",
+        "var": "battery.charge"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "var.get",
+              "ups": "desk",
+              "var": "battery.charge"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "ups": "desk",
+              "var": "battery.charge",
+              "value": "100"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "ups": "desk",
+          "var": "battery.charge",
+          "value": "100"
+        }
+      }
+    },
+    {
+      "name": "a UPS the machine does not give refused",
+      "operation": "var.get",
+      "params": {
+        "ups": "other",
+        "var": "ups.status"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "var.get",
+              "ups": "other",
+              "var": "ups.status"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "This machine does not give the UPS other",
+              "code": "nut_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "nut_not_allowed"
+      }
+    }
+  ]
+}

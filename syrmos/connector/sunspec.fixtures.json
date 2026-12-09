@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "name": "the models a device lists",
+      "operation": "models.list",
+      "params": {
+        "unit": "1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "sunspec.models",
+              "unit": "1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "unit": 1,
+              "base": 40000,
+              "models": [
+                {
+                  "id": 1,
+                  "name": "common",
+                  "address": 40002,
+                  "length": 66
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "unit": 1,
+          "base": 40000,
+          "models": [
+            {
+              "id": 1,
+              "name": "common",
+              "address": 40002,
+              "length": 66
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "one model's points, scaled",
+      "operation": "model.read",
+      "params": {
+        "id": "103"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "sunspec.model",
+              "id": "103"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "unit": 1,
+              "id": 103,
+              "instance": 1,
+              "name": "inverter_three_phase",
+              "address": 40070,
+              "length": 50,
+              "points": {
+                "A": 12.3,
+                "W": 2800
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "unit": 1,
+          "id": 103,
+          "instance": 1,
+          "name": "inverter_three_phase",
+          "address": 40070,
+          "length": 50,
+          "points": {
+            "A": 12.3,
+            "W": 2800
+          }
+        }
+      }
+    }
+  ]
+}

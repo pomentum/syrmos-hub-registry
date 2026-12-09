@@ -1,0 +1,119 @@
+{
+  "id": "dnp3",
+  "version": "1.0.0",
+  "label": "DNP3",
+  "kind": "dnp3",
+  "summary": "A DNP3 outstation the spur's machine gives, read by the spur's own agent as its master over TCP or TLS, never through the platform. Each event, polled or reported unsolicited, reaches the pipeline at its webhook (/syrmos-dnp3/<connection>), at most 100 a second, the rest waiting their turn; events a call reads reach it too. Events read are confirmed, so the outstation keeps them no longer: its owner configures the association for Syrmos alone. Read only: no control, no time synchronisation and no write is offered.",
+  "parameters": {
+    "class": {
+      "label": "Class",
+      "help": "0 is the static data; 1, 2 and 3 are the event classes",
+      "example": "1"
+    },
+    "group": {
+      "label": "Group",
+      "help": "A group of static data: 1, 3 binary inputs; 10 binary outputs; 20, 21 counters; 30, 31 analog inputs; 40 analog outputs; 101, 102 numbers; 110 octet strings",
+      "example": "30"
+    },
+    "variation": {
+      "label": "Variation",
+      "help": "The object's variation; 0, the outstation's own choice, unless set",
+      "example": "0"
+    },
+    "start": {
+      "label": "First index",
+      "help": "The first point's index",
+      "example": "0"
+    },
+    "stop": {
+      "label": "Last index",
+      "help": "The last point's index, not below the first",
+      "example": "9"
+    }
+  },
+  "operations": [
+    {
+      "id": "integrity",
+      "label": "Integrity poll",
+      "summary": "The events of classes 1 to 3, then the static data of class 0; at most 2000 points, truncated says when more were left out",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "integrity"
+        }
+      },
+      "body": "json",
+      "codes": {
+        "400": "dnp3_request_invalid",
+        "403": "dnp3_not_allowed",
+        "409": "dnp3_not_on_a_spur",
+        "421": "dnp3_certificate_mismatch",
+        "422": "dnp3_refused",
+        "502": "dnp3_outstation_unreachable",
+        "504": "dnp3_outstation_silent"
+      }
+    },
+    {
+      "id": "poll",
+      "label": "Poll a class",
+      "summary": "One class: 0 the static data, 1 to 3 the events waiting in it; at most 2000 points",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "poll"
+        },
+        "params": ["class"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "dnp3_request_invalid",
+        "403": "dnp3_not_allowed",
+        "409": "dnp3_not_on_a_spur",
+        "421": "dnp3_certificate_mismatch",
+        "422": "dnp3_refused",
+        "502": "dnp3_outstation_unreachable",
+        "504": "dnp3_outstation_silent"
+      },
+      "patterns": {
+        "class": "^[0-3]$"
+      }
+    },
+    {
+      "id": "read",
+      "label": "Read points",
+      "summary": "A range of one group of static data, by index; at most 2000 points",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read"
+        },
+        "params": ["group", "variation", "start", "stop"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "dnp3_request_invalid",
+        "403": "dnp3_not_allowed",
+        "409": "dnp3_not_on_a_spur",
+        "421": "dnp3_certificate_mismatch",
+        "422": "dnp3_refused",
+        "502": "dnp3_outstation_unreachable",
+        "504": "dnp3_outstation_silent"
+      },
+      "patterns": {
+        "group": "^(?:1|3|10|20|21|30|31|40|101|102|110)$",
+        "variation": "^(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$",
+        "start": "^(?:0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
+        "stop": "^(?:0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$"
+      }
+    }
+  ]
+}

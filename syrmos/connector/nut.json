@@ -1,0 +1,98 @@
+{
+  "id": "nut",
+  "version": "1.0.0",
+  "label": "UPS (NUT)",
+  "kind": "nut",
+  "summary": "The UPSs of a Network UPS Tools server the spur's machine gives: their variables read, and each change of a UPS's status (OL on line, OB on battery, LB battery low) reaches the pipeline at its webhook (/syrmos-nut/<connection>), the status as it stands first; by the spur's own agent, never through the platform. Read only: no command and no setting is offered.",
+  "parameters": {
+    "ups": {
+      "label": "UPS",
+      "help": "A UPS's name as the NUT server calls it, one the spur's machine gives",
+      "example": "desk"
+    },
+    "var": {
+      "label": "Variable",
+      "help": "A variable of the UPS, by its NUT name",
+      "example": "battery.charge"
+    }
+  },
+  "operations": [
+    {
+      "id": "ups.list",
+      "label": "List the UPSs",
+      "summary": "The UPSs the spur's machine gives of this server, each with its description",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "ups.list"
+        }
+      },
+      "body": "json",
+      "codes": {
+        "400": "nut_request_invalid",
+        "403": "nut_not_allowed",
+        "409": "nut_not_on_a_spur",
+        "421": "nut_certificate_mismatch",
+        "502": "nut_server_unreachable"
+      }
+    },
+    {
+      "id": "vars.list",
+      "label": "Read a UPS",
+      "summary": "Every variable of a UPS, by its name, as text",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "vars.list"
+        },
+        "params": ["ups"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "nut_request_invalid",
+        "403": "nut_not_allowed",
+        "404": "nut_unknown",
+        "409": "nut_not_on_a_spur",
+        "421": "nut_certificate_mismatch",
+        "502": "nut_server_unreachable"
+      },
+      "patterns": {
+        "ups": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$"
+      }
+    },
+    {
+      "id": "var.get",
+      "label": "Read a variable",
+      "summary": "One variable of a UPS, as text",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "var.get"
+        },
+        "params": ["ups", "var"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "nut_request_invalid",
+        "403": "nut_not_allowed",
+        "404": "nut_unknown",
+        "409": "nut_not_on_a_spur",
+        "421": "nut_certificate_mismatch",
+        "502": "nut_server_unreachable"
+      },
+      "patterns": {
+        "ups": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$",
+        "var": "^[a-z][A-Za-z0-9.-]{0,62}$"
+      }
+    }
+  ]
+}

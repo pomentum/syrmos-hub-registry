@@ -1,0 +1,135 @@
+{
+  "id": "bacnet",
+  "version": "1.0.0",
+  "label": "BACnet/IP",
+  "kind": "bacnet",
+  "summary": "The devices of a building's BACnet/IP network the spur's machine gives: their objects' properties read by the spur's own agent, at the addresses the spur's machine names and only the objects it gives, never through the platform. A property that lists other devices' addresses or who is sent notifications is refused. Read only: nothing is written, nothing is subscribed to, and the spur is never a BACnet device.",
+  "parameters": {
+    "device": {
+      "label": "Device",
+      "help": "The device's instance, one the spur's machine gives",
+      "example": "1234"
+    },
+    "object": {
+      "label": "Object",
+      "help": "An object by its type's BACnet name and its instance, one the spur's machine gives",
+      "example": "analog-input:1"
+    },
+    "property": {
+      "label": "Property",
+      "help": "A property by its BACnet name; present-value unless set",
+      "example": "present-value"
+    }
+  },
+  "operations": [
+    {
+      "id": "discover",
+      "label": "Find the devices",
+      "summary": "A Who-Is to each device the spur's machine gives, and those that answered, each with its vendor and the longest message it takes",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "discover"
+        }
+      },
+      "body": "json",
+      "codes": {
+        "400": "bacnet_request_invalid",
+        "403": "bacnet_not_allowed",
+        "409": "bacnet_not_on_a_spur",
+        "502": "bacnet_unreachable",
+        "504": "bacnet_device_silent"
+      }
+    },
+    {
+      "id": "property.read",
+      "label": "Read a property",
+      "summary": "One property of an object, present-value unless named, with its BACnet type and when it was read; a present-value with the object's status flags",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read"
+        },
+        "params": ["device", "object", "property"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "bacnet_request_invalid",
+        "403": "bacnet_not_allowed",
+        "404": "bacnet_unknown",
+        "409": "bacnet_not_on_a_spur",
+        "422": "bacnet_device_refused",
+        "502": "bacnet_unreachable",
+        "504": "bacnet_device_silent"
+      },
+      "patterns": {
+        "device": "^(?:0|[1-9][0-9]{0,6})$",
+        "object": "^[a-z][a-z0-9-]{1,40}:[0-9]{1,7}$",
+        "property": "^[a-z][A-Za-z0-9-]{0,62}$"
+      }
+    },
+    {
+      "id": "properties.read",
+      "label": "Read many properties",
+      "summary": "The references the payload lists (each an object and, unless it is present-value, a property; at most 50) in one request to a device, each with its value or the device's error; an object whose status-flags are listed has them on its values",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read-many"
+        },
+        "params": ["device"],
+        "payload": "references"
+      },
+      "body": "json",
+      "codes": {
+        "400": "bacnet_request_invalid",
+        "403": "bacnet_not_allowed",
+        "404": "bacnet_unknown",
+        "409": "bacnet_not_on_a_spur",
+        "422": "bacnet_device_refused",
+        "502": "bacnet_unreachable",
+        "504": "bacnet_device_silent"
+      },
+      "patterns": {
+        "device": "^(?:0|[1-9][0-9]{0,6})$"
+      }
+    },
+    {
+      "id": "objects.list",
+      "label": "List a device's objects",
+      "summary": "The objects in a device's object list, only those the spur's machine gives",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "objects"
+        },
+        "params": ["device"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "bacnet_request_invalid",
+        "403": "bacnet_not_allowed",
+        "404": "bacnet_unknown",
+        "409": "bacnet_not_on_a_spur",
+        "422": "bacnet_device_refused",
+        "502": "bacnet_unreachable",
+        "504": "bacnet_device_silent"
+      },
+      "patterns": {
+        "device": "^(?:0|[1-9][0-9]{0,6})$"
+      }
+    }
+  ]
+}

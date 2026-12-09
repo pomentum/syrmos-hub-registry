@@ -1,0 +1,104 @@
+{
+  "id": "iec104",
+  "version": "1.0.0",
+  "label": "IEC 60870-5-104",
+  "kind": "iec104",
+  "summary": "An RTU or SCADA interface the spur's machine gives, read over IEC 60870-5-104: interrogations and reads, each point with its type, value, quality and time tag (read as UTC), and what it reports spontaneously at the connection's webhook (/syrmos-iec104/<connection>); by the spur's own agent. Read only: no command, set point or clock synchronisation is offered.",
+  "parameters": {
+    "group": {
+      "label": "Group",
+      "help": "An interrogation group, 1 to 16, as the station is configured; left out, the interrogation is general",
+      "example": "1"
+    },
+    "address": {
+      "label": "Address",
+      "help": "An information object address of the station, 1 to 16777215",
+      "example": "300"
+    }
+  },
+  "operations": [
+    {
+      "id": "interrogate",
+      "label": "Interrogate",
+      "summary": "The station's points, all or one group's, at most 5000; truncated says there were more",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "interrogate"
+        },
+        "params": ["group"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "iec104_request_invalid",
+        "403": "iec104_not_allowed",
+        "404": "iec104_unknown",
+        "409": "iec104_not_on_a_spur",
+        "421": "iec104_certificate_mismatch",
+        "422": "iec104_refused",
+        "502": "iec104_server_unreachable",
+        "504": "iec104_server_silent"
+      },
+      "patterns": {
+        "group": "^(?:[1-9]|1[0-6])$"
+      }
+    },
+    {
+      "id": "counter-interrogate",
+      "label": "Read counters",
+      "summary": "The station's integrated totals as they stand, none frozen or reset, at most 5000",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "counter-interrogate"
+        }
+      },
+      "body": "json",
+      "codes": {
+        "400": "iec104_request_invalid",
+        "403": "iec104_not_allowed",
+        "404": "iec104_unknown",
+        "409": "iec104_not_on_a_spur",
+        "421": "iec104_certificate_mismatch",
+        "422": "iec104_refused",
+        "502": "iec104_server_unreachable",
+        "504": "iec104_server_silent"
+      }
+    },
+    {
+      "id": "read",
+      "label": "Read a point",
+      "summary": "The current value of one information object, where the station answers reads",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "read"
+        },
+        "params": ["address"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "iec104_request_invalid",
+        "403": "iec104_not_allowed",
+        "404": "iec104_unknown",
+        "409": "iec104_not_on_a_spur",
+        "421": "iec104_certificate_mismatch",
+        "422": "iec104_refused",
+        "502": "iec104_server_unreachable",
+        "504": "iec104_server_silent"
+      },
+      "patterns": {
+        "address": "^[1-9][0-9]{0,7}$"
+      }
+    }
+  ]
+}

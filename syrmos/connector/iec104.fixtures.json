@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "name": "a general interrogation",
+      "operation": "interrogate",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "interrogate"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "commonAddress": 1,
+              "truncated": false,
+              "points": [{ "address": 100, "type": "M_SP_NA_1", "value": true, "quality": [] }]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "commonAddress": 1,
+          "truncated": false,
+          "points": [{ "address": 100, "type": "M_SP_NA_1", "value": true, "quality": [] }]
+        }
+      }
+    },
+    {
+      "name": "one group interrogated",
+      "operation": "interrogate",
+      "params": {
+        "group": "3"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "interrogate",
+              "group": "3"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "commonAddress": 1,
+              "group": 3,
+              "truncated": false,
+              "points": [{ "address": 400, "type": "M_ME_NB_1", "value": -7, "quality": [] }]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "commonAddress": 1,
+          "group": 3,
+          "truncated": false,
+          "points": [{ "address": 400, "type": "M_ME_NB_1", "value": -7, "quality": [] }]
+        }
+      }
+    },
+    {
+      "name": "the counters read",
+      "operation": "counter-interrogate",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "counter-interrogate"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "commonAddress": 1,
+              "truncated": false,
+              "points": [{ "address": 500, "type": "M_IT_NA_1", "value": 1234, "quality": [], "sequence": 3 }]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "commonAddress": 1,
+          "truncated": false,
+          "points": [{ "address": 500, "type": "M_IT_NA_1", "value": 1234, "quality": [], "sequence": 3 }]
+        }
+      }
+    },
+    {
+      "name": "one point read",
+      "operation": "read",
+      "params": {
+        "address": "300"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "address": "300"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "commonAddress": 1,
+              "address": 300,
+              "points": [{ "address": 300, "type": "M_ME_NC_1", "value": 49.5, "quality": [] }]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "commonAddress": 1,
+          "address": 300,
+          "points": [{ "address": 300, "type": "M_ME_NC_1", "value": 49.5, "quality": [] }]
+        }
+      }
+    },
+    {
+      "name": "an address the station does not have",
+      "operation": "read",
+      "params": {
+        "address": "999"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "address": "999"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "detail": "iec104: C_RD_NA_1 rejected by station 1: unknown-ioa",
+              "code": "iec104_unknown"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "iec104_unknown"
+      }
+    }
+  ]
+}
