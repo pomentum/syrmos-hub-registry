@@ -1,9 +1,9 @@
 {
   "id": "host",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "label": "This machine",
   "kind": "host",
-  "summary": "The spur's own machine: its facts, a disk's use, its temperature, a Raspberry Pi's power health, a network interface, a service's state and its USB devices, each read by the spur's own agent as the machine's local policy gives them, never through the platform; a USB device plugged in or out reaches the pipeline at the connection's webhook. Reads alone: nothing on the machine is changed.",
+  "summary": "The spur's own machine: its facts, a disk's use, its temperature, a Raspberry Pi's power health, a network interface, a service's state, the last lines of its log and its USB devices, each read by the spur's own agent as the machine's local policy gives them, never through the platform; a USB device plugged in or out reaches the pipeline at the connection's webhook. Reads alone: nothing on the machine is changed.",
   "parameters": {
     "path": {
       "label": "Path",
@@ -19,6 +19,16 @@
       "label": "Service",
       "help": "A service, by the name the machine knows it by (a systemd unit, or a Windows service), as its local policy names it",
       "example": "site-collector"
+    },
+    "lines": {
+      "label": "Lines",
+      "help": "How many of the log's last lines, up to the cap the machine's local policy gives; 200 unless said",
+      "example": "50"
+    },
+    "since": {
+      "label": "Since",
+      "help": "Only lines from this time on, written as RFC 3339",
+      "example": "2026-01-02T15:04:05Z"
     }
   },
   "operations": [
@@ -30,7 +40,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "facts" }, "params": [] },
+      "send": {
+        "fixed": {
+          "operation": "facts"
+        },
+        "params": []
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -48,7 +63,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "disk" }, "params": ["path"] },
+      "send": {
+        "fixed": {
+          "operation": "disk"
+        },
+        "params": ["path"]
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -57,7 +77,9 @@
         "501": "host_read_not_offered",
         "502": "host_read_failed"
       },
-      "patterns": { "path": "^(?:/[^\\u0000]{0,255}|[A-Za-z]:\\\\[^\\u0000]{0,250})$" }
+      "patterns": {
+        "path": "^(?:/[^\\u0000]{0,255}|[A-Za-z]:\\\\[^\\u0000]{0,250})$"
+      }
     },
     {
       "id": "temperature.read",
@@ -67,7 +89,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "temperature" }, "params": [] },
+      "send": {
+        "fixed": {
+          "operation": "temperature"
+        },
+        "params": []
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -85,7 +112,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "power" }, "params": [] },
+      "send": {
+        "fixed": {
+          "operation": "power"
+        },
+        "params": []
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -103,7 +135,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "network" }, "params": ["interface"] },
+      "send": {
+        "fixed": {
+          "operation": "network"
+        },
+        "params": ["interface"]
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -112,7 +149,9 @@
         "501": "host_read_not_offered",
         "502": "host_read_failed"
       },
-      "patterns": { "interface": "^[A-Za-z0-9 ._:()-]{1,64}$" }
+      "patterns": {
+        "interface": "^[A-Za-z0-9 ._:()-]{1,64}$"
+      }
     },
     {
       "id": "service.read",
@@ -122,7 +161,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "service" }, "params": ["service"] },
+      "send": {
+        "fixed": {
+          "operation": "service"
+        },
+        "params": ["service"]
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",
@@ -131,7 +175,37 @@
         "501": "host_read_not_offered",
         "502": "host_read_failed"
       },
-      "patterns": { "service": "^[A-Za-z0-9@._:-]{1,128}$" }
+      "patterns": {
+        "service": "^[A-Za-z0-9@._:-]{1,128}$"
+      }
+    },
+    {
+      "id": "service-log.read",
+      "label": "Read a service's log",
+      "summary": "The last lines of a named service's log, the oldest first, each with its time, its syslog priority and its message, which may hold what the service handles; at most the lines the machine's policy gives",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "service-log"
+        },
+        "params": ["service", "lines", "since"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      },
+      "patterns": {
+        "service": "^[A-Za-z0-9@._:-]{1,128}$",
+        "lines": "^(?:[1-9][0-9]{0,2}|1000)$",
+        "since": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+      }
     },
     {
       "id": "usb.read",
@@ -141,7 +215,12 @@
       "path": "/",
       "params": [],
       "query": [],
-      "send": { "fixed": { "operation": "usb" }, "params": [] },
+      "send": {
+        "fixed": {
+          "operation": "usb"
+        },
+        "params": []
+      },
       "body": "json",
       "codes": {
         "400": "host_request_invalid",

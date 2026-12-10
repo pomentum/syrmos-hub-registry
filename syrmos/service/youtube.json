@@ -1,0 +1,12 @@
+{
+  "id": "youtube",
+  "version": "1.0.0",
+  "label": "YouTube (a person's consent or a key)",
+  "kind": "http-api",
+  "schemes": ["authorization-code", "query"],
+  "destination": "https://www.googleapis.com/youtube/v3",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent",
+  "scope": "https://www.googleapis.com/auth/youtube.readonly",
+  "help": "Two ways in, both from a Google project the person makes with the YouTube Data API turned on. A person's consent reads their own playlists, private ones and Liked videos: make an OAuth client of type Desktop app, and set the consent screen's publishing status to In production, or Google ends the sign-in every 7 days. An API key, bound with the scheme query and the parameter name key, reads public and unlisted playlists and needs no sign-in. Only the scope that reads is asked. A call costs 1 unit of 10,000 a day, and a search 100, so a pipeline never searches. YouTube's terms bar keeping its data past 30 days without reading it again, and downloading or separating audio, so a pipeline keeps a line 30 days and downloads nothing."
+}

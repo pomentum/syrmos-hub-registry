@@ -1,0 +1,155 @@
+{
+  "id": "host",
+  "version": "1.1.0",
+  "label": "This machine",
+  "kind": "host",
+  "summary": "The spur's own machine: its facts, a disk's use, its temperature, a Raspberry Pi's power health, a network interface, a service's state and its USB devices, each read by the spur's own agent as the machine's local policy gives them, never through the platform; a USB device plugged in or out reaches the pipeline at the connection's webhook. Reads alone: nothing on the machine is changed.",
+  "parameters": {
+    "path": {
+      "label": "Path",
+      "help": "A path on the disk to read, exactly as the machine's local policy names it",
+      "example": "/"
+    },
+    "interface": {
+      "label": "Interface",
+      "help": "A network interface, exactly as the machine's local policy names it",
+      "example": "eth0"
+    },
+    "service": {
+      "label": "Service",
+      "help": "A service, by the name the machine knows it by (a systemd unit, or a Windows service), as its local policy names it",
+      "example": "site-collector"
+    }
+  },
+  "operations": [
+    {
+      "id": "facts.read",
+      "label": "Read the machine's facts",
+      "summary": "Its name, system and version, architecture, uptime, memory and processors, and whether a reboot is pending where the system says",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "facts" }, "params": [] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      }
+    },
+    {
+      "id": "disk.read",
+      "label": "Read a disk's use",
+      "summary": "The size, free and used bytes of the disk a named path is on, and the share used",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "disk" }, "params": ["path"] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      },
+      "patterns": { "path": "^(?:/[^\\u0000]{0,255}|[A-Za-z]:\\\\[^\\u0000]{0,250})$" }
+    },
+    {
+      "id": "temperature.read",
+      "label": "Read the temperature",
+      "summary": "Each thermal zone the machine has, its kind and its reading in degrees Celsius",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "temperature" }, "params": [] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      }
+    },
+    {
+      "id": "power.read",
+      "label": "Read a Raspberry Pi's power health",
+      "summary": "Whether the Pi's supply is sagging now (its undervoltage alarm); not offered on other machines",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "power" }, "params": [] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      }
+    },
+    {
+      "id": "network.read",
+      "label": "Read a network interface",
+      "summary": "A named interface's state, its addresses and, where the system counts them, the bytes it received and sent",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "network" }, "params": ["interface"] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      },
+      "patterns": { "interface": "^[A-Za-z0-9 ._:()-]{1,64}$" }
+    },
+    {
+      "id": "service.read",
+      "label": "Read a service's state",
+      "summary": "A named service's state (running, stopped, failed and the like), and since when where the system says",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "service" }, "params": ["service"] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      },
+      "patterns": { "service": "^[A-Za-z0-9@._:-]{1,128}$" }
+    },
+    {
+      "id": "usb.read",
+      "label": "List the USB devices",
+      "summary": "Each USB device plugged in: its vendor and product ids, its names and serial number, where it is plugged, its interfaces' classes and what Syrmos can use it as; none is opened",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": { "fixed": { "operation": "usb" }, "params": [] },
+      "body": "json",
+      "codes": {
+        "400": "host_request_invalid",
+        "403": "host_read_not_given",
+        "409": "host_not_on_a_spur",
+        "501": "host_read_not_offered",
+        "502": "host_read_failed"
+      }
+    }
+  ]
+}

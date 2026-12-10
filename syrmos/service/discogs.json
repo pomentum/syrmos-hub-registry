@@ -1,0 +1,22 @@
+{
+  "id": "discogs",
+  "version": "1.0.0",
+  "label": "Discogs (a token, or an app's key and secret)",
+  "kind": "http-api",
+  "schemes": [
+    "header",
+    "query"
+  ],
+  "destination": "https://api.discogs.com",
+  "fixedHeaders": [
+    {
+      "name": "Accept",
+      "value": "application/vnd.discogs.v2.plaintext+json"
+    },
+    {
+      "name": "User-Agent",
+      "value": "pomentum-syrmos-discogs/1.0 (+https://www.pomentum.dev)"
+    }
+  ],
+  "help": "A personal access token, made on the person's Discogs account under Settings, then Developers. Bind it with the scheme query and the parameter name token, which is how Discogs documents it, or with the scheme header and the header name Authorization, whose whole value a host's secret gives (`Discogs token=<token>`, or `Discogs key=<key>, secret=<secret>` for an app's consumer key and secret). Every call to Discogs needs a credential, and the limit is 60 requests a minute, so a pipeline keeps well under it. Discogs asks every client for a User-Agent of its own that names the application, so the connection fixes one, for example pomentum-syrmos-discogs/1.0. This service asks for plain text in names and notes, with no markup. The consumer key and secret of a registered app read the public database too, and the scheme header carries them in the one value Discogs documents."
+}

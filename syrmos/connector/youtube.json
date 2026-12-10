@@ -1,0 +1,157 @@
+{
+  "id": "youtube",
+  "version": "1.0.0",
+  "label": "YouTube playlists (read only)",
+  "service": "syrmos/youtube",
+  "summary": "Read a person's YouTube playlists and the videos in a playlist: each video's title, channel, length and category, to be turned into lines for a list. Nothing is written, played or downloaded, and nothing outside the playlists the person owns or that are public or unlisted is reached.",
+  "parameters": {
+    "part": {
+      "label": "Parts",
+      "help": "The parts of each item to read, such as snippet, contentDetails"
+    },
+    "mine": {
+      "label": "Mine",
+      "help": "true to list the signed-in person's own playlists or channel",
+      "example": "true"
+    },
+    "id": {
+      "label": "Id",
+      "help": "The id of a playlist, or up to 50 video ids separated by commas",
+      "example": "PLabcdefghijklmnopqrstuvwxyz012345"
+    },
+    "playlistId": {
+      "label": "Playlist",
+      "help": "The playlist's id, the text after list= in its link, or LL for the signed-in person's Liked videos",
+      "example": "PLabcdefghijklmnopqrstuvwxyz012345"
+    },
+    "maxResults": {
+      "label": "Page size",
+      "help": "Items a page, at most 50"
+    },
+    "pageToken": {
+      "label": "Page",
+      "help": "The token of the page to read, from the answer before"
+    },
+    "fields": {
+      "label": "Fields",
+      "help": "The fields the answer holds, so that only what is needed is read",
+      "example": "items(snippet(title))"
+    },
+    "regionCode": {
+      "label": "Region",
+      "help": "A country code, such as US",
+      "example": "US"
+    }
+  },
+  "operations": [
+    {
+      "id": "channels.mine",
+      "label": "The person's channel",
+      "summary": "The signed-in person's channel, with the ids of its related playlists, among them their Liked videos",
+      "docs": "https://developers.google.com/youtube/v3/docs/channels/list",
+      "method": "GET",
+      "path": "/channels",
+      "params": [],
+      "query": [
+        "part",
+        "mine",
+        "fields"
+      ]
+    },
+    {
+      "id": "playlists.mine",
+      "label": "The person's playlists",
+      "summary": "The playlists the signed-in person made, a page at a time, each with its name and the number of videos in it",
+      "docs": "https://developers.google.com/youtube/v3/docs/playlists/list",
+      "method": "GET",
+      "path": "/playlists",
+      "params": [],
+      "query": [
+        "part",
+        "mine",
+        "maxResults",
+        "pageToken",
+        "fields"
+      ],
+      "items": "items",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      }
+    },
+    {
+      "id": "playlists.get",
+      "label": "A playlist's name",
+      "summary": "A playlist's name, read by its id",
+      "docs": "https://developers.google.com/youtube/v3/docs/playlists/list",
+      "method": "GET",
+      "path": "/playlists",
+      "params": [],
+      "query": [
+        "part",
+        "id",
+        "fields"
+      ],
+      "items": "items"
+    },
+    {
+      "id": "playlists.items",
+      "label": "A playlist's videos",
+      "summary": "The videos of a playlist the person owns, or one that is public or unlisted, 50 a page: each one's title, the channel that made it and its id. Watch history and Watch later return nothing",
+      "docs": "https://developers.google.com/youtube/v3/docs/playlistItems/list",
+      "method": "GET",
+      "path": "/playlistItems",
+      "params": [],
+      "query": [
+        "part",
+        "playlistId",
+        "maxResults",
+        "pageToken",
+        "fields"
+      ],
+      "items": "items",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "playlistId": "^[A-Za-z0-9_-]{2,64}$"
+      }
+    },
+    {
+      "id": "videos.list",
+      "label": "Videos' lengths and categories",
+      "summary": "The length, the category and whether it is live, for up to 50 videos named by their ids",
+      "docs": "https://developers.google.com/youtube/v3/docs/videos/list",
+      "method": "GET",
+      "path": "/videos",
+      "params": [],
+      "query": [
+        "part",
+        "id",
+        "maxResults",
+        "fields"
+      ],
+      "items": "items",
+      "patterns": {
+        "id": "^[A-Za-z0-9_-]{11}(,[A-Za-z0-9_-]{11}){0,49}$"
+      }
+    },
+    {
+      "id": "categories.list",
+      "label": "The categories of video",
+      "summary": "The list of video categories of a region, one unit of the day's quota: it shows that the sign-in or the key works",
+      "docs": "https://developers.google.com/youtube/v3/docs/videoCategories/list",
+      "method": "GET",
+      "path": "/videoCategories",
+      "params": [],
+      "query": [
+        "part",
+        "regionCode"
+      ],
+      "items": "items"
+    }
+  ]
+}

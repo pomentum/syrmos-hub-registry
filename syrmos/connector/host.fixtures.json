@@ -295,7 +295,13 @@
                   "name": "FT232R USB UART",
                   "serial": "A10K1ABC",
                   "location": "1-1.2",
-                  "interfaces": [{ "class": 255, "subClass": 255, "protocol": 255 }],
+                  "interfaces": [
+                    {
+                      "class": 255,
+                      "subClass": 255,
+                      "protocol": 255
+                    }
+                  ],
                   "system": ["ttyUSB0"],
                   "uses": ["serial"]
                 }
@@ -313,9 +319,73 @@
               "name": "FT232R USB UART",
               "serial": "A10K1ABC",
               "location": "1-1.2",
-              "interfaces": [{ "class": 255, "subClass": 255, "protocol": 255 }],
+              "interfaces": [
+                {
+                  "class": 255,
+                  "subClass": 255,
+                  "protocol": 255
+                }
+              ],
               "system": ["ttyUSB0"],
               "uses": ["serial"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the last lines of a named service's log",
+      "operation": "service-log.read",
+      "params": {
+        "service": "site-collector",
+        "lines": "2",
+        "since": "2026-01-02T15:00:00Z"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "service-log",
+              "service": "site-collector",
+              "lines": "2",
+              "since": "2026-01-02T15:00:00Z"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "service": "site-collector",
+              "lines": [
+                {
+                  "time": "2026-01-02T15:04:05.250Z",
+                  "priority": 6,
+                  "message": "collected 12 readings"
+                },
+                {
+                  "time": "2026-01-02T15:05:05.100Z",
+                  "priority": 3,
+                  "message": "the meter did not answer"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "service": "site-collector",
+          "lines": [
+            {
+              "time": "2026-01-02T15:04:05.250Z",
+              "priority": 6,
+              "message": "collected 12 readings"
+            },
+            {
+              "time": "2026-01-02T15:05:05.100Z",
+              "priority": 3,
+              "message": "the meter did not answer"
             }
           ]
         }

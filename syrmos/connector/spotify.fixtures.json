@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "name": "the person's playlists, at most 50 a page, ending at the total",
+      "operation": "playlists.mine",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me/playlists",
+            "query": {
+              "limit": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "37i9dQZF1DXcBWIGoYBM5M",
+                  "name": "Warm up"
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "37i9dQZF1DXcBWIGoYBM5M",
+            "name": "Warm up"
+          }
+        ]
+      },
+      "params": {
+        "limit": 50
+      }
+    },
+    {
+      "name": "a playlist's name and size",
+      "operation": "playlists.get",
+      "params": {
+        "playlist": "37i9dQZF1DXcBWIGoYBM5M"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/playlists/37i9dQZF1DXcBWIGoYBM5M"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": "37i9dQZF1DXcBWIGoYBM5M",
+              "name": "Warm up"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": "37i9dQZF1DXcBWIGoYBM5M",
+          "name": "Warm up"
+        }
+      }
+    },
+    {
+      "name": "a playlist's tracks, 50 a page",
+      "operation": "playlists.items",
+      "params": {
+        "playlist": "37i9dQZF1DXcBWIGoYBM5M",
+        "limit": 50
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/playlists/37i9dQZF1DXcBWIGoYBM5M/items",
+            "query": {
+              "limit": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "item": {
+                    "name": "Wait For You",
+                    "artists": [
+                      {
+                        "name": "Maya Jane Coles"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "item": {
+              "name": "Wait For You",
+              "artists": [
+                {
+                  "name": "Maya Jane Coles"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the person's Liked Songs, 50 a page",
+      "operation": "library.tracks",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me/tracks",
+            "query": {
+              "limit": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "track": {
+                    "name": "Wait For You",
+                    "artists": [
+                      {
+                        "name": "Maya Jane Coles"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "track": {
+              "name": "Wait For You",
+              "artists": [
+                {
+                  "name": "Maya Jane Coles"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "params": {
+        "limit": 50
+      }
+    }
+  ]
+}

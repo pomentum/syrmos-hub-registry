@@ -1,0 +1,135 @@
+{
+  "id": "spotify",
+  "version": "1.0.0",
+  "label": "Spotify playlists (read only)",
+  "service": "syrmos/spotify",
+  "summary": "Read who the person is, their playlists, and the tracks of a playlist they own or collaborate on: each track's name, its artists and its album, to be turned into lines for a list. Nothing is written, played or downloaded, and nothing outside the person's own playlists is reached.",
+  "parameters": {
+    "playlist": {
+      "label": "Playlist",
+      "help": "The playlist's id, the 22 characters in its link after /playlist/",
+      "example": "37i9dQZF1DXcBWIGoYBM5M"
+    },
+    "limit": {
+      "label": "Page size",
+      "help": "Items a page, at most 50"
+    },
+    "offset": {
+      "label": "Offset",
+      "help": "The index of the first item of the page"
+    },
+    "fields": {
+      "label": "Fields",
+      "help": "The fields the answer holds, so that only what a line needs is read",
+      "example": "items(item(name,artists(name),album(name)))"
+    }
+  },
+  "operations": [
+    {
+      "id": "me.get",
+      "label": "Who the person is",
+      "summary": "The person who signed in: their id and the name on their profile",
+      "docs": "https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile",
+      "method": "GET",
+      "path": "/me",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "playlists.mine",
+      "label": "The person's playlists",
+      "summary": "List the playlists the person made or follows, a page at a time",
+      "docs": "https://developer.spotify.com/documentation/web-api/reference/get-a-list-of-current-users-playlists",
+      "method": "GET",
+      "path": "/me/playlists",
+      "params": [],
+      "query": [
+        "limit",
+        "offset"
+      ],
+      "items": "items",
+      "paging": "offset",
+      "offset": {
+        "param": "offset",
+        "by": "items",
+        "first": 0,
+        "size": "limit"
+      },
+      "helpers": [
+        "page-size"
+      ]
+    },
+    {
+      "id": "playlists.get",
+      "label": "Read a playlist",
+      "summary": "A playlist's name, owner and number of tracks. Its tracks are read by playlists.items",
+      "docs": "https://developer.spotify.com/documentation/web-api/reference/get-playlist",
+      "method": "GET",
+      "path": "/playlists/{playlist}",
+      "params": [
+        "playlist"
+      ],
+      "query": [
+        "fields"
+      ],
+      "patterns": {
+        "playlist": "^[A-Za-z0-9]{22}$"
+      }
+    },
+    {
+      "id": "playlists.items",
+      "label": "A playlist's tracks",
+      "summary": "List the tracks of a playlist the person owns or collaborates on, 50 a page. For any other playlist Spotify leaves the tracks out",
+      "docs": "https://developer.spotify.com/documentation/web-api/reference/get-playlists-items",
+      "method": "GET",
+      "path": "/playlists/{playlist}/items",
+      "params": [
+        "playlist"
+      ],
+      "query": [
+        "fields",
+        "limit",
+        "offset"
+      ],
+      "items": "items",
+      "paging": "offset",
+      "offset": {
+        "param": "offset",
+        "by": "items",
+        "first": 0,
+        "size": "limit"
+      },
+      "helpers": [
+        "page-size"
+      ],
+      "patterns": {
+        "playlist": "^[A-Za-z0-9]{22}$"
+      }
+    },
+    {
+      "id": "library.tracks",
+      "label": "The person's Liked Songs",
+      "summary": "List the tracks the person saved with a like, 50 a page, as a list of their own: each track's name and artists, newest first",
+      "docs": "https://developer.spotify.com/documentation/web-api/reference/get-users-saved-tracks",
+      "method": "GET",
+      "path": "/me/tracks",
+      "params": [],
+      "query": [
+        "fields",
+        "limit",
+        "offset"
+      ],
+      "items": "items",
+      "paging": "offset",
+      "offset": {
+        "param": "offset",
+        "by": "items",
+        "first": 0,
+        "size": "limit"
+      },
+      "helpers": [
+        "page-size"
+      ]
+    }
+  ]
+}

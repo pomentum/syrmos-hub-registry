@@ -1,0 +1,12 @@
+{
+  "id": "spotify",
+  "version": "1.0.0",
+  "label": "Spotify (a person's consent)",
+  "kind": "http-api",
+  "schemes": ["authorization-code"],
+  "destination": "https://api.spotify.com/v1",
+  "tokenUrl": "https://accounts.spotify.com/api/token",
+  "authorizeUrl": "https://accounts.spotify.com/authorize",
+  "scope": "playlist-read-private playlist-read-collaborative user-library-read",
+  "help": "An app the person makes in Spotify's developer dashboard: its client id, and its secret where the platform asks for one, with the redirect address the platform gives. Only scopes that read are asked: the person's playlists, the playlists they share, and their Liked Songs. The connector writes, plays and follows nothing. Spotify gives a playlist's tracks only for a playlist the person owns or collaborates on. In Spotify's Development Mode the app's owner needs Premium and at most 5 people may use the app. Spotify's terms bar keeping its data indefinitely and facilitating stream ripping, so a pipeline keeps only each track's first artist and title, and downloads nothing from Spotify."
+}

@@ -1,0 +1,138 @@
+{
+  "id": "discogs",
+  "version": "1.0.0",
+  "label": "Discogs database (read only)",
+  "service": "syrmos/discogs",
+  "summary": "Search Discogs' public database of releases, masters, artists and labels, and read a release or a master release: titles, artists, labels, catalogue numbers, years and track lists, to check how a song is named. Nothing is written, and no collection, wantlist, marketplace or image is reached.",
+  "parameters": {
+    "q": {
+      "label": "Search",
+      "help": "Free text, as in Discogs' own search box",
+      "example": "maya jane coles wait for you"
+    },
+    "type": {
+      "label": "Type",
+      "help": "release, master, artist or label"
+    },
+    "artist": {
+      "label": "Artist",
+      "help": "Search artist names"
+    },
+    "release_title": {
+      "label": "Release title",
+      "help": "Search release titles"
+    },
+    "track": {
+      "label": "Track",
+      "help": "Search track titles"
+    },
+    "label": {
+      "label": "Label",
+      "help": "Search label names"
+    },
+    "catno": {
+      "label": "Catalogue number",
+      "help": "Search catalogue numbers"
+    },
+    "barcode": {
+      "label": "Barcode",
+      "help": "Search barcodes"
+    },
+    "year": {
+      "label": "Year",
+      "help": "Search release years"
+    },
+    "format": {
+      "label": "Format",
+      "help": "Search formats, for example vinyl or file"
+    },
+    "release": {
+      "label": "Release",
+      "help": "The release's id, the number in its link after /release/",
+      "example": "249504"
+    },
+    "master": {
+      "label": "Master release",
+      "help": "The master release's id, the number in its link after /master/",
+      "example": "96559"
+    },
+    "per_page": {
+      "label": "Page size",
+      "help": "Items a page, at most 100"
+    },
+    "page": {
+      "label": "Page",
+      "help": "The page to read, from 1"
+    }
+  },
+  "operations": [
+    {
+      "id": "identity.get",
+      "label": "Whose token it is",
+      "summary": "The Discogs user the token belongs to: their id and user name, to check the connection works",
+      "docs": "https://www.discogs.com/developers#page:user-identity,header:user-identity-identity",
+      "method": "GET",
+      "path": "/oauth/identity",
+      "params": [],
+      "query": []
+    },
+    {
+      "id": "database.search",
+      "label": "Search the database",
+      "summary": "Search releases, masters, artists and labels by free text or by artist, release title, track, label, catalogue number, barcode, year and format. Each result holds its title, year, label, catalogue number, format and a link, a page at a time",
+      "docs": "https://www.discogs.com/developers#page:database,header:database-search",
+      "method": "GET",
+      "path": "/database/search",
+      "params": [],
+      "query": [
+        "q",
+        "type",
+        "artist",
+        "release_title",
+        "track",
+        "label",
+        "catno",
+        "barcode",
+        "year",
+        "format",
+        "per_page",
+        "page"
+      ],
+      "items": "results",
+      "paging": "link",
+      "helpers": [
+        "page-size"
+      ]
+    },
+    {
+      "id": "releases.get",
+      "label": "Read a release",
+      "summary": "A release's artists, title, labels with their catalogue numbers, year, formats and track list",
+      "docs": "https://www.discogs.com/developers#page:database,header:database-release",
+      "method": "GET",
+      "path": "/releases/{release}",
+      "params": [
+        "release"
+      ],
+      "query": [],
+      "patterns": {
+        "release": "^[0-9]{1,12}$"
+      }
+    },
+    {
+      "id": "masters.get",
+      "label": "Read a master release",
+      "summary": "A master release's artists, title, year and track list, and the id of its main release",
+      "docs": "https://www.discogs.com/developers#page:database,header:database-master-release",
+      "method": "GET",
+      "path": "/masters/{master}",
+      "params": [
+        "master"
+      ],
+      "query": [],
+      "patterns": {
+        "master": "^[0-9]{1,12}$"
+      }
+    }
+  ]
+}

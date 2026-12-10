@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "name": "the person's channel and its Liked videos list",
+      "operation": "channels.mine",
+      "params": {
+        "part": "contentDetails",
+        "mine": "true"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/channels",
+            "query": {
+              "part": "contentDetails",
+              "mine": "true"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "contentDetails": {
+                    "relatedPlaylists": {
+                      "likes": "LLabcdefghijklmnopqrstuv"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "items": [
+            {
+              "contentDetails": {
+                "relatedPlaylists": {
+                  "likes": "LLabcdefghijklmnopqrstuv"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "the person's playlists",
+      "operation": "playlists.mine",
+      "params": {
+        "part": "snippet,contentDetails",
+        "mine": "true",
+        "maxResults": "50"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/playlists",
+            "query": {
+              "part": "snippet,contentDetails",
+              "mine": "true",
+              "maxResults": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "PLabcdefghijklmnopqrstuvwxyz012345",
+                  "snippet": {
+                    "title": "Warm up"
+                  },
+                  "contentDetails": {
+                    "itemCount": 12
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "PLabcdefghijklmnopqrstuvwxyz012345",
+            "snippet": {
+              "title": "Warm up"
+            },
+            "contentDetails": {
+              "itemCount": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a playlist's name",
+      "operation": "playlists.get",
+      "params": {
+        "part": "snippet",
+        "id": "PLabcdefghijklmnopqrstuvwxyz012345"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/playlists",
+            "query": {
+              "part": "snippet",
+              "id": "PLabcdefghijklmnopqrstuvwxyz012345"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "snippet": {
+                    "title": "Warm up"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "snippet": {
+              "title": "Warm up"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a playlist's videos, 50 a page",
+      "operation": "playlists.items",
+      "params": {
+        "part": "snippet",
+        "playlistId": "PLabcdefghijklmnopqrstuvwxyz012345",
+        "maxResults": "50"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/playlistItems",
+            "query": {
+              "part": "snippet",
+              "playlistId": "PLabcdefghijklmnopqrstuvwxyz012345",
+              "maxResults": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "snippet": {
+                    "title": "Kerri Chandler - Rain",
+                    "videoOwnerChannelTitle": "Kerri Chandler - Topic",
+                    "resourceId": {
+                      "videoId": "abcdefghijk"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "snippet": {
+              "title": "Kerri Chandler - Rain",
+              "videoOwnerChannelTitle": "Kerri Chandler - Topic",
+              "resourceId": {
+                "videoId": "abcdefghijk"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the length and category of videos",
+      "operation": "videos.list",
+      "params": {
+        "part": "snippet,contentDetails",
+        "id": "abcdefghijk",
+        "maxResults": "50"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/videos",
+            "query": {
+              "part": "snippet,contentDetails",
+              "id": "abcdefghijk",
+              "maxResults": "50"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "abcdefghijk",
+                  "snippet": {
+                    "categoryId": "10",
+                    "liveBroadcastContent": "none"
+                  },
+                  "contentDetails": {
+                    "duration": "PT6M1S"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "abcdefghijk",
+            "snippet": {
+              "categoryId": "10",
+              "liveBroadcastContent": "none"
+            },
+            "contentDetails": {
+              "duration": "PT6M1S"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the categories of video of a region",
+      "operation": "categories.list",
+      "params": {
+        "part": "snippet",
+        "regionCode": "US"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/videoCategories",
+            "query": {
+              "part": "snippet",
+              "regionCode": "US"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "10",
+                  "snippet": {
+                    "title": "Music"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "10",
+            "snippet": {
+              "title": "Music"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

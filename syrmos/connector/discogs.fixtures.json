@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "name": "whose token it is",
+      "operation": "identity.get",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/oauth/identity"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 1,
+              "username": "demo",
+              "resource_url": "https://api.discogs.com/users/demo"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 1,
+          "username": "demo",
+          "resource_url": "https://api.discogs.com/users/demo"
+        }
+      }
+    },
+    {
+      "name": "a search by artist and track, at most 100 a page",
+      "operation": "database.search",
+      "params": {
+        "artist": "Maya Jane Coles",
+        "track": "Wait For You"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/database/search",
+            "query": {
+              "artist": "Maya Jane Coles",
+              "track": "Wait For You",
+              "per_page": "100"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "pagination": {
+                "page": 1,
+                "pages": 1,
+                "per_page": 100,
+                "items": 1
+              },
+              "results": [
+                {
+                  "id": 1000001,
+                  "type": "release",
+                  "title": "Maya Jane Coles - Wait For You",
+                  "year": "2012",
+                  "label": [
+                    "Demo Records"
+                  ],
+                  "catno": "DEMO001",
+                  "format": [
+                    "Vinyl",
+                    "12\""
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": 1000001,
+            "type": "release",
+            "title": "Maya Jane Coles - Wait For You",
+            "year": "2012",
+            "label": [
+              "Demo Records"
+            ],
+            "catno": "DEMO001",
+            "format": [
+              "Vinyl",
+              "12\""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "a release's artists, label, year and track list",
+      "operation": "releases.get",
+      "params": {
+        "release": "1000001"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/releases/1000001"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 1000001,
+              "title": "Wait For You",
+              "year": 2012,
+              "artists": [
+                {
+                  "name": "Maya Jane Coles"
+                }
+              ],
+              "labels": [
+                {
+                  "name": "Demo Records",
+                  "catno": "DEMO001"
+                }
+              ],
+              "tracklist": [
+                {
+                  "position": "A1",
+                  "title": "Wait For You (Original Mix)"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 1000001,
+          "title": "Wait For You",
+          "year": 2012,
+          "artists": [
+            {
+              "name": "Maya Jane Coles"
+            }
+          ],
+          "labels": [
+            {
+              "name": "Demo Records",
+              "catno": "DEMO001"
+            }
+          ],
+          "tracklist": [
+            {
+              "position": "A1",
+              "title": "Wait For You (Original Mix)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a master release",
+      "operation": "masters.get",
+      "params": {
+        "master": "2000001"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/masters/2000001"
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "id": 2000001,
+              "title": "Wait For You",
+              "year": 2012,
+              "main_release": 1000001
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "id": 2000001,
+          "title": "Wait For You",
+          "year": 2012,
+          "main_release": 1000001
+        }
+      }
+    }
+  ]
+}

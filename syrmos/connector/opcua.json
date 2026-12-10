@@ -1,9 +1,9 @@
 {
   "id": "opcua",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "label": "OPC UA",
   "kind": "opcua",
-  "summary": "An OPC UA server on the spur's site: its nodes' values read and its address space browsed by the spur's own agent, at the address the spur's machine names and only the nodes it gives, with no security or signed and encrypted with the server's certificate pinned; never through the platform. Read only: a write changes equipment and is not offered.",
+  "summary": "An OPC UA server on the spur's site: its nodes' values read and its address space browsed by the spur's own agent, at the address the spur's machine names and only the nodes it gives, with no security or signed and encrypted with the server's certificate pinned; never through the platform. Each change of a node the machine watches reaches the pipeline at its webhook (/syrmos-opcua/<connection>) with its node, value, type, status and times, its value as it stands first. Read only: a write changes equipment and is not offered.",
   "parameters": {
     "node": {
       "label": "Node",
