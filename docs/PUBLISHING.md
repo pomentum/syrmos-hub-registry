@@ -47,9 +47,8 @@ connector has. The kit's check plays them with Syrmos's own engine, and so does 
 
 1. Change the documents under `syrmos/`. For each one you changed, raise its `version` and keep the previous document at `syrmos/<kind>/<id>/<version>.json`.
 2. Raise the package `version` in `package.json` by one patch.
-3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.4.0 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
-   (Earlier versions beside the current one need the kit 0.3.1 or later (0.4.0 is the one on npm now), which the workflows pin.)
-   Fixtures beside the documents need the kit 0.5.0 or later, and the hub that reads them (hub ADR-0014): raise the workflows' pin to the kit's version once it is on npm, and merge this layout only then.
+3. Check locally: `npx -p @pomentum/syrmos-hub-kit@0.5.0 syrmos-hub-check .`, `node scripts/published-unchanged.mjs` and `node scripts/check-fixtures.mjs`
+   (Earlier versions beside the current one, the fixtures beside the documents and a connector's service named `<namespace>/<id>` need the kit 0.5.0 or later, which the workflows pin. Merge a change of the pin only once that kit is on npm.)
 4. Merge to `main` (the `check` workflow runs), then tag and push: `git tag v<version>` and `git push origin v<version>`.
 5. The `publish` workflow publishes with provenance. syrmos-hub reads npm on every release (every push to its `main` and every night), and
    the package's page there says what it accepted and refused.
@@ -60,7 +59,7 @@ connector has. The kit's check plays them with Syrmos's own engine, and so does 
 |---|---|
 | `syrmos/service/<id>.json`, `syrmos/connector/<id>.json` | The documents, published (at most 300 files; each id is the file's name) |
 | `syrmos/connector/<id>.fixtures.json` | What each connector's fixtures play: published with the connector, and never changed once its version is published |
-| `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document (`github` 1.0.0, which a Syrmos pack pins) |
+| `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document: a version that was published is never edited or removed |
 | `scripts/published-unchanged.mjs` | The guard of rules 1 and 2, run by both workflows: the newest published package against this folder |
 | `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows (the engine plays them in the kit's check) |
 | `package.json`, `README.md`, `LICENSE` | The package. The README is shown on every item's page |

@@ -1,6 +1,6 @@
 {
   "name": "@pomentum/syrmos-hub-registry",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Pomentum's connectors and services for Syrmos, published on syrmos-hub.",
   "license": "Apache-2.0",
   "author": "Pomentum",

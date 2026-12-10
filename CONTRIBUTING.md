@@ -13,8 +13,8 @@ provenance. To change one of these, open a pull request here. How a release is m
 | The connector's fixtures | `syrmos/connector/<id>.fixtures.json`, beside it |
 | An earlier version of an item | `syrmos/<kind>/<id>/<version>.json`, with `<version>.fixtures.json` beside it for a connector |
 
-A connector here names its service by id alone (`"service": "github"`), which Syrmos reads as of the same namespace, `syrmos`. A connector of your own
-package writes `<namespace>/<id>`, since core refuses an id alone from an upload or a bundle. A new connector for a new API is two files and its
+A connector here names its service as `<namespace>/<id>`, and the namespace of this package is `syrmos` (`"service": "syrmos/github"`). An id alone is refused by the
+kit and by core, from an upload or a bundle. A new connector for a new API is two files and its
 fixtures: the service, the connector and `<id>.fixtures.json`.
 
 ## Fixtures
@@ -22,7 +22,7 @@ fixtures: the service, the connector and `<id>.fixtures.json`.
 A connector's fixtures are cases the engine plays with no network and no clock. Each case names an operation, its `params`, the `exchanges` the
 service would answer (the request the connector must make and the answer) and the `result` it must return. A request is matched with its query
 and headers as a subset and its body exactly. From kit 0.5.0, the kit's check plays them with Syrmos's own engine, the same code a cell runs. The hub
-does the same before it signs. A case that fails refuses the release. Kit 0.4.0, the one published now, plays none.
+does the same before it signs. A case that fails refuses the release.
 
 - Give a case to every operation that uses a helper (S3, DAV, SOAP, mail) and to every list a connector pages through.
 - A value that is random or comes from the clock must come from the engine's injected source, or the player refuses it with a reason.
