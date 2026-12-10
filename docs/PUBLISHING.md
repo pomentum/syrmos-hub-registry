@@ -59,7 +59,7 @@ connector has. The kit's check plays them with Syrmos's own engine, and so does 
 |---|---|
 | `syrmos/service/<id>.json`, `syrmos/connector/<id>.json` | The documents, published (at most 300 files; each id is the file's name) |
 | `syrmos/connector/<id>.fixtures.json` | What each connector's fixtures play: published with the connector, and never changed once its version is published |
-| `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document: a version that was published is never edited or removed |
+| `syrmos/<kind>/<id>/<version>.json` | An item's earlier versions, kept beside its current document (`github` 1.0.0, which a Syrmos pack pins): a version that was published is never edited or removed |
 | `scripts/published-unchanged.mjs` | The guard of rules 1 and 2, run by both workflows: the newest published package against this folder |
 | `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows (the engine plays them in the kit's check) |
 | `package.json`, `README.md`, `LICENSE` | The package. The README is shown on every item's page |
