@@ -1,8 +1,8 @@
 {
   "id": "gitea",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "label": "Gitea or Forgejo",
-  "service": "gitea",
+  "service": "syrmos/gitea",
   "summary": "Gitea's and Forgejo's API: repositories, pull requests, issues and releases; files created, updated and deleted, and a release's asset uploaded.",
   "operations": [
     {

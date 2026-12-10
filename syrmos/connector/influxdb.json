@@ -1,8 +1,8 @@
 {
   "id": "influxdb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "InfluxDB",
-  "service": "influxdb",
+  "service": "syrmos/influxdb",
   "summary": "Points written to an InfluxDB 2 bucket as line protocol: the payload is the lines, one point each, with the precision of their timestamps; and the server's health.",
   "parameters": {
     "org": {

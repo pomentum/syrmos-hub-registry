@@ -1,8 +1,8 @@
 {
   "id": "mastodon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Mastodon",
-  "service": "mastodon",
+  "service": "syrmos/mastodon",
   "summary": "A Mastodon server's API with an application's access token: post a status, reply to one, delete one, read the home timeline and the notifications a page at a time.",
   "parameters": {
     "id": {

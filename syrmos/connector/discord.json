@@ -1,8 +1,8 @@
 {
   "id": "discord",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Discord",
-  "service": "discord",
+  "service": "syrmos/discord",
   "summary": "Discord's API with a bot token: post a message to a channel, reply to one, update and delete one, and answer an interaction that came in through the discord webhook form. A text payload is the message's content; an object is its body (embeds, components). No mention pings unless the payload names allowed_mentions.",
   "parameters": {
     "channel": {

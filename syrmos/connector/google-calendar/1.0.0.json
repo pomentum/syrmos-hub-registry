@@ -1,0 +1,142 @@
+{
+  "id": "google-calendar",
+  "version": "1.0.0",
+  "label": "Google Calendar",
+  "service": "google-calendar",
+  "summary": "Google Calendar's API: list a calendar's events in a window, read, make, change and delete one, and ask when calendars are busy, which a booking checks before it makes an event. `primary` is the calendar of the user the connection acts as.",
+  "parameters": {
+    "calendar": {
+      "label": "Calendar",
+      "help": "primary, or a calendar's id",
+      "example": "primary"
+    },
+    "event": {
+      "label": "Event",
+      "help": "The event's id, from a list or the answer that made it"
+    },
+    "timeMin": {
+      "label": "From",
+      "help": "The window's start, RFC 3339",
+      "example": "2026-11-10T00:00:00Z"
+    },
+    "timeMax": {
+      "label": "Until",
+      "help": "The window's end, RFC 3339",
+      "example": "2026-11-17T00:00:00Z"
+    },
+    "q": {
+      "label": "Search",
+      "help": "Words the events hold"
+    },
+    "singleEvents": {
+      "label": "Expand repeats",
+      "help": "true lists each occurrence of a repeating event"
+    },
+    "orderBy": {
+      "label": "Order",
+      "help": "startTime (with single events) or updated"
+    },
+    "maxResults": {
+      "label": "Page size",
+      "help": "Events a page, at most 2500"
+    },
+    "sendUpdates": {
+      "label": "Tell guests",
+      "help": "all, externalOnly or none"
+    }
+  },
+  "operations": [
+    {
+      "id": "events.list",
+      "label": "List events",
+      "summary": "List a calendar's events in a window, by search words",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/events/list",
+      "method": "GET",
+      "path": "/calendars/{calendar}/events",
+      "params": ["calendar"],
+      "query": ["timeMin", "timeMax", "q", "singleEvents", "orderBy", "maxResults"],
+      "items": "items",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "calendar": "^[^/\\s]{1,200}$",
+        "orderBy": "^(startTime|updated)$"
+      }
+    },
+    {
+      "id": "events.get",
+      "label": "Read an event",
+      "summary": "Read one event by its id",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/events/get",
+      "method": "GET",
+      "path": "/calendars/{calendar}/events/{event}",
+      "params": ["calendar", "event"],
+      "query": [],
+      "patterns": {
+        "calendar": "^[^/\\s]{1,200}$",
+        "event": "^[A-Za-z0-9_-]{1,1024}$"
+      }
+    },
+    {
+      "id": "events.insert",
+      "label": "Make an event",
+      "summary": "Make an event from the payload (summary, start, end, attendees); answers the event with its id",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/events/insert",
+      "method": "POST",
+      "path": "/calendars/{calendar}/events",
+      "params": ["calendar"],
+      "query": ["sendUpdates"],
+      "once": true,
+      "body": "json",
+      "patterns": {
+        "calendar": "^[^/\\s]{1,200}$",
+        "sendUpdates": "^(all|externalOnly|none)$"
+      }
+    },
+    {
+      "id": "events.patch",
+      "label": "Change an event",
+      "summary": "Change the fields of an event the payload names",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/events/patch",
+      "method": "PATCH",
+      "path": "/calendars/{calendar}/events/{event}",
+      "params": ["calendar", "event"],
+      "query": ["sendUpdates"],
+      "body": "json",
+      "patterns": {
+        "calendar": "^[^/\\s]{1,200}$",
+        "event": "^[A-Za-z0-9_-]{1,1024}$",
+        "sendUpdates": "^(all|externalOnly|none)$"
+      }
+    },
+    {
+      "id": "events.delete",
+      "label": "Delete an event",
+      "summary": "Delete an event by its id",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/events/delete",
+      "method": "DELETE",
+      "path": "/calendars/{calendar}/events/{event}",
+      "params": ["calendar", "event"],
+      "query": ["sendUpdates"],
+      "patterns": {
+        "calendar": "^[^/\\s]{1,200}$",
+        "event": "^[A-Za-z0-9_-]{1,1024}$",
+        "sendUpdates": "^(all|externalOnly|none)$"
+      }
+    },
+    {
+      "id": "freebusy.query",
+      "label": "When busy",
+      "summary": "Ask when calendars are busy: the payload is { timeMin, timeMax, items: [{ id }] }",
+      "docs": "https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query",
+      "method": "POST",
+      "path": "/freeBusy",
+      "params": [],
+      "query": [],
+      "body": "json"
+    }
+  ]
+}

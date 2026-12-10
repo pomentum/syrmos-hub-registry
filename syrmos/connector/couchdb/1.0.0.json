@@ -1,0 +1,117 @@
+{
+  "id": "couchdb",
+  "version": "1.0.0",
+  "label": "CouchDB",
+  "service": "couchdb",
+  "summary": "CouchDB's documents: read, written and deleted by id, found by a Mango query, written in bulk, and a database's changes.",
+  "parameters": {
+    "db": {
+      "label": "Database",
+      "help": "The database's name",
+      "example": "orders"
+    },
+    "id": {
+      "label": "Document",
+      "help": "The document's id; not a design document",
+      "example": "order-1001"
+    },
+    "rev": {
+      "label": "Revision",
+      "help": "The revision the change is made over (_rev), which CouchDB checks",
+      "example": "1-967a00dff5e02add41819138abb3284d"
+    },
+    "since": {
+      "label": "Since",
+      "help": "The sequence the changes start after; now for only those to come",
+      "example": "now"
+    }
+  },
+  "operations": [
+    {
+      "id": "documents.get",
+      "label": "Read a document",
+      "summary": "Read a document by its id",
+      "docs": "https://docs.couchdb.org/en/stable/api/document/common.html",
+      "method": "GET",
+      "path": "/{db}/{id}",
+      "params": ["db", "id"],
+      "query": ["rev"],
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$",
+        "id": "^(?!_)[^/]{1,512}$"
+      }
+    },
+    {
+      "id": "documents.put",
+      "label": "Write a document",
+      "summary": "Make a document under its id, or change it over its revision (_rev in the payload)",
+      "docs": "https://docs.couchdb.org/en/stable/api/document/common.html",
+      "method": "PUT",
+      "path": "/{db}/{id}",
+      "params": ["db", "id"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$",
+        "id": "^(?!_)[^/]{1,512}$"
+      }
+    },
+    {
+      "id": "documents.delete",
+      "label": "Delete a document",
+      "summary": "Delete a document at its revision",
+      "docs": "https://docs.couchdb.org/en/stable/api/document/common.html",
+      "method": "DELETE",
+      "path": "/{db}/{id}",
+      "params": ["db", "id"],
+      "query": ["rev"],
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$",
+        "id": "^(?!_)[^/]{1,512}$"
+      }
+    },
+    {
+      "id": "documents.find",
+      "label": "Find documents",
+      "summary": "The documents a Mango query (its selector, fields, sort and limit) finds",
+      "docs": "https://docs.couchdb.org/en/stable/api/database/find.html",
+      "method": "POST",
+      "path": "/{db}/_find",
+      "params": ["db"],
+      "query": [],
+      "body": "json",
+      "items": "docs",
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$"
+      }
+    },
+    {
+      "id": "documents.bulk",
+      "label": "Write documents in bulk",
+      "summary": "Make, change or delete several documents in one request ({ docs: [...] }), each answered on its own",
+      "docs": "https://docs.couchdb.org/en/stable/api/database/bulk-api.html",
+      "method": "POST",
+      "path": "/{db}/_bulk_docs",
+      "params": ["db"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$"
+      }
+    },
+    {
+      "id": "changes.list",
+      "label": "Read a database's changes",
+      "summary": "The changes after a sequence, with their documents when asked",
+      "docs": "https://docs.couchdb.org/en/stable/api/database/changes.html",
+      "method": "GET",
+      "path": "/{db}/_changes",
+      "params": ["db"],
+      "query": ["since", "limit", "include_docs"],
+      "items": "results",
+      "patterns": {
+        "db": "^[a-z][a-z0-9_$()+-]{0,237}$"
+      }
+    }
+  ]
+}

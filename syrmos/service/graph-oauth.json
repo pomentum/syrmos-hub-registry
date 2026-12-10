@@ -1,9 +1,9 @@
 {
   "id": "graph-oauth",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Microsoft Graph (a person's consent)",
   "kind": "http-api",
-  "service": "graph",
+  "service": "syrmos/graph",
   "schemes": ["authorization-code"],
   "destination": "https://graph.microsoft.com/v1.0",
   "tokenUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/token",

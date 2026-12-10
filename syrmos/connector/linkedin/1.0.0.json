@@ -1,0 +1,57 @@
+{
+  "id": "linkedin",
+  "version": "1.0.0",
+  "label": "LinkedIn",
+  "service": "linkedin",
+  "summary": "LinkedIn's Posts API as the person who connected it: post to their feed as themselves (params.author, their person's URN from userinfo) and read who they are. The API's version is this connector's own, as LinkedIn asks.",
+  "parameters": {
+    "author": {
+      "label": "Author",
+      "help": "The person's URN, urn:li:person:<sub from userinfo>",
+      "example": "urn:li:person:abc123"
+    }
+  },
+  "operations": [
+    {
+      "id": "posts.create",
+      "label": "Post",
+      "summary": "Post the payload's text to the author's feed, public; an object is the post as LinkedIn takes it",
+      "docs": "https://learn.microsoft.com/linkedin/marketing/community-management/shares/posts-api",
+      "method": "POST",
+      "path": "/rest/posts",
+      "params": [],
+      "query": [],
+      "headers": {
+        "fixed": {
+          "LinkedIn-Version": "202510",
+          "X-Restli-Protocol-Version": "2.0.0"
+        }
+      },
+      "send": {
+        "fixed": {
+          "visibility": "PUBLIC",
+          "lifecycleState": "PUBLISHED"
+        },
+        "at": {
+          "author": "author"
+        },
+        "payload": "commentary",
+        "merge": true
+      },
+      "once": true,
+      "patterns": {
+        "author": "^urn:li:(person|organization):[A-Za-z0-9_-]{1,100}$"
+      }
+    },
+    {
+      "id": "users.me",
+      "label": "Who posts",
+      "summary": "The person the connection posts as (OpenID userinfo: its sub makes their URN)",
+      "docs": "https://learn.microsoft.com/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "method": "GET",
+      "path": "/v2/userinfo",
+      "params": [],
+      "query": []
+    }
+  ]
+}

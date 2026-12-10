@@ -1,0 +1,209 @@
+{
+  "id": "graph",
+  "version": "1.0.0",
+  "label": "Microsoft Graph",
+  "service": "graph",
+  "summary": "Microsoft Graph with an Entra application's client credentials: mail sent and read, calendar events, OneDrive and SharePoint files, and a Teams channel's messages. Lists go on by @odata.nextLink.",
+  "parameters": {
+    "user": {
+      "label": "User",
+      "help": "A user's id or principal name",
+      "example": "ada@example.com"
+    },
+    "drive": {
+      "label": "Drive",
+      "help": "The drive's id"
+    },
+    "path": {
+      "label": "Path",
+      "help": "A file's path in the drive, its folders joined by /",
+      "example": "Reports/2026/q3.csv"
+    },
+    "team": {
+      "label": "Team",
+      "help": "The team's id"
+    },
+    "channel": {
+      "label": "Channel",
+      "help": "The channel's id"
+    },
+    "$top": {
+      "label": "Page size",
+      "help": "Items a page"
+    },
+    "$filter": {
+      "label": "Filter",
+      "help": "An OData filter"
+    }
+  },
+  "operations": [
+    {
+      "id": "mail.send",
+      "label": "Send mail",
+      "summary": "Send the payload's message (subject, body, toRecipients) as a user",
+      "docs": "https://learn.microsoft.com/graph/api/user-sendmail",
+      "method": "POST",
+      "path": "/users/{user}/sendMail",
+      "params": ["user"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "user": "^[A-Za-z0-9@._-]{1,200}$"
+      }
+    },
+    {
+      "id": "messages.list",
+      "label": "List messages",
+      "summary": "A user's messages, newest first, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/user-list-messages",
+      "method": "GET",
+      "path": "/users/{user}/messages",
+      "params": ["user"],
+      "query": ["$top", "$filter", "$select"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "user": "^[A-Za-z0-9@._-]{1,200}$"
+      }
+    },
+    {
+      "id": "messages.get",
+      "label": "Get a message",
+      "summary": "A user's message by its id",
+      "docs": "https://learn.microsoft.com/graph/api/message-get",
+      "method": "GET",
+      "path": "/users/{user}/messages/{id}",
+      "params": ["user", "id"],
+      "query": [],
+      "patterns": {
+        "user": "^[A-Za-z0-9@._-]{1,200}$",
+        "id": "^[A-Za-z0-9=_-]{1,300}$"
+      }
+    },
+    {
+      "id": "events.create",
+      "label": "Create an event",
+      "summary": "Create an event in a user's calendar from the payload",
+      "docs": "https://learn.microsoft.com/graph/api/user-post-events",
+      "method": "POST",
+      "path": "/users/{user}/events",
+      "params": ["user"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "user": "^[A-Za-z0-9@._-]{1,200}$"
+      }
+    },
+    {
+      "id": "events.list",
+      "label": "List events",
+      "summary": "A user's events, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/user-list-events",
+      "method": "GET",
+      "path": "/users/{user}/events",
+      "params": ["user"],
+      "query": ["$top", "$filter", "$select"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "user": "^[A-Za-z0-9@._-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.list",
+      "label": "List a folder",
+      "summary": "The items of a drive's folder by its path, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-list-children",
+      "method": "GET",
+      "path": "/drives/{drive}/root:/{path}:/children",
+      "params": ["drive", "path"],
+      "query": ["$top"],
+      "slashes": ["path"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "drive": "^[A-Za-z0-9!_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.get",
+      "label": "Download a file",
+      "summary": "A file's bytes by its path, followed to where Graph keeps them",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-get-content",
+      "method": "GET",
+      "path": "/drives/{drive}/root:/{path}:/content",
+      "params": ["drive", "path"],
+      "query": [],
+      "slashes": ["path"],
+      "answer": "bytes",
+      "patterns": {
+        "drive": "^[A-Za-z0-9!_-]{1,200}$"
+      }
+    },
+    {
+      "id": "files.put",
+      "label": "Upload a file",
+      "summary": "Write the payload as a file at a path, up to 250 MB",
+      "docs": "https://learn.microsoft.com/graph/api/driveitem-put-content",
+      "method": "PUT",
+      "path": "/drives/{drive}/root:/{path}:/content",
+      "params": ["drive", "path"],
+      "query": [],
+      "slashes": ["path"],
+      "body": "bytes",
+      "patterns": {
+        "drive": "^[A-Za-z0-9!_-]{1,200}$"
+      }
+    },
+    {
+      "id": "channel-messages.post",
+      "label": "Post to a Teams channel",
+      "summary": "Post the payload's message (body.content) to a channel",
+      "docs": "https://learn.microsoft.com/graph/api/chatmessage-post",
+      "method": "POST",
+      "path": "/teams/{team}/channels/{channel}/messages",
+      "params": ["team", "channel"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "team": "^[A-Za-z0-9-]{1,100}$",
+        "channel": "^[A-Za-z0-9:@._-]{1,200}$"
+      }
+    },
+    {
+      "id": "channel-messages.list",
+      "label": "List a Teams channel's messages",
+      "summary": "A channel's messages, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/channel-list-messages",
+      "method": "GET",
+      "path": "/teams/{team}/channels/{channel}/messages",
+      "params": ["team", "channel"],
+      "query": ["$top"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "team": "^[A-Za-z0-9-]{1,100}$",
+        "channel": "^[A-Za-z0-9:@._-]{1,200}$"
+      }
+    }
+  ]
+}

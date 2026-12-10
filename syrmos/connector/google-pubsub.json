@@ -1,8 +1,8 @@
 {
   "id": "google-pubsub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Cloud Pub/Sub",
-  "service": "google-pubsub",
+  "service": "syrmos/google-pubsub",
   "summary": "Google Cloud Pub/Sub's REST API through the gateway, which signs as the connection's service account: publish messages to a topic, pull a subscription's messages and acknowledge them, and list topics and subscriptions. A message's data is base64 (JSONata's $base64encode): a publish's payload is { messages: [{ data, attributes, orderingKey }] }. A pull is polling, from a schedule; a subscription read as a source of the intake is the bridge's (research: connectors/gcp-pubsub).",
   "parameters": {
     "project": {

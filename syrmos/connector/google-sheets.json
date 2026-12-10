@@ -1,8 +1,8 @@
 {
   "id": "google-sheets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Sheets",
-  "service": "google-sheets",
+  "service": "syrmos/google-sheets",
   "summary": "Google Sheets' API: read a spreadsheet's facts and a range's values, append rows after a table, and write a range. Values are rows of cells: the payload of a write is { values: [[...], ...] }.",
   "parameters": {
     "spreadsheet": {

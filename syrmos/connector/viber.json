@@ -1,8 +1,8 @@
 {
   "id": "viber",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Viber bot",
-  "service": "viber",
+  "service": "syrmos/viber",
   "summary": "A Viber bot's REST API with its token: set the webhook its events come in through (the viber form), send a message, and read its account and a user's details. Viber answers 200 with a status, which fails the step when it is not 0.",
   "parameters": {
     "receiver": {

@@ -1,0 +1,126 @@
+{
+  "id": "notion",
+  "version": "1.0.0",
+  "label": "Notion",
+  "service": "notion",
+  "summary": "Notion's pages, blocks and databases, on an internal integration connected to them: a page read, made and changed; a block's children read a page at a time and appended; search; a database queried. Bodies are Notion's own: { parent, properties, children } for a page, { children } to append.",
+  "parameters": {
+    "page": {
+      "label": "Page",
+      "help": "A page's id",
+      "example": "0123456789abcdef0123456789abcdef"
+    },
+    "block": {
+      "label": "Block",
+      "help": "A block's id (a page's id is its block)"
+    },
+    "database": {
+      "label": "Database",
+      "help": "A database's id"
+    },
+    "page_size": {
+      "label": "Page size",
+      "help": "At most 100"
+    }
+  },
+  "operations": [
+    {
+      "id": "pages.get",
+      "label": "Read a page",
+      "summary": "A page's properties",
+      "docs": "https://developers.notion.com/reference/retrieve-a-page",
+      "method": "GET",
+      "path": "/pages/{page}",
+      "params": ["page"],
+      "query": [],
+      "patterns": {
+        "page": "^[A-Za-z0-9-]{32,36}$"
+      }
+    },
+    {
+      "id": "pages.create",
+      "label": "Create a page",
+      "summary": "A page under a page or in a database, from the payload",
+      "docs": "https://developers.notion.com/reference/post-page",
+      "method": "POST",
+      "path": "/pages",
+      "params": [],
+      "query": [],
+      "body": "json",
+      "once": true
+    },
+    {
+      "id": "pages.update",
+      "label": "Change a page",
+      "summary": "A page's properties, or archive it",
+      "docs": "https://developers.notion.com/reference/patch-page",
+      "method": "PATCH",
+      "path": "/pages/{page}",
+      "params": ["page"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "page": "^[A-Za-z0-9-]{32,36}$"
+      }
+    },
+    {
+      "id": "blocks.children",
+      "label": "Read a block's children",
+      "summary": "A page's or a block's content, a page at a time",
+      "docs": "https://developers.notion.com/reference/get-block-children",
+      "method": "GET",
+      "path": "/blocks/{block}/children",
+      "params": ["block"],
+      "query": ["page_size"],
+      "items": "results",
+      "paging": "token",
+      "token": {
+        "answer": "next_cursor",
+        "param": "start_cursor"
+      },
+      "patterns": {
+        "block": "^[A-Za-z0-9-]{32,36}$"
+      }
+    },
+    {
+      "id": "blocks.append",
+      "label": "Append blocks",
+      "summary": "The payload's children appended to a page or a block",
+      "docs": "https://developers.notion.com/reference/patch-block-children",
+      "method": "PATCH",
+      "path": "/blocks/{block}/children",
+      "params": ["block"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "block": "^[A-Za-z0-9-]{32,36}$"
+      }
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "summary": "Pages and databases the integration reaches, by the payload's query",
+      "docs": "https://developers.notion.com/reference/post-search",
+      "method": "POST",
+      "path": "/search",
+      "params": [],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "databases.query",
+      "label": "Query a database",
+      "summary": "A database's pages, by the payload's filter and sorts",
+      "docs": "https://developers.notion.com/reference/post-database-query",
+      "method": "POST",
+      "path": "/databases/{database}/query",
+      "params": ["database"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "database": "^[A-Za-z0-9-]{32,36}$"
+      }
+    }
+  ]
+}

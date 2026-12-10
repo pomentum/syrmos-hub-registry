@@ -1,8 +1,8 @@
 {
   "id": "x",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "X",
-  "service": "x",
+  "service": "syrmos/x",
   "summary": "X's API v2 as the person who connected it: post, reply, delete a post, and read who the connection posts as.",
   "parameters": {
     "id": {

@@ -1,8 +1,8 @@
 {
   "id": "otlp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OpenTelemetry (OTLP)",
-  "service": "otlp",
+  "service": "syrmos/otlp",
   "summary": "Metrics, logs and traces sent to an OTLP/HTTP receiver as OTLP's JSON: the payload is the export request, { resourceMetrics }, { resourceLogs } or { resourceSpans }.",
   "operations": [
     {

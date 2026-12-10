@@ -1,8 +1,8 @@
 {
   "id": "github",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "label": "GitHub",
-  "service": "github",
+  "service": "syrmos/github",
   "summary": "GitHub's REST API: repositories, pull requests, issues, releases, Actions runs and artifacts, and Projects (an organisation's or a user's): their fields and items; a run's pending deployments approved or rejected after a review.",
   "accept": "application/vnd.github+json",
   "operations": [

@@ -1,0 +1,99 @@
+{
+  "id": "viber",
+  "version": "1.0.0",
+  "label": "Viber bot",
+  "service": "viber",
+  "summary": "A Viber bot's REST API with its token: set the webhook its events come in through (the viber form), send a message, and read its account and a user's details. Viber answers 200 with a status, which fails the step when it is not 0.",
+  "parameters": {
+    "receiver": {
+      "label": "Receiver",
+      "help": "The user's id, from the event that came in"
+    },
+    "url": {
+      "label": "Webhook address",
+      "help": "The connection's public address on this installation, /hooks/<tenant>/<cell>/<connection>"
+    },
+    "id": {
+      "label": "User",
+      "help": "The user's id"
+    }
+  },
+  "operations": [
+    {
+      "id": "webhook.set",
+      "label": "Set the webhook",
+      "summary": "Point the bot's events at an address (params.url); Viber calls it once to check it",
+      "docs": "https://developers.viber.com/docs/api/rest-bot-api/#webhooks",
+      "method": "POST",
+      "path": "/set_webhook",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["url", "event_types"]
+      },
+      "helpers": ["ok-false"]
+    },
+    {
+      "id": "webhook.remove",
+      "label": "Remove the webhook",
+      "summary": "Stop the bot's events",
+      "docs": "https://developers.viber.com/docs/api/rest-bot-api/#removing-your-webhook",
+      "method": "POST",
+      "path": "/set_webhook",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "url": ""
+        }
+      },
+      "helpers": ["ok-false"]
+    },
+    {
+      "id": "messages.send",
+      "label": "Send a message",
+      "summary": "Send to a user (params.receiver): the payload's text, or an object (a picture, a keyboard)",
+      "docs": "https://developers.viber.com/docs/api/rest-bot-api/#send-message",
+      "method": "POST",
+      "path": "/send_message",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "type": "text"
+        },
+        "params": ["receiver"],
+        "payload": "text",
+        "merge": true
+      },
+      "helpers": ["ok-false"],
+      "once": true
+    },
+    {
+      "id": "account.get",
+      "label": "Get the account's details",
+      "summary": "The bot's own account, with its webhook and subscribers' count",
+      "docs": "https://developers.viber.com/docs/api/rest-bot-api/#get-account-info",
+      "method": "POST",
+      "path": "/get_account_info",
+      "params": [],
+      "query": [],
+      "send": {},
+      "helpers": ["ok-false"]
+    },
+    {
+      "id": "users.get",
+      "label": "Get a user's details",
+      "summary": "A user's details by its id",
+      "docs": "https://developers.viber.com/docs/api/rest-bot-api/#get-user-details",
+      "method": "POST",
+      "path": "/get_user_details",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["id"]
+      },
+      "helpers": ["ok-false"]
+    }
+  ]
+}

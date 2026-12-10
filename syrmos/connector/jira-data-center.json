@@ -1,8 +1,8 @@
 {
   "id": "jira-data-center",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "label": "Jira Data Center",
-  "service": "jira-data-center",
+  "service": "syrmos/jira-data-center",
   "summary": "Jira Data Center's REST API (version 2): issues, transitions, comments and worklogs; files attached to an issue.",
   "operations": [
     {

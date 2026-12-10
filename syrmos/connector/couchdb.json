@@ -1,8 +1,8 @@
 {
   "id": "couchdb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "CouchDB",
-  "service": "couchdb",
+  "service": "syrmos/couchdb",
   "summary": "CouchDB's documents: read, written and deleted by id, found by a Mango query, written in bulk, and a database's changes.",
   "parameters": {
     "db": {

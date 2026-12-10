@@ -1,8 +1,8 @@
 {
   "id": "google-keep",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Keep",
-  "service": "google-keep",
+  "service": "syrmos/google-keep",
   "summary": "Google Keep's notes through its API, for Google Workspace: a service account acting as a user, or a person's consent. Notes listed a page at a time, read, created from the payload's { title, body: { text: { text } } } and deleted; a note's id is notes/<id>.",
   "parameters": {
     "note": {

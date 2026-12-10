@@ -1,0 +1,93 @@
+{
+  "id": "pushgateway",
+  "version": "1.0.0",
+  "label": "Prometheus Pushgateway",
+  "service": "pushgateway",
+  "summary": "A batch's figures pushed to a Prometheus Pushgateway in its text format: the payload is the exposition text, each line ending in a line feed. Replace a group's metrics, add to them, or delete the group once its job is done, since the Pushgateway keeps what it is given.",
+  "parameters": {
+    "job": {
+      "label": "Job",
+      "help": "The job the metrics are grouped under",
+      "example": "nightly-import"
+    },
+    "grouping": {
+      "label": "More grouping labels",
+      "help": "Pairs of a label and its value, separated by /",
+      "example": "instance/cell-1"
+    }
+  },
+  "operations": [
+    {
+      "id": "push.replace",
+      "label": "Replace a job's metrics",
+      "summary": "Replace every metric of the job's group with the payload's",
+      "docs": "https://github.com/prometheus/pushgateway#put-method",
+      "method": "PUT",
+      "path": "/metrics/job/{job}",
+      "params": ["job"],
+      "query": [],
+      "body": "text",
+      "patterns": {
+        "job": "^[^/\\s]{1,200}$"
+      }
+    },
+    {
+      "id": "push.add",
+      "label": "Add to a job's metrics",
+      "summary": "Replace only the metrics of the same names in the job's group",
+      "docs": "https://github.com/prometheus/pushgateway#post-method",
+      "method": "POST",
+      "path": "/metrics/job/{job}",
+      "params": ["job"],
+      "query": [],
+      "body": "text",
+      "patterns": {
+        "job": "^[^/\\s]{1,200}$"
+      }
+    },
+    {
+      "id": "push.grouped",
+      "label": "Replace a group's metrics",
+      "summary": "Replace the metrics of a group named by the job and more labels",
+      "docs": "https://github.com/prometheus/pushgateway#url",
+      "method": "PUT",
+      "path": "/metrics/job/{job}/{grouping}",
+      "params": ["job", "grouping"],
+      "query": [],
+      "slashes": ["grouping"],
+      "body": "text",
+      "patterns": {
+        "job": "^[^/\\s]{1,200}$",
+        "grouping": "^[A-Za-z_][A-Za-z0-9_]{0,99}/[^/\\s]{1,200}(/[A-Za-z_][A-Za-z0-9_]{0,99}/[^/\\s]{1,200}){0,4}$"
+      }
+    },
+    {
+      "id": "delete",
+      "label": "Delete a job's metrics",
+      "summary": "Delete every metric of the job's group",
+      "docs": "https://github.com/prometheus/pushgateway#delete-method",
+      "method": "DELETE",
+      "path": "/metrics/job/{job}",
+      "params": ["job"],
+      "query": [],
+      "patterns": {
+        "job": "^[^/\\s]{1,200}$"
+      }
+    },
+    {
+      "id": "delete.grouped",
+      "label": "Delete a group's metrics",
+      "summary": "Delete the metrics of a group named by the job and more labels",
+      "docs": "https://github.com/prometheus/pushgateway#delete-method",
+      "method": "DELETE",
+      "path": "/metrics/job/{job}/{grouping}",
+      "params": ["job", "grouping"],
+      "query": [],
+      "slashes": ["grouping"],
+      "patterns": {
+        "job": "^[^/\\s]{1,200}$",
+        "grouping": "^[A-Za-z_][A-Za-z0-9_]{0,99}/[^/\\s]{1,200}(/[A-Za-z_][A-Za-z0-9_]{0,99}/[^/\\s]{1,200}){0,4}$"
+      }
+    }
+  ]
+}

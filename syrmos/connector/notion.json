@@ -1,8 +1,8 @@
 {
   "id": "notion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Notion",
-  "service": "notion",
+  "service": "syrmos/notion",
   "summary": "Notion's pages, blocks and databases, on an internal integration connected to them: a page read, made and changed; a block's children read a page at a time and appended; search; a database queried. Bodies are Notion's own: { parent, properties, children } for a page, { children } to append.",
   "parameters": {
     "page": {

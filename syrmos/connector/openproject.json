@@ -1,8 +1,8 @@
 {
   "id": "openproject",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OpenProject",
-  "service": "openproject",
+  "service": "syrmos/openproject",
   "summary": "OpenProject's API (version 3): work packages, statuses and comments.",
   "operations": [
     {

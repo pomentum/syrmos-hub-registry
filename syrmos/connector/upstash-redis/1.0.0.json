@@ -1,0 +1,143 @@
+{
+  "id": "upstash-redis",
+  "version": "1.0.0",
+  "label": "Upstash Redis",
+  "service": "upstash-redis",
+  "summary": "A Redis database of Upstash's through its REST API, one command per operation: keys and hashes read and written, counters, expiry.",
+  "parameters": {
+    "key": {
+      "label": "Key",
+      "help": "The key: letters, digits and : . _ -",
+      "example": "customer:7"
+    },
+    "field": {
+      "label": "Field",
+      "help": "A field of the hash",
+      "example": "name"
+    },
+    "seconds": {
+      "label": "Seconds",
+      "help": "How long the key lives",
+      "example": "3600"
+    }
+  },
+  "operations": [
+    {
+      "id": "keys.get",
+      "label": "Read a key",
+      "summary": "A key's value; null when it is not there",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "GET",
+      "path": "/get/{key}",
+      "params": ["key"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$"
+      }
+    },
+    {
+      "id": "keys.set",
+      "label": "Write a key",
+      "summary": "Set a key to the payload, as text",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "POST",
+      "path": "/set/{key}",
+      "params": ["key"],
+      "query": [],
+      "body": "text",
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$"
+      }
+    },
+    {
+      "id": "keys.delete",
+      "label": "Delete a key",
+      "summary": "Delete a key; how many were deleted",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "POST",
+      "path": "/del/{key}",
+      "params": ["key"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$"
+      }
+    },
+    {
+      "id": "keys.increment",
+      "label": "Count up",
+      "summary": "Add one to a key's number; the number after",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "POST",
+      "path": "/incr/{key}",
+      "params": ["key"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$"
+      }
+    },
+    {
+      "id": "keys.expire",
+      "label": "Expire a key",
+      "summary": "Let a key live this many seconds more",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "POST",
+      "path": "/expire/{key}/{seconds}",
+      "params": ["key", "seconds"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$",
+        "seconds": "^[1-9][0-9]{0,9}$"
+      }
+    },
+    {
+      "id": "hashes.get",
+      "label": "Read a hash's field",
+      "summary": "One field's value; null when it is not there",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "GET",
+      "path": "/hget/{key}/{field}",
+      "params": ["key", "field"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$",
+        "field": "^[A-Za-z0-9:._-]{1,256}$"
+      }
+    },
+    {
+      "id": "hashes.get-all",
+      "label": "Read a hash",
+      "summary": "Every field of a hash, as Redis answers them: field and value in turn",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "GET",
+      "path": "/hgetall/{key}",
+      "params": ["key"],
+      "query": [],
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$"
+      }
+    },
+    {
+      "id": "hashes.set",
+      "label": "Write a hash's field",
+      "summary": "Set one field of a hash to the payload, as text",
+      "docs": "https://upstash.com/docs/redis/features/restapi",
+      "method": "POST",
+      "path": "/hset/{key}/{field}",
+      "params": ["key", "field"],
+      "query": [],
+      "body": "text",
+      "pick": "result",
+      "patterns": {
+        "key": "^[A-Za-z0-9:._-]{1,512}$",
+        "field": "^[A-Za-z0-9:._-]{1,256}$"
+      }
+    }
+  ]
+}

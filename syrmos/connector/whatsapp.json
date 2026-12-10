@@ -1,8 +1,8 @@
 {
   "id": "whatsapp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "WhatsApp Business",
-  "service": "whatsapp",
+  "service": "syrmos/whatsapp",
   "summary": "WhatsApp's Cloud API for a business number: a text, a template, or any message object sent to a person, a reply naming the message it answers, and a message marked read. Its messages and statuses come in through the meta webhook form. A text is sent only within 24 hours of the person's last message; outside them, a template.",
   "parameters": {
     "phone": {

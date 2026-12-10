@@ -1,8 +1,8 @@
 {
   "id": "facebook-page",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Facebook Page",
-  "service": "facebook-page",
+  "service": "syrmos/facebook-page",
   "summary": "A Facebook Page through Meta's Graph API with the Page's access token: post to the Page's feed, read it a page at a time, comment, and delete a post. Its events come in through the meta webhook form.",
   "parameters": {
     "page": {

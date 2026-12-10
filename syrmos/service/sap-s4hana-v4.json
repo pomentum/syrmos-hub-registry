@@ -1,9 +1,9 @@
 {
   "id": "sap-s4hana-v4",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "SAP S/4HANA (OData V4)",
   "kind": "http-api",
-  "service": "sap-s4hana",
+  "service": "syrmos/sap-s4hana",
   "schemes": ["basic", "client-credentials", "none"],
   "destination": "https://<host>/sap/opu/odata4/<path>",
   "tokenUrl": "https://<host>/sap/bc/sec/oauth2/token",

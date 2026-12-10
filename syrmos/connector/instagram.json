@@ -1,8 +1,8 @@
 {
   "id": "instagram",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Instagram",
-  "service": "instagram",
+  "service": "syrmos/instagram",
   "summary": "An Instagram business account through Meta's Graph API as the person who connected it: an image or a reel staged as a container, then published; the account's media read a page at a time. Its events come in through the meta form.",
   "parameters": {
     "account": {

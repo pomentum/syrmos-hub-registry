@@ -1,8 +1,8 @@
 {
   "id": "elasticsearch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Elasticsearch",
-  "service": "elasticsearch",
+  "service": "syrmos/elasticsearch",
   "summary": "Elasticsearch's document APIs: index, read, delete and search documents, and bulk indexing.",
   "operations": [
     {

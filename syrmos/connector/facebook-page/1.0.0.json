@@ -1,0 +1,91 @@
+{
+  "id": "facebook-page",
+  "version": "1.0.0",
+  "label": "Facebook Page",
+  "service": "facebook-page",
+  "summary": "A Facebook Page through Meta's Graph API with the Page's access token: post to the Page's feed, read it a page at a time, comment, and delete a post. Its events come in through the meta webhook form.",
+  "parameters": {
+    "page": {
+      "label": "Page",
+      "help": "The Page's id"
+    },
+    "post": {
+      "label": "Post",
+      "help": "The post's id, page id and post id joined by _"
+    },
+    "object": {
+      "label": "Object",
+      "help": "The id of the post or comment the comment answers"
+    }
+  },
+  "operations": [
+    {
+      "id": "feed.post",
+      "label": "Post to the Page's feed",
+      "summary": "Post the payload's message, or an object (link, published)",
+      "docs": "https://developers.facebook.com/docs/graph-api/reference/page/feed/#publish",
+      "method": "POST",
+      "path": "/{page}/feed",
+      "params": ["page"],
+      "query": [],
+      "send": {
+        "payload": "message",
+        "merge": true
+      },
+      "once": true,
+      "patterns": {
+        "page": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "feed.list",
+      "label": "Read the Page's feed",
+      "summary": "Its posts, newest first, a page at a time",
+      "docs": "https://developers.facebook.com/docs/graph-api/reference/page/feed/",
+      "method": "GET",
+      "path": "/{page}/feed",
+      "params": ["page"],
+      "query": ["limit", "fields"],
+      "items": "data",
+      "paging": "url",
+      "next": {
+        "answer": "paging.next"
+      },
+      "patterns": {
+        "page": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "comments.post",
+      "label": "Comment",
+      "summary": "Comment on a post or a comment with the payload's message",
+      "docs": "https://developers.facebook.com/docs/graph-api/reference/object/comments/#publish",
+      "method": "POST",
+      "path": "/{object}/comments",
+      "params": ["object"],
+      "query": [],
+      "send": {
+        "payload": "message",
+        "merge": true
+      },
+      "once": true,
+      "patterns": {
+        "object": "^[0-9_]{1,60}$"
+      }
+    },
+    {
+      "id": "posts.delete",
+      "label": "Delete a post",
+      "summary": "Delete a post of the Page",
+      "docs": "https://developers.facebook.com/docs/graph-api/reference/post/#deleting",
+      "method": "DELETE",
+      "path": "/{post}",
+      "params": ["post"],
+      "query": [],
+      "once": true,
+      "patterns": {
+        "post": "^[0-9]{1,30}_[0-9]{1,30}$"
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "id": "google-calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Calendar",
-  "service": "google-calendar",
+  "service": "syrmos/google-calendar",
   "summary": "Google Calendar's API: list a calendar's events in a window, read, make, change and delete one, and ask when calendars are busy, which a booking checks before it makes an event. `primary` is the calendar of the user the connection acts as.",
   "parameters": {
     "calendar": {

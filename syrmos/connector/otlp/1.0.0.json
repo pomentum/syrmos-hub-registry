@@ -1,0 +1,42 @@
+{
+  "id": "otlp",
+  "version": "1.0.0",
+  "label": "OpenTelemetry (OTLP)",
+  "service": "otlp",
+  "summary": "Metrics, logs and traces sent to an OTLP/HTTP receiver as OTLP's JSON: the payload is the export request, { resourceMetrics }, { resourceLogs } or { resourceSpans }.",
+  "operations": [
+    {
+      "id": "metrics.export",
+      "label": "Export metrics",
+      "summary": "Send the payload's resourceMetrics",
+      "docs": "https://opentelemetry.io/docs/specs/otlp/#otlphttp-request",
+      "method": "POST",
+      "path": "/v1/metrics",
+      "params": [],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "logs.export",
+      "label": "Export logs",
+      "summary": "Send the payload's resourceLogs",
+      "docs": "https://opentelemetry.io/docs/specs/otlp/#otlphttp-request",
+      "method": "POST",
+      "path": "/v1/logs",
+      "params": [],
+      "query": [],
+      "body": "json"
+    },
+    {
+      "id": "traces.export",
+      "label": "Export traces",
+      "summary": "Send the payload's resourceSpans",
+      "docs": "https://opentelemetry.io/docs/specs/otlp/#otlphttp-request",
+      "method": "POST",
+      "path": "/v1/traces",
+      "params": [],
+      "query": [],
+      "body": "json"
+    }
+  ]
+}

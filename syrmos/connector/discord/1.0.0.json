@@ -1,0 +1,144 @@
+{
+  "id": "discord",
+  "version": "1.0.0",
+  "label": "Discord",
+  "service": "discord",
+  "summary": "Discord's API with a bot token: post a message to a channel, reply to one, update and delete one, and answer an interaction that came in through the discord webhook form. A text payload is the message's content; an object is its body (embeds, components). No mention pings unless the payload names allowed_mentions.",
+  "parameters": {
+    "channel": {
+      "label": "Channel",
+      "help": "The channel's id",
+      "example": "1101234567890123456"
+    },
+    "message": {
+      "label": "Message",
+      "help": "The message's id, from the answer that posted it",
+      "example": "1101234567890123457"
+    },
+    "application": {
+      "label": "Application",
+      "help": "The interaction's application_id"
+    },
+    "token": {
+      "label": "Interaction token",
+      "help": "The interaction's token, valid for 15 minutes"
+    }
+  },
+  "operations": [
+    {
+      "id": "messages.post",
+      "label": "Post a message",
+      "summary": "Post to a channel (params.channel); answers the message with its id",
+      "docs": "https://discord.com/developers/docs/resources/message#create-message",
+      "method": "POST",
+      "path": "/channels/{channel}/messages",
+      "params": ["channel"],
+      "query": [],
+      "send": {
+        "payload": "content",
+        "merge": true
+      },
+      "helpers": ["no-mentions"],
+      "once": true,
+      "patterns": {
+        "channel": "^\\d{1,20}$"
+      }
+    },
+    {
+      "id": "messages.reply",
+      "label": "Reply to a message",
+      "summary": "Post in a channel as a reply to a message (params.message, its id)",
+      "docs": "https://discord.com/developers/docs/resources/message#create-message",
+      "method": "POST",
+      "path": "/channels/{channel}/messages",
+      "params": ["channel"],
+      "query": [],
+      "send": {
+        "at": {
+          "message": "message_reference.message_id"
+        },
+        "payload": "content",
+        "merge": true
+      },
+      "helpers": ["no-mentions"],
+      "once": true,
+      "patterns": {
+        "channel": "^\\d{1,20}$",
+        "message": "^\\d{1,20}$"
+      }
+    },
+    {
+      "id": "messages.update",
+      "label": "Update a message",
+      "summary": "Change a message by its channel and id",
+      "docs": "https://discord.com/developers/docs/resources/message#edit-message",
+      "method": "PATCH",
+      "path": "/channels/{channel}/messages/{message}",
+      "params": ["channel", "message"],
+      "query": [],
+      "send": {
+        "payload": "content",
+        "merge": true
+      },
+      "helpers": ["no-mentions"],
+      "patterns": {
+        "channel": "^\\d{1,20}$",
+        "message": "^\\d{1,20}$"
+      }
+    },
+    {
+      "id": "messages.delete",
+      "label": "Delete a message",
+      "summary": "Delete a message by its channel and id",
+      "docs": "https://discord.com/developers/docs/resources/message#delete-message",
+      "method": "DELETE",
+      "path": "/channels/{channel}/messages/{message}",
+      "params": ["channel", "message"],
+      "query": [],
+      "once": true,
+      "patterns": {
+        "channel": "^\\d{1,20}$",
+        "message": "^\\d{1,20}$"
+      }
+    },
+    {
+      "id": "interactions.answer",
+      "label": "Answer an interaction",
+      "summary": "Replace the deferred answer of an interaction (params.application and params.token, from the interaction), within 15 minutes of it",
+      "docs": "https://discord.com/developers/docs/interactions/receiving-and-responding#edit-original-interaction-response",
+      "method": "PATCH",
+      "path": "/webhooks/{application}/{token}/messages/@original",
+      "params": ["application", "token"],
+      "query": [],
+      "send": {
+        "payload": "content",
+        "merge": true
+      },
+      "helpers": ["no-mentions"],
+      "patterns": {
+        "application": "^\\d{1,20}$",
+        "token": "^[A-Za-z0-9._-]{1,500}$"
+      }
+    },
+    {
+      "id": "interactions.follow-up",
+      "label": "Follow up an interaction",
+      "summary": "Post one more message after an interaction's answer, within 15 minutes of it",
+      "docs": "https://discord.com/developers/docs/interactions/receiving-and-responding#create-followup-message",
+      "method": "POST",
+      "path": "/webhooks/{application}/{token}",
+      "params": ["application", "token"],
+      "query": [],
+      "send": {
+        "payload": "content",
+        "merge": true
+      },
+      "helpers": ["no-mentions"],
+      "once": true,
+      "patterns": {
+        "application": "^\\d{1,20}$",
+        "token": "^[A-Za-z0-9._-]{1,500}$"
+      }
+    }
+  ]
+}

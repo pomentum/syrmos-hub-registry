@@ -1,8 +1,8 @@
 {
   "id": "datadog",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Datadog",
-  "service": "datadog",
+  "service": "syrmos/datadog",
   "summary": "A pipeline's figures and events sent to Datadog: series as the payload's { series: [{ metric, type, points: [{ timestamp, value }], tags }] }, an event as { title, text, tags }, and the key checked.",
   "operations": [
     {

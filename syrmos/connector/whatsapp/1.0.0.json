@@ -1,0 +1,128 @@
+{
+  "id": "whatsapp",
+  "version": "1.0.0",
+  "label": "WhatsApp Business",
+  "service": "whatsapp",
+  "summary": "WhatsApp's Cloud API for a business number: a text, a template, or any message object sent to a person, a reply naming the message it answers, and a message marked read. Its messages and statuses come in through the meta webhook form. A text is sent only within 24 hours of the person's last message; outside them, a template.",
+  "parameters": {
+    "phone": {
+      "label": "Phone number id",
+      "help": "The business number's id in WhatsApp Manager, not the number itself"
+    },
+    "to": {
+      "label": "To",
+      "help": "The person's number with its country code, or their wa_id",
+      "example": "15551234567"
+    },
+    "reply_to": {
+      "label": "In reply to",
+      "help": "The id (wamid.\u2026) of the message this one answers"
+    },
+    "message_id": {
+      "label": "Message",
+      "help": "The id (wamid.\u2026) of the message to mark read"
+    }
+  },
+  "operations": [
+    {
+      "id": "messages.text",
+      "label": "Send a text",
+      "summary": "Send the payload's text to a person; an object is the text object (body, preview_url)",
+      "docs": "https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages",
+      "method": "POST",
+      "path": "/{phone}/messages",
+      "params": ["phone"],
+      "query": [],
+      "send": {
+        "fixed": {
+          "messaging_product": "whatsapp",
+          "recipient_type": "individual",
+          "type": "text"
+        },
+        "params": ["to"],
+        "at": {
+          "reply_to": "context.message_id"
+        },
+        "payload": "text.body"
+      },
+      "once": true,
+      "patterns": {
+        "phone": "^[0-9]{1,30}$",
+        "to": "^\\+?[0-9]{6,20}$",
+        "reply_to": "^wamid\\.[A-Za-z0-9_=+/-]{1,400}$"
+      }
+    },
+    {
+      "id": "messages.template",
+      "label": "Send a template",
+      "summary": "Send an approved template (the payload: name, language, components) to a person",
+      "docs": "https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages",
+      "method": "POST",
+      "path": "/{phone}/messages",
+      "params": ["phone"],
+      "query": [],
+      "send": {
+        "fixed": {
+          "messaging_product": "whatsapp",
+          "recipient_type": "individual",
+          "type": "template"
+        },
+        "params": ["to"],
+        "payload": "template"
+      },
+      "once": true,
+      "patterns": {
+        "phone": "^[0-9]{1,30}$",
+        "to": "^\\+?[0-9]{6,20}$"
+      }
+    },
+    {
+      "id": "messages.send",
+      "label": "Send a message",
+      "summary": "Send the payload as the message (its type and that type's object: an image, a document, an interactive list) to a person",
+      "docs": "https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages",
+      "method": "POST",
+      "path": "/{phone}/messages",
+      "params": ["phone"],
+      "query": [],
+      "send": {
+        "fixed": {
+          "messaging_product": "whatsapp",
+          "recipient_type": "individual"
+        },
+        "params": ["to"],
+        "at": {
+          "reply_to": "context.message_id"
+        },
+        "merge": true
+      },
+      "once": true,
+      "patterns": {
+        "phone": "^[0-9]{1,30}$",
+        "to": "^\\+?[0-9]{6,20}$",
+        "reply_to": "^wamid\\.[A-Za-z0-9_=+/-]{1,400}$"
+      }
+    },
+    {
+      "id": "messages.read",
+      "label": "Mark a message read",
+      "summary": "Mark a message the person sent as read, so its ticks turn blue",
+      "docs": "https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages",
+      "method": "POST",
+      "path": "/{phone}/messages",
+      "params": ["phone"],
+      "query": [],
+      "send": {
+        "fixed": {
+          "messaging_product": "whatsapp",
+          "status": "read"
+        },
+        "params": ["message_id"]
+      },
+      "patterns": {
+        "phone": "^[0-9]{1,30}$",
+        "message_id": "^wamid\\.[A-Za-z0-9_=+/-]{1,400}$"
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "id": "upstash-redis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Upstash Redis",
-  "service": "upstash-redis",
+  "service": "syrmos/upstash-redis",
   "summary": "A Redis database of Upstash's through its REST API, one command per operation: keys and hashes read and written, counters, expiry.",
   "parameters": {
     "key": {

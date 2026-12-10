@@ -1,0 +1,131 @@
+{
+  "id": "google-pubsub",
+  "version": "1.0.0",
+  "label": "Google Cloud Pub/Sub",
+  "service": "google-pubsub",
+  "summary": "Google Cloud Pub/Sub's REST API through the gateway, which signs as the connection's service account: publish messages to a topic, pull a subscription's messages and acknowledge them, and list topics and subscriptions. A message's data is base64 (JSONata's $base64encode): a publish's payload is { messages: [{ data, attributes, orderingKey }] }. A pull is polling, from a schedule; a subscription read as a source of the intake is the bridge's (research: connectors/gcp-pubsub).",
+  "parameters": {
+    "project": {
+      "label": "Project",
+      "help": "The Google Cloud project's id",
+      "example": "acme-integration"
+    },
+    "topic": {
+      "label": "Topic",
+      "help": "The topic's name within the project",
+      "example": "orders"
+    },
+    "subscription": {
+      "label": "Subscription",
+      "help": "The subscription's name within the project",
+      "example": "orders-to-syrmos"
+    },
+    "pageSize": {
+      "label": "Page size",
+      "help": "At most this many in a page"
+    }
+  },
+  "operations": [
+    {
+      "id": "topics.publish",
+      "label": "Publish messages",
+      "summary": "Publish the payload's messages to a topic; the answer lists their ids",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.topics/publish",
+      "method": "POST",
+      "path": "/projects/{project}/topics/{topic}:publish",
+      "params": ["project", "topic"],
+      "query": [],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "topic": "^[A-Za-z][A-Za-z0-9._~%+-]{2,254}$"
+      }
+    },
+    {
+      "id": "subscriptions.pull",
+      "label": "Pull messages",
+      "summary": "Pull up to the payload's maxMessages from a subscription, each with its ackId; acknowledge what was handled",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.subscriptions/pull",
+      "method": "POST",
+      "path": "/projects/{project}/subscriptions/{subscription}:pull",
+      "params": ["project", "subscription"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "subscription": "^[A-Za-z][A-Za-z0-9._~%+-]{2,254}$"
+      }
+    },
+    {
+      "id": "subscriptions.acknowledge",
+      "label": "Acknowledge messages",
+      "summary": "Acknowledge the payload's ackIds, so the subscription does not send them again",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.subscriptions/acknowledge",
+      "method": "POST",
+      "path": "/projects/{project}/subscriptions/{subscription}:acknowledge",
+      "params": ["project", "subscription"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "subscription": "^[A-Za-z][A-Za-z0-9._~%+-]{2,254}$"
+      }
+    },
+    {
+      "id": "subscriptions.modify-ack-deadline",
+      "label": "Extend or give back messages",
+      "summary": "Set the payload's ackIds' deadline to its ackDeadlineSeconds; 0 gives them back to be sent again",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.subscriptions/modifyAckDeadline",
+      "method": "POST",
+      "path": "/projects/{project}/subscriptions/{subscription}:modifyAckDeadline",
+      "params": ["project", "subscription"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "subscription": "^[A-Za-z][A-Za-z0-9._~%+-]{2,254}$"
+      }
+    },
+    {
+      "id": "topics.list",
+      "label": "List topics",
+      "summary": "List a project's topics",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.topics/list",
+      "method": "GET",
+      "path": "/projects/{project}/topics",
+      "params": ["project"],
+      "query": ["pageSize"],
+      "items": "topics",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "pageSize": "^[0-9]{1,4}$"
+      }
+    },
+    {
+      "id": "subscriptions.list",
+      "label": "List subscriptions",
+      "summary": "List a project's subscriptions",
+      "docs": "https://cloud.google.com/pubsub/docs/reference/rest/v1/projects.subscriptions/list",
+      "method": "GET",
+      "path": "/projects/{project}/subscriptions",
+      "params": ["project"],
+      "query": ["pageSize"],
+      "items": "subscriptions",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "project": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$",
+        "pageSize": "^[0-9]{1,4}$"
+      }
+    }
+  ]
+}

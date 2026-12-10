@@ -1,8 +1,8 @@
 {
   "id": "onenote",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OneNote",
-  "service": "graph",
+  "service": "syrmos/graph",
   "summary": "OneNote's notebooks, sections and pages through Microsoft Graph, on a graph connection: a person's own (me) through their consent, or a user's, a group's or a site's. A page is read as its HTML and created from the payload's HTML: a <title> in its <head> names it.",
   "parameters": {
     "owner": {

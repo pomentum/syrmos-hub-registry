@@ -1,8 +1,8 @@
 {
   "id": "telegram",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Telegram",
-  "service": "telegram",
+  "service": "syrmos/telegram",
   "summary": "Telegram's Bot API for a bot (its token in the connection's address): send, edit and delete messages, photos and documents to a chat, show the bot typing, answer a button's callback, read updates when no webhook is set, and read the bot and a chat. A text payload is the message's text; an object is merged into the request (reply_markup and the rest). Updates come in through the telegram webhook form.",
   "parameters": {
     "chat": {

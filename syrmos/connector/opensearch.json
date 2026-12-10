@@ -1,8 +1,8 @@
 {
   "id": "opensearch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OpenSearch",
-  "service": "opensearch",
+  "service": "syrmos/opensearch",
   "summary": "OpenSearch's document APIs: index, read, delete and search documents, and bulk indexing.",
   "operations": [
     {

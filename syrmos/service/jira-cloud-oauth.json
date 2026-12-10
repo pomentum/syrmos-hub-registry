@@ -1,9 +1,9 @@
 {
   "id": "jira-cloud-oauth",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Jira Cloud (a person's consent)",
   "kind": "http-api",
-  "service": "jira-cloud",
+  "service": "syrmos/jira-cloud",
   "schemes": ["authorization-code"],
   "destination": "https://api.atlassian.com/ex/jira/<cloud-id>",
   "tokenUrl": "https://auth.atlassian.com/oauth/token",

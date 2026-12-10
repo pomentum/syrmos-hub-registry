@@ -1,0 +1,134 @@
+{
+  "id": "onenote",
+  "version": "1.0.0",
+  "label": "OneNote",
+  "service": "graph",
+  "summary": "OneNote's notebooks, sections and pages through Microsoft Graph, on a graph connection: a person's own (me) through their consent, or a user's, a group's or a site's. A page is read as its HTML and created from the payload's HTML: a <title> in its <head> names it.",
+  "parameters": {
+    "owner": {
+      "label": "Whose",
+      "help": "me, users/<id>, groups/<id> or sites/<id>",
+      "example": "me"
+    },
+    "notebook": {
+      "label": "Notebook",
+      "help": "A notebook's id"
+    },
+    "section": {
+      "label": "Section",
+      "help": "A section's id"
+    },
+    "page": {
+      "label": "Page",
+      "help": "A page's id"
+    }
+  },
+  "operations": [
+    {
+      "id": "notebooks.list",
+      "label": "List notebooks",
+      "summary": "The notebooks, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/onenote-list-notebooks",
+      "method": "GET",
+      "path": "/{owner}/onenote/notebooks",
+      "params": ["owner"],
+      "query": ["$top", "$select", "$orderby"],
+      "slashes": ["owner"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$"
+      }
+    },
+    {
+      "id": "sections.list",
+      "label": "List a notebook's sections",
+      "summary": "A notebook's sections",
+      "docs": "https://learn.microsoft.com/graph/api/notebook-list-sections",
+      "method": "GET",
+      "path": "/{owner}/onenote/notebooks/{notebook}/sections",
+      "params": ["owner", "notebook"],
+      "query": ["$select"],
+      "slashes": ["owner"],
+      "items": "value",
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$",
+        "notebook": "^[A-Za-z0-9!_.-]{1,300}$"
+      }
+    },
+    {
+      "id": "pages.list",
+      "label": "List a section's pages",
+      "summary": "A section's pages, a page at a time",
+      "docs": "https://learn.microsoft.com/graph/api/section-list-pages",
+      "method": "GET",
+      "path": "/{owner}/onenote/sections/{section}/pages",
+      "params": ["owner", "section"],
+      "query": ["$top", "$select", "$orderby"],
+      "slashes": ["owner"],
+      "items": "value",
+      "paging": "url",
+      "next": {
+        "answer": "@odata.nextLink",
+        "under": "/v1.0"
+      },
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$",
+        "section": "^[A-Za-z0-9!_.-]{1,300}$"
+      }
+    },
+    {
+      "id": "pages.content",
+      "label": "Read a page",
+      "summary": "A page's content as HTML",
+      "docs": "https://learn.microsoft.com/graph/api/page-get",
+      "method": "GET",
+      "path": "/{owner}/onenote/pages/{page}/content",
+      "params": ["owner", "page"],
+      "query": [],
+      "slashes": ["owner"],
+      "answer": "text",
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$",
+        "page": "^[A-Za-z0-9!_.-]{1,300}$"
+      }
+    },
+    {
+      "id": "pages.create",
+      "label": "Create a page",
+      "summary": "A page in a section, from the payload's HTML",
+      "docs": "https://learn.microsoft.com/graph/api/section-post-pages",
+      "method": "POST",
+      "path": "/{owner}/onenote/sections/{section}/pages",
+      "params": ["owner", "section"],
+      "query": [],
+      "slashes": ["owner"],
+      "body": "text",
+      "textType": "text/html",
+      "once": true,
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$",
+        "section": "^[A-Za-z0-9!_.-]{1,300}$"
+      }
+    },
+    {
+      "id": "pages.delete",
+      "label": "Delete a page",
+      "summary": "Delete a page",
+      "docs": "https://learn.microsoft.com/graph/api/page-delete",
+      "method": "DELETE",
+      "path": "/{owner}/onenote/pages/{page}",
+      "params": ["owner", "page"],
+      "query": [],
+      "slashes": ["owner"],
+      "patterns": {
+        "owner": "^(me|(users|groups|sites)/[^/\\s]{1,300})$",
+        "page": "^[A-Za-z0-9!_.-]{1,300}$"
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "id": "teams",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Microsoft Teams bot",
-  "service": "teams-bot",
+  "service": "syrmos/teams-bot",
   "summary": "A Teams bot's Bot Connector API with Entra's client credentials: send a message to a conversation, reply to an activity that came in through the teams webhook form, update and delete one. params.region is the part of the activity's serviceUrl after the host (emea, amer or teams, and the tenant's id where the address carries one), so a reply goes only to the connection's origin. A text payload is the message's text; an object is the activity (attachments, cards).",
   "parameters": {
     "region": {

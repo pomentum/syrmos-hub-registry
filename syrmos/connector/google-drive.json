@@ -1,8 +1,8 @@
 {
   "id": "google-drive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Drive",
-  "service": "google-drive",
+  "service": "syrmos/google-drive",
   "summary": "Google Drive's API: find files by Drive's query, read a file's facts, download its content or export a Google document to a format, make a folder or a file's record, copy, change and delete one. Uploading content is not covered: Google takes it at another address than the API's.",
   "parameters": {
     "file": {

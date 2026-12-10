@@ -1,0 +1,121 @@
+{
+  "id": "gmail",
+  "version": "1.1.0",
+  "label": "Gmail",
+  "service": "gmail",
+  "summary": "Gmail's API for a mailbox: find messages by Gmail's search words, read one, send one already written as an RFC 2822 message, and change its labels. Through a person's consent, or a service account acting as a user of its domain; `me` is the mailbox the connection acts as. Since 1.1.0, a message written from its fields: recipients, a subject, text or HTML and files attached, as messages.compose.",
+  "parameters": {
+    "user": {
+      "label": "Mailbox",
+      "help": "me, or the address of the mailbox the connection may act as",
+      "example": "me"
+    },
+    "id": {
+      "label": "Message",
+      "help": "The message's id, from a list or a webhook",
+      "example": "18c2f0a1b2c3d4e5"
+    },
+    "q": {
+      "label": "Search",
+      "help": "Gmail's search words",
+      "example": "from:orders@example.com is:unread"
+    },
+    "labelIds": {
+      "label": "Labels",
+      "help": "Only messages with these labels, by id",
+      "example": "INBOX"
+    },
+    "maxResults": {
+      "label": "Page size",
+      "help": "Messages a page, at most 500"
+    },
+    "format": {
+      "label": "Format",
+      "help": "full (the default), metadata, minimal or raw"
+    }
+  },
+  "operations": [
+    {
+      "id": "messages.list",
+      "label": "Find messages",
+      "summary": "List the messages Gmail's search words find, newest first, each its id and thread",
+      "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list",
+      "method": "GET",
+      "path": "/users/{user}/messages",
+      "params": ["user"],
+      "query": ["q", "labelIds", "maxResults"],
+      "items": "messages",
+      "paging": "token",
+      "token": {
+        "answer": "nextPageToken",
+        "param": "pageToken"
+      },
+      "patterns": {
+        "user": "^(me|[^/\\s@]+@[^/\\s@]+)$"
+      }
+    },
+    {
+      "id": "messages.get",
+      "label": "Read a message",
+      "summary": "Read one message by its id: its headers, parts and labels",
+      "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+      "method": "GET",
+      "path": "/users/{user}/messages/{id}",
+      "params": ["user", "id"],
+      "query": ["format"],
+      "patterns": {
+        "user": "^(me|[^/\\s@]+@[^/\\s@]+)$",
+        "id": "^[A-Za-z0-9]{1,64}$",
+        "format": "^(full|metadata|minimal|raw)$"
+      }
+    },
+    {
+      "id": "messages.send",
+      "label": "Send a message",
+      "summary": "Send the payload, an RFC 2822 message encoded in base64url, as raw; answers the sent message's id and thread",
+      "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send",
+      "method": "POST",
+      "path": "/users/{user}/messages/send",
+      "params": ["user"],
+      "query": [],
+      "send": {
+        "payload": "raw"
+      },
+      "once": true,
+      "patterns": {
+        "user": "^(me|[^/\\s@]+@[^/\\s@]+)$"
+      }
+    },
+    {
+      "id": "messages.compose",
+      "label": "Write and send a message",
+      "summary": "Send a message written from the payload's fields: to, cc, bcc, subject, text or html, attachments ({ filename, contentType, content as base64 }), and for a reply inReplyTo and threadId",
+      "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send",
+      "method": "POST",
+      "path": "/users/{user}/messages/send",
+      "params": ["user"],
+      "query": [],
+      "body": "json",
+      "helpers": ["mail-message"],
+      "once": true,
+      "patterns": {
+        "user": "^(me|[^/\\s@]+@[^/\\s@]+)$"
+      }
+    },
+    {
+      "id": "messages.modify",
+      "label": "Change labels",
+      "summary": "Add and remove labels of a message: the payload is { addLabelIds, removeLabelIds }",
+      "docs": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/modify",
+      "method": "POST",
+      "path": "/users/{user}/messages/{id}/modify",
+      "params": ["user", "id"],
+      "query": [],
+      "body": "json",
+      "patterns": {
+        "user": "^(me|[^/\\s@]+@[^/\\s@]+)$",
+        "id": "^[A-Za-z0-9]{1,64}$"
+      }
+    }
+  ]
+}

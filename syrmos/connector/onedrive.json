@@ -1,8 +1,8 @@
 {
   "id": "onedrive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OneDrive and SharePoint",
-  "service": "graph",
+  "service": "syrmos/graph",
   "summary": "Files in OneDrive and in SharePoint's document libraries, through Microsoft Graph on its connection (an application's permissions, or a person's consent): a folder's items a page at a time, an item read or found by its path, searched, downloaded and uploaded (up to 250 MB), folders made, items moved, renamed and deleted, sharing links made; and SharePoint sites found with their libraries. A drive is a user's (users/<id>/drive), a site's library (sites/<id>/drive), one by its id (drives/<id>), or the person's own (me/drive) through a consent.",
   "parameters": {
     "drive": {

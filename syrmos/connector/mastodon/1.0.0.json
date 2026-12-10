@@ -1,0 +1,94 @@
+{
+  "id": "mastodon",
+  "version": "1.0.0",
+  "label": "Mastodon",
+  "service": "mastodon",
+  "summary": "A Mastodon server's API with an application's access token: post a status, reply to one, delete one, read the home timeline and the notifications a page at a time.",
+  "parameters": {
+    "id": {
+      "label": "Status",
+      "help": "The status's id, from the answer that posted it"
+    },
+    "visibility": {
+      "label": "Visibility",
+      "help": "public, unlisted, private or direct"
+    },
+    "in_reply_to_id": {
+      "label": "In reply to",
+      "help": "The id of the status this one answers"
+    },
+    "limit": {
+      "label": "Page size",
+      "help": "At most 40"
+    }
+  },
+  "operations": [
+    {
+      "id": "statuses.post",
+      "label": "Post a status",
+      "summary": "Post the payload's text, or an object (spoiler_text, language, media_ids)",
+      "docs": "https://docs.joinmastodon.org/methods/statuses/#create",
+      "method": "POST",
+      "path": "/api/v1/statuses",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["visibility", "in_reply_to_id"],
+        "payload": "status",
+        "merge": true
+      },
+      "once": true
+    },
+    {
+      "id": "statuses.get",
+      "label": "Get a status",
+      "summary": "Read a status by its id",
+      "docs": "https://docs.joinmastodon.org/methods/statuses/#get",
+      "method": "GET",
+      "path": "/api/v1/statuses/{id}",
+      "params": ["id"],
+      "query": [],
+      "patterns": {
+        "id": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "statuses.delete",
+      "label": "Delete a status",
+      "summary": "Delete a status the account posted",
+      "docs": "https://docs.joinmastodon.org/methods/statuses/#delete",
+      "method": "DELETE",
+      "path": "/api/v1/statuses/{id}",
+      "params": ["id"],
+      "query": [],
+      "once": true,
+      "patterns": {
+        "id": "^[0-9]{1,30}$"
+      }
+    },
+    {
+      "id": "timelines.home",
+      "label": "Read the home timeline",
+      "summary": "The statuses the account follows, newest first, a page at a time",
+      "docs": "https://docs.joinmastodon.org/methods/timelines/#home",
+      "method": "GET",
+      "path": "/api/v1/timelines/home",
+      "params": [],
+      "query": ["limit"],
+      "items": "",
+      "paging": "link"
+    },
+    {
+      "id": "notifications.list",
+      "label": "List notifications",
+      "summary": "Mentions, follows and the rest, a page at a time",
+      "docs": "https://docs.joinmastodon.org/methods/notifications/#get",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "params": [],
+      "query": ["limit"],
+      "items": "",
+      "paging": "link"
+    }
+  ]
+}

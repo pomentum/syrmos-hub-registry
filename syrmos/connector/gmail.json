@@ -1,8 +1,8 @@
 {
   "id": "gmail",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "label": "Gmail",
-  "service": "gmail",
+  "service": "syrmos/gmail",
   "summary": "Gmail's API for a mailbox: find messages by Gmail's search words, read one, send one already written as an RFC 2822 message, and change its labels. Through a person's consent, or a service account acting as a user of its domain; `me` is the mailbox the connection acts as. Since 1.1.0, a message written from its fields: recipients, a subject, text or HTML and files attached, as messages.compose.",
   "parameters": {
     "user": {

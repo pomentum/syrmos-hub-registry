@@ -1,8 +1,8 @@
 {
   "id": "messenger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Facebook Messenger",
-  "service": "facebook-page",
+  "service": "syrmos/facebook-page",
   "summary": "Messenger's Send API for a Facebook Page, on the same connection as the Page's feed: a text or any message object sent to a person who wrote to the Page, and a sender action (typing, seen). A message goes as a response within 24 hours of the person's last one; outside them only with a message tag Meta approved. Its messages come in through the meta webhook form.",
   "parameters": {
     "page": {

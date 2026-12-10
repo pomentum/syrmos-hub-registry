@@ -1,0 +1,99 @@
+{
+  "id": "google-sheets",
+  "version": "1.0.0",
+  "label": "Google Sheets",
+  "service": "google-sheets",
+  "summary": "Google Sheets' API: read a spreadsheet's facts and a range's values, append rows after a table, and write a range. Values are rows of cells: the payload of a write is { values: [[...], ...] }.",
+  "parameters": {
+    "spreadsheet": {
+      "label": "Spreadsheet",
+      "help": "The spreadsheet's id, from its address",
+      "example": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+    },
+    "range": {
+      "label": "Range",
+      "help": "A sheet's name and cells, A1 notation",
+      "example": "Bookings!A1:E"
+    },
+    "valueInputOption": {
+      "label": "Values as",
+      "help": "USER_ENTERED reads them as a person typing would; RAW keeps them as they are"
+    },
+    "valueRenderOption": {
+      "label": "Answer as",
+      "help": "FORMATTED_VALUE, UNFORMATTED_VALUE or FORMULA"
+    },
+    "majorDimension": {
+      "label": "By",
+      "help": "ROWS (the default) or COLUMNS"
+    },
+    "fields": {
+      "label": "Fields",
+      "help": "The fields the answer holds",
+      "example": "sheets.properties"
+    }
+  },
+  "operations": [
+    {
+      "id": "spreadsheets.get",
+      "label": "Read a spreadsheet's facts",
+      "summary": "Read a spreadsheet's title and its sheets",
+      "docs": "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/get",
+      "method": "GET",
+      "path": "/spreadsheets/{spreadsheet}",
+      "params": ["spreadsheet"],
+      "query": ["fields"],
+      "patterns": {
+        "spreadsheet": "^[A-Za-z0-9_-]{1,200}$"
+      }
+    },
+    {
+      "id": "values.get",
+      "label": "Read a range",
+      "summary": "Read a range's values as rows",
+      "docs": "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/get",
+      "method": "GET",
+      "path": "/spreadsheets/{spreadsheet}/values/{range}",
+      "params": ["spreadsheet", "range"],
+      "query": ["valueRenderOption", "majorDimension"],
+      "patterns": {
+        "spreadsheet": "^[A-Za-z0-9_-]{1,200}$",
+        "range": "^[^/]{1,300}$",
+        "majorDimension": "^(ROWS|COLUMNS)$"
+      }
+    },
+    {
+      "id": "values.append",
+      "label": "Append rows",
+      "summary": "Append the payload's rows after the table the range finds",
+      "docs": "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append",
+      "method": "POST",
+      "path": "/spreadsheets/{spreadsheet}/values/{range}:append",
+      "params": ["spreadsheet", "range"],
+      "query": ["valueInputOption"],
+      "body": "json",
+      "once": true,
+      "patterns": {
+        "spreadsheet": "^[A-Za-z0-9_-]{1,200}$",
+        "range": "^[^/]{1,300}$",
+        "valueInputOption": "^(RAW|USER_ENTERED)$"
+      }
+    },
+    {
+      "id": "values.update",
+      "label": "Write a range",
+      "summary": "Write the payload's rows over the range",
+      "docs": "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/update",
+      "method": "PUT",
+      "path": "/spreadsheets/{spreadsheet}/values/{range}",
+      "params": ["spreadsheet", "range"],
+      "query": ["valueInputOption"],
+      "body": "json",
+      "patterns": {
+        "spreadsheet": "^[A-Za-z0-9_-]{1,200}$",
+        "range": "^[^/]{1,300}$",
+        "valueInputOption": "^(RAW|USER_ENTERED)$"
+      }
+    }
+  ]
+}

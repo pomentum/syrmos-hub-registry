@@ -1,0 +1,120 @@
+{
+  "id": "slack",
+  "version": "1.0.0",
+  "label": "Slack",
+  "service": "slack",
+  "summary": "Slack's Web API with a bot token: post a message to a channel, reply in its thread, update and delete one, and list the channels the bot can see. A text payload is the message's text; an object is its body (blocks and the rest). Mentions are not resolved unless the payload asks; Slack's \"ok\": false fails the step with its error.",
+  "parameters": {
+    "channel": {
+      "label": "Channel",
+      "help": "The channel's id (C…), or a user's for a direct message",
+      "example": "C0123456789"
+    },
+    "thread": {
+      "label": "Thread",
+      "help": "The ts of the message the reply answers",
+      "example": "1712345678.000100"
+    },
+    "broadcast": {
+      "label": "Also in the channel",
+      "help": "true shows the reply in the channel too"
+    },
+    "ts": {
+      "label": "Message",
+      "help": "The ts of the message, from the answer that posted it",
+      "example": "1712345678.000100"
+    },
+    "types": {
+      "label": "Kinds",
+      "help": "public_channel, private_channel, or both with a comma"
+    }
+  },
+  "operations": [
+    {
+      "id": "messages.post",
+      "label": "Post a message",
+      "summary": "Post to a channel (params.channel): the payload's text, or an object with blocks; answers the message's ts and channel",
+      "docs": "https://docs.slack.dev/reference/methods/chat.postMessage",
+      "method": "POST",
+      "path": "/chat.postMessage",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["channel"],
+        "payload": "text",
+        "merge": true
+      },
+      "helpers": ["ok-false", "no-mentions"],
+      "once": true
+    },
+    {
+      "id": "messages.reply",
+      "label": "Reply in a thread",
+      "summary": "Reply to a message (params.thread, its ts) in its channel's thread; params.broadcast shows it in the channel too",
+      "docs": "https://docs.slack.dev/reference/methods/chat.postMessage",
+      "method": "POST",
+      "path": "/chat.postMessage",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["channel"],
+        "at": {
+          "thread": "thread_ts",
+          "broadcast": "reply_broadcast"
+        },
+        "payload": "text",
+        "merge": true
+      },
+      "helpers": ["ok-false", "no-mentions"],
+      "once": true
+    },
+    {
+      "id": "messages.update",
+      "label": "Update a message",
+      "summary": "Change a message by its channel and ts (params.ts)",
+      "docs": "https://docs.slack.dev/reference/methods/chat.update",
+      "method": "POST",
+      "path": "/chat.update",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["channel", "ts"],
+        "payload": "text",
+        "merge": true
+      },
+      "helpers": ["ok-false", "no-mentions"]
+    },
+    {
+      "id": "messages.delete",
+      "label": "Delete a message",
+      "summary": "Delete a message by its channel and ts",
+      "docs": "https://docs.slack.dev/reference/methods/chat.delete",
+      "method": "POST",
+      "path": "/chat.delete",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["channel", "ts"]
+      },
+      "helpers": ["ok-false"],
+      "once": true
+    },
+    {
+      "id": "channels.list",
+      "label": "List channels",
+      "summary": "The channels the bot can see, a page at a time (params.types: public_channel, private_channel); msg.next goes on",
+      "docs": "https://docs.slack.dev/reference/methods/conversations.list",
+      "method": "GET",
+      "path": "/conversations.list",
+      "params": [],
+      "query": ["types", "exclude_archived", "limit", "cursor"],
+      "items": "channels",
+      "paging": "token",
+      "token": {
+        "answer": "response_metadata.next_cursor",
+        "param": "cursor"
+      },
+      "helpers": ["ok-false"]
+    }
+  ]
+}

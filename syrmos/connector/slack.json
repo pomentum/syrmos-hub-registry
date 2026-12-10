@@ -1,8 +1,8 @@
 {
   "id": "slack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Slack",
-  "service": "slack",
+  "service": "syrmos/slack",
   "summary": "Slack's Web API with a bot token: post a message to a channel, reply in its thread, update and delete one, and list the channels the bot can see. A text payload is the message's text; an object is its body (blocks and the rest). Mentions are not resolved unless the payload asks; Slack's \"ok\": false fails the step with its error.",
   "parameters": {
     "channel": {

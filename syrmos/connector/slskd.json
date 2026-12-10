@@ -1,8 +1,8 @@
 {
   "id": "slskd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "slskd (Soulseek)",
-  "service": "slskd",
+  "service": "syrmos/slskd",
   "summary": "slskd's API, a Soulseek client you run yourself: its connection to the network, searches, downloads and uploads, other users and their shares, rooms and private conversations to read, and the shares it offers. A key with the role read only reads; one with read and write also searches, queues and cancels. Sending a message and disconnecting are not offered: slskd takes a bare JSON string for them, which a connector's payload cannot be.",
   "parameters": {
     "id": {

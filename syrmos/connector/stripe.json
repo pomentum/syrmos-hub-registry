@@ -1,8 +1,8 @@
 {
   "id": "stripe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Stripe",
-  "service": "stripe",
+  "service": "syrmos/stripe",
   "summary": "Stripe's API with a secret or restricted key: customers, payment intents and refunds, and events. A body is the payload as an object, sent form-encoded as Stripe takes it; each call carries the node's idempotency key, so a create sent again is the one Stripe made. Lists go on from their last item.",
   "parameters": {
     "id": {

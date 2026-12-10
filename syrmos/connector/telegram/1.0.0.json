@@ -1,0 +1,273 @@
+{
+  "id": "telegram",
+  "version": "1.0.0",
+  "label": "Telegram",
+  "service": "telegram",
+  "summary": "Telegram's Bot API for a bot (its token in the connection's address): send, edit and delete messages, photos and documents to a chat, show the bot typing, answer a button's callback, read updates when no webhook is set, and read the bot and a chat. A text payload is the message's text; an object is merged into the request (reply_markup and the rest). Updates come in through the telegram webhook form.",
+  "parameters": {
+    "chat": {
+      "label": "Chat",
+      "help": "The chat's id, or a channel's @name",
+      "example": "-1001234567890"
+    },
+    "message": {
+      "label": "Message",
+      "help": "The message's id, from the answer that sent it"
+    },
+    "reply_to": {
+      "label": "Reply to",
+      "help": "The id of the message this one answers"
+    },
+    "parse_mode": {
+      "label": "Formatting",
+      "help": "MarkdownV2, HTML, or empty for plain text"
+    },
+    "silent": {
+      "label": "Silently",
+      "help": "true sends it with no sound"
+    },
+    "caption": {
+      "label": "Caption",
+      "help": "The words under a photo or a document"
+    },
+    "action": {
+      "label": "Action",
+      "help": "typing, upload_photo, upload_document and the rest"
+    },
+    "callback": {
+      "label": "Callback",
+      "help": "The callback query's id, from the update a button's press brought"
+    },
+    "text": {
+      "label": "Notice",
+      "help": "What the person sees when the button is answered"
+    },
+    "offset": {
+      "label": "From update",
+      "help": "The first update's id to read: the last one read plus one"
+    },
+    "timeout": {
+      "label": "Wait",
+      "help": "Seconds to wait for an update, at most 50"
+    }
+  },
+  "operations": [
+    {
+      "id": "messages.send",
+      "label": "Send a message",
+      "summary": "Send the payload's text, or an object with reply_markup and the rest, to a chat; answers the message",
+      "docs": "https://core.telegram.org/bots/api#sendmessage",
+      "method": "POST",
+      "path": "/sendMessage",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "reply_to": "reply_parameters.message_id",
+          "parse_mode": "parse_mode",
+          "silent": "disable_notification"
+        },
+        "payload": "text",
+        "merge": true
+      },
+      "pick": "result",
+      "once": true,
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "reply_to": "^[0-9]{1,12}$",
+        "parse_mode": "^(MarkdownV2|HTML|Markdown)$",
+        "silent": "^(true|false)$"
+      }
+    },
+    {
+      "id": "messages.edit",
+      "label": "Edit a message",
+      "summary": "Change a message's text to the payload's",
+      "docs": "https://core.telegram.org/bots/api#editmessagetext",
+      "method": "POST",
+      "path": "/editMessageText",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "message": "message_id",
+          "parse_mode": "parse_mode"
+        },
+        "payload": "text",
+        "merge": true
+      },
+      "pick": "result",
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "message": "^[0-9]{1,12}$",
+        "parse_mode": "^(MarkdownV2|HTML|Markdown)$"
+      }
+    },
+    {
+      "id": "messages.delete",
+      "label": "Delete a message",
+      "summary": "Delete a message by its chat and id",
+      "docs": "https://core.telegram.org/bots/api#deletemessage",
+      "method": "POST",
+      "path": "/deleteMessage",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "message": "message_id"
+        }
+      },
+      "pick": "result",
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "message": "^[0-9]{1,12}$"
+      }
+    },
+    {
+      "id": "photos.send",
+      "label": "Send a photo",
+      "summary": "Send a photo by its address or a file_id Telegram gave, the payload, with a caption",
+      "docs": "https://core.telegram.org/bots/api#sendphoto",
+      "method": "POST",
+      "path": "/sendPhoto",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "caption": "caption",
+          "parse_mode": "parse_mode"
+        },
+        "payload": "photo",
+        "merge": true
+      },
+      "pick": "result",
+      "once": true,
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "parse_mode": "^(MarkdownV2|HTML|Markdown)$"
+      }
+    },
+    {
+      "id": "documents.send",
+      "label": "Send a document",
+      "summary": "Send a document by its address or a file_id Telegram gave, the payload, with a caption",
+      "docs": "https://core.telegram.org/bots/api#senddocument",
+      "method": "POST",
+      "path": "/sendDocument",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "caption": "caption",
+          "parse_mode": "parse_mode"
+        },
+        "payload": "document",
+        "merge": true
+      },
+      "pick": "result",
+      "once": true,
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "parse_mode": "^(MarkdownV2|HTML|Markdown)$"
+      }
+    },
+    {
+      "id": "actions.send",
+      "label": "Show an action",
+      "summary": "Show the chat that the bot is typing or sending something, for five seconds",
+      "docs": "https://core.telegram.org/bots/api#sendchataction",
+      "method": "POST",
+      "path": "/sendChatAction",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id",
+          "action": "action"
+        }
+      },
+      "pick": "result",
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$",
+        "action": "^(typing|upload_photo|record_video|upload_video|record_voice|upload_voice|upload_document|choose_sticker|find_location)$"
+      }
+    },
+    {
+      "id": "callbacks.answer",
+      "label": "Answer a button",
+      "summary": "Answer the callback a button's press brought, with an optional notice",
+      "docs": "https://core.telegram.org/bots/api#answercallbackquery",
+      "method": "POST",
+      "path": "/answerCallbackQuery",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "callback": "callback_query_id",
+          "text": "text"
+        }
+      },
+      "pick": "result",
+      "patterns": {
+        "callback": "^[0-9A-Za-z_-]{1,100}$"
+      }
+    },
+    {
+      "id": "updates.get",
+      "label": "Read updates",
+      "summary": "Read the updates waiting, from an offset, when the bot has no webhook",
+      "docs": "https://core.telegram.org/bots/api#getupdates",
+      "method": "POST",
+      "path": "/getUpdates",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "offset": "offset",
+          "timeout": "timeout"
+        }
+      },
+      "pick": "result",
+      "patterns": {
+        "offset": "^-?[0-9]{1,15}$",
+        "timeout": "^([0-9]|[1-4][0-9]|50)$"
+      }
+    },
+    {
+      "id": "me.get",
+      "label": "Read the bot",
+      "summary": "Read the bot's own name and id",
+      "docs": "https://core.telegram.org/bots/api#getme",
+      "method": "POST",
+      "path": "/getMe",
+      "params": [],
+      "query": [],
+      "send": {},
+      "pick": "result"
+    },
+    {
+      "id": "chats.get",
+      "label": "Read a chat",
+      "summary": "Read a chat's title, kind and the rest",
+      "docs": "https://core.telegram.org/bots/api#getchat",
+      "method": "POST",
+      "path": "/getChat",
+      "params": [],
+      "query": [],
+      "send": {
+        "at": {
+          "chat": "chat_id"
+        }
+      },
+      "pick": "result",
+      "patterns": {
+        "chat": "^(-?[0-9]{1,20}|@[A-Za-z0-9_]{5,32})$"
+      }
+    }
+  ]
+}

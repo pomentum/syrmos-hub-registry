@@ -1,8 +1,8 @@
 {
   "id": "linkedin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "LinkedIn",
-  "service": "linkedin",
+  "service": "syrmos/linkedin",
   "summary": "LinkedIn's Posts API as the person who connected it: post to their feed as themselves (params.author, their person's URN from userinfo) and read who they are. The API's version is this connector's own, as LinkedIn asks.",
   "parameters": {
     "author": {

@@ -1,8 +1,8 @@
 {
   "id": "bitbucket",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Bitbucket Cloud",
-  "service": "bitbucket",
+  "service": "syrmos/bitbucket",
   "summary": "Bitbucket Cloud's REST API 2.0 with an access token: branches, commits, pull requests and their comments, and pipelines run and followed. Lists go on by the next address in the answer.",
   "parameters": {
     "workspace": {
