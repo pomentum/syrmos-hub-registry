@@ -19,4 +19,4 @@ Each document holds its own `id` and `version`. A version never changes: a fix i
 
 ## Licence
 
-Apache-2.0, Pomentum's own. See `LICENSE`.
+MIT, Copyright (c) 2026 Pomentum (https://pomentum.dev). See `LICENSE`.
