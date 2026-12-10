@@ -64,4 +64,4 @@ connector has. The kit's check plays them with Syrmos's own engine, and so does 
 | `scripts/check-fixtures.mjs` | The shape of the fixtures against the connectors, run by both workflows (the engine plays them in the kit's check) |
 | `package.json`, `README.md`, `LICENSE` | The package. The README is shown on every item's page |
 
-The licence is the package's: Apache-2.0 for every document. A pack's own `licence` would have to equal it.
+The licence is the package's: MIT for every document. A pack's own `licence` would have to equal it.
