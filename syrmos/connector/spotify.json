@@ -54,10 +54,7 @@
         "by": "items",
         "first": 0,
         "size": "limit"
-      },
-      "helpers": [
-        "page-size"
-      ]
+      }
     },
     {
       "id": "playlists.get",
@@ -126,10 +123,7 @@
         "by": "items",
         "first": 0,
         "size": "limit"
-      },
-      "helpers": [
-        "page-size"
-      ]
+      }
     }
   ]
 }

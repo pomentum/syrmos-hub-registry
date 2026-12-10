@@ -166,6 +166,84 @@
       "params": {
         "limit": 50
       }
+    },
+    {
+      "name": "the person's playlists with no limit asked, so Spotify's own page size applies and none is sent",
+      "operation": "playlists.mine",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me/playlists",
+            "query": {}
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "37i9dQZF1DXcBWIGoYBM5M",
+                  "name": "Warm up"
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "id": "37i9dQZF1DXcBWIGoYBM5M",
+            "name": "Warm up"
+          }
+        ]
+      }
+    },
+    {
+      "name": "the person's Liked Songs with no limit asked, so Spotify's own page size applies and none is sent",
+      "operation": "library.tracks",
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/me/tracks",
+            "query": {}
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "track": {
+                    "name": "Wait For You",
+                    "artists": [
+                      {
+                        "name": "Maya Jane Coles"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "total": 1
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "track": {
+              "name": "Wait For You",
+              "artists": [
+                {
+                  "name": "Maya Jane Coles"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }
