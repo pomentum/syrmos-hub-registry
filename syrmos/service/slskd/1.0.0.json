@@ -1,0 +1,12 @@
+{
+  "id": "slskd",
+  "version": "1.0.0",
+  "label": "slskd (Soulseek)",
+  "kind": "http-api",
+  "schemes": [
+    "header"
+  ],
+  "destination": "http://<host>:5030/api/v0",
+  "header": "X-API-Key",
+  "help": "An API key made in slskd's configuration (web.authentication.api_keys, 16 to 255 characters) whose role allows the calls: read only, read and write, or administrator. Use https://<host>:5031 where its HTTPS is on."
+}

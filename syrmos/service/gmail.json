@@ -1,6 +1,6 @@
 {
   "id": "gmail",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Gmail",
   "kind": "http-api",
   "schemes": ["google-service-account", "authorization-code"],

@@ -1,6 +1,6 @@
 {
   "id": "couchdb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "CouchDB",
   "kind": "http-api",
   "schemes": ["basic"],

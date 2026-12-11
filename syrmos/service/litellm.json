@@ -1,6 +1,6 @@
 {
   "id": "litellm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "LiteLLM proxy inside the platform",
   "kind": "llm",
   "schemes": ["bearer"],

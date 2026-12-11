@@ -1,0 +1,360 @@
+{
+  "cases": [
+    {
+      "name": "the keys a pad gives, and the last one learned",
+      "operation": "keys.list",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "keys"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "pad",
+              "keys": ["BTN_SOUTH", "KEY_F13", "KEY_F14"],
+              "learned": {
+                "key": "KEY_F14",
+                "at": "2026-11-20T10:00:00Z"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "pad",
+          "keys": ["BTN_SOUTH", "KEY_F13", "KEY_F14"],
+          "learned": {
+            "key": "KEY_F14",
+            "at": "2026-11-20T10:00:00Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "the keys a pad holds down now",
+      "operation": "keys.held",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "held"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "pad",
+              "held": ["KEY_F13", "KEY_KP7"]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "pad",
+          "held": ["KEY_F13", "KEY_KP7"]
+        }
+      }
+    },
+    {
+      "name": "a device target held whole, with its counts",
+      "operation": "target.status",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "status"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "pad",
+              "source": "device",
+              "device": "1209:a1e5:PAD0042",
+              "heldWhole": true,
+              "since": "2026-11-18T08:00:00Z",
+              "counts": {
+                "delivered": 42,
+                "text": 3,
+                "narrowed": 0,
+                "repeats": 5,
+                "rate": 0
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "pad",
+          "source": "device",
+          "device": "1209:a1e5:PAD0042",
+          "heldWhole": true,
+          "since": "2026-11-18T08:00:00Z",
+          "counts": {
+            "delivered": 42,
+            "text": 3,
+            "narrowed": 0,
+            "repeats": 5,
+            "rate": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "a device unplugged is no longer held",
+      "operation": "keys.held",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "held"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "detail": "Target pad is not held now: 1209:a1e5: no input device of that identity is plugged in",
+              "code": "keys_device_absent"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "keys_device_absent"
+      }
+    },
+    {
+      "name": "a pad's light turned on, the others as they were",
+      "operation": "lights.set",
+      "params": {},
+      "body": {
+        "LED_NUML": true
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "lights",
+              "lights": {
+                "LED_NUML": true
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "pad",
+              "lights": {
+                "LED_NUML": true,
+                "LED_SCROLLL": false
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "pad",
+          "lights": {
+            "LED_NUML": true,
+            "LED_SCROLLL": false
+          }
+        }
+      }
+    },
+    {
+      "name": "a Raw HID pad's lights, bits of its output report",
+      "operation": "lights.set",
+      "params": {},
+      "body": {
+        "REC": true,
+        "PLAY": false
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "lights",
+              "lights": {
+                "REC": true,
+                "PLAY": false
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "deck",
+              "lights": {
+                "REC": true,
+                "PLAY": false
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "deck",
+          "lights": {
+            "REC": true,
+            "PLAY": false
+          }
+        }
+      }
+    },
+    {
+      "name": "a target given to read alone has no lights to set",
+      "operation": "lights.set",
+      "params": {},
+      "body": {
+        "LED_NUML": true
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "lights",
+              "lights": {
+                "LED_NUML": true
+              }
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy gives target switch no lights to set",
+              "code": "keys_lights_not_given"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "keys_lights_not_given"
+      }
+    },
+    {
+      "name": "a light the machine did not give",
+      "operation": "lights.set",
+      "params": {},
+      "body": {
+        "LED_CAPSL": true
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "lights",
+              "lights": {
+                "LED_CAPSL": true
+              }
+            }
+          },
+          "answer": {
+            "status": 400,
+            "body": {
+              "detail": "the target gives no such light: LED_CAPSL (it gives LED_NUML, LED_SCROLLL)",
+              "code": "keys_request_invalid"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "keys_request_invalid"
+      }
+    },
+    {
+      "name": "a pad's state with its lights",
+      "operation": "target.status",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "status"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "target": "pad",
+              "source": "device",
+              "device": "1209:a1e5:PAD0042",
+              "heldWhole": true,
+              "since": "2026-11-19T08:00:00Z",
+              "counts": {
+                "delivered": 4,
+                "text": 0,
+                "narrowed": 0,
+                "repeats": 0,
+                "rate": 0
+              },
+              "lights": {
+                "LED_NUML": true,
+                "LED_SCROLLL": false
+              },
+              "lightCounts": {
+                "set": 3,
+                "rate": 0,
+                "failed": 0
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "target": "pad",
+          "source": "device",
+          "device": "1209:a1e5:PAD0042",
+          "heldWhole": true,
+          "since": "2026-11-19T08:00:00Z",
+          "counts": {
+            "delivered": 4,
+            "text": 0,
+            "narrowed": 0,
+            "repeats": 0,
+            "rate": 0
+          },
+          "lights": {
+            "LED_NUML": true,
+            "LED_SCROLLL": false
+          },
+          "lightCounts": {
+            "set": 3,
+            "rate": 0,
+            "failed": 0
+          }
+        }
+      }
+    }
+  ]
+}

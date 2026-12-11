@@ -1,0 +1,11 @@
+{
+  "id": "minio",
+  "version": "1.0.0",
+  "label": "MinIO",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "http://<host>:9000",
+  "addressing": "path",
+  "region": "us-east-1",
+  "help": "A MinIO access key and secret key, made under Access Keys with a policy for this bucket only."
+}

@@ -1,6 +1,6 @@
 {
   "id": "graph",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Microsoft Graph",
   "kind": "http-api",
   "schemes": ["client-credentials", "private-key-jwt"],

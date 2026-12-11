@@ -1,6 +1,6 @@
 {
   "id": "scanner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Scanner",
   "kind": "scanner",
   "summary": "A scanner the spur reaches over eSCL, as the machine's local policy gives it: on the site's network by its IP address, over http or over https with its certificate pinned, or a USB one as ipp-usb presents it on the machine's loopback. Scanned by the spur's own agent, never through the platform; the documents come back in the answer, base64, at most 7 MiB together, for a pipeline to store with another connector. A target given to read alone answers its status and scans nothing.",

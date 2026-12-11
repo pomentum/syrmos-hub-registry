@@ -1,6 +1,6 @@
 {
   "id": "slack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Slack",
   "kind": "http-api",
   "schemes": ["bearer"],

@@ -1,6 +1,6 @@
 {
   "id": "telegram",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Telegram",
   "kind": "http-api",
   "schemes": ["path"],

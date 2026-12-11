@@ -1,6 +1,6 @@
 {
   "id": "ssh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "SSH commands",
   "kind": "ssh-command",
   "summary": "A command an operator named on an SSH connection: the node sends its name and values, never command text; the gateway checks each value against its pattern, quotes it, and runs it with the host key pinned, exec only. The answer is the exit code, stdout and stderr; a non-zero exit fails the step (ssh_exit).",

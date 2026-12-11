@@ -1,0 +1,24 @@
+{
+  "id": "github",
+  "version": "1.0.0",
+  "label": "GitHub",
+  "kind": "http-api",
+  "schemes": ["github-app", "bearer"],
+  "destination": "https://api.github.com",
+  "fixedHeaders": [
+    {
+      "name": "X-GitHub-Api-Version",
+      "value": "2022-11-28"
+    }
+  ],
+  "redirects": [
+    "objects.githubusercontent.com",
+    "*.actions.githubusercontent.com",
+    "*.blob.core.windows.net",
+    "github-cloud.s3.amazonaws.com",
+    "codeload.github.com"
+  ],
+  "siblings": ["https://uploads.github.com"],
+  "webhook": "github",
+  "help": "A GitHub App's id and key, or a fine-grained token. GitHub Enterprise Server: https://<host>/api/v3 under Advanced."
+}

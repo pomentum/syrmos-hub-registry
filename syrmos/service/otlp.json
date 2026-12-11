@@ -1,6 +1,6 @@
 {
   "id": "otlp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OpenTelemetry (OTLP/HTTP)",
   "kind": "http-api",
   "schemes": ["bearer", "header"],

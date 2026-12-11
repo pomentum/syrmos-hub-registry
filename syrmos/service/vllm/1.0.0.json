@@ -1,0 +1,9 @@
+{
+  "id": "vllm",
+  "version": "1.0.0",
+  "label": "vLLM inside the platform",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "http://<host>:8000/v1",
+  "help": "The provider's API key."
+}

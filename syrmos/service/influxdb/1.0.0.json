@@ -1,0 +1,10 @@
+{
+  "id": "influxdb",
+  "version": "1.0.0",
+  "label": "InfluxDB",
+  "kind": "http-api",
+  "schemes": ["header"],
+  "destination": "https://<host>:8086",
+  "header": "Authorization",
+  "help": "Token followed by a space and an API token with write access to the bucket, under Authorization. InfluxDB Cloud: its region's address under Advanced."
+}

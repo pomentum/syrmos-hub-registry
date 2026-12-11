@@ -1,6 +1,6 @@
 {
   "id": "webdav",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "WebDAV files",
   "kind": "webdav",
   "summary": "Files of a WebDAV connection's folder (Nextcloud, ownCloud, any WebDAV server): list a folder, read and write a file, make a folder, move, copy and delete. The gateway holds every path to the connection's folder and adds the login; a Destination names a path under it.",

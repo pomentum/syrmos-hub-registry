@@ -1,6 +1,6 @@
 {
   "id": "teams-bot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Microsoft Teams bot",
   "kind": "http-api",
   "schemes": ["client-credentials"],

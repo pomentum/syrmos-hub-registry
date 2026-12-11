@@ -1,0 +1,11 @@
+{
+  "id": "google-cloud-storage",
+  "version": "1.0.0",
+  "label": "Google Cloud Storage (HMAC keys)",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "https://storage.googleapis.com",
+  "addressing": "path",
+  "region": "auto",
+  "help": "An HMAC key's access id and secret, made for a service account under Cloud Storage's Interoperability settings."
+}

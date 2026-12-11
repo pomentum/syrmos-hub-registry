@@ -1,0 +1,87 @@
+{
+  "id": "scanner",
+  "version": "1.0.0",
+  "label": "Scanner",
+  "kind": "scanner",
+  "summary": "A scanner the spur reaches over eSCL, as the machine's local policy gives it: on the site's network by its IP address, over http or over https with its certificate pinned, or a USB one as ipp-usb presents it on the machine's loopback. Scanned by the spur's own agent, never through the platform; the documents come back in the answer, base64, at most 7 MiB together, for a pipeline to store with another connector. A target given to read alone answers its status and scans nothing.",
+  "parameters": {
+    "source": {
+      "label": "Source",
+      "help": "platen (the glass, one page) or feeder (every page it holds); platen unless set",
+      "example": "feeder"
+    },
+    "resolution": {
+      "label": "Resolution",
+      "help": "Dots per inch, 75 to 1200, as the scanner offers; 300 unless set",
+      "example": "300"
+    },
+    "color": {
+      "label": "Colour",
+      "help": "color, grayscale or black-and-white; color unless set",
+      "example": "grayscale"
+    },
+    "format": {
+      "label": "Format",
+      "help": "pdf, jpeg or png, as the scanner offers; pdf unless set",
+      "example": "pdf"
+    }
+  },
+  "operations": [
+    {
+      "id": "scan",
+      "label": "Scan",
+      "summary": "One scan: the answer's documents, each its format, its size in bytes and its data in base64; one from the glass, each page from the feeder (a PDF may hold them all)",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "scan"
+        },
+        "params": ["source", "resolution", "color", "format"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "scanner_request_invalid",
+        "403": "scanner_target_not_allowed",
+        "404": "scanner_no_document",
+        "409": "scanner_not_on_a_spur",
+        "413": "scanner_document_too_large",
+        "422": "scanner_refused",
+        "502": "scanner_unreachable",
+        "503": "scanner_busy",
+        "504": "scanner_silent"
+      },
+      "patterns": {
+        "source": "^(?:platen|feeder)$",
+        "resolution": "^[1-9][0-9]{1,3}$",
+        "color": "^(?:color|grayscale|black-and-white)$",
+        "format": "^(?:pdf|jpeg|png)$"
+      }
+    },
+    {
+      "id": "scanner.status",
+      "label": "Read the scanner's state",
+      "summary": "The scanner's state as it says it (Idle, Processing, Testing, Stopped or Down) and its feeder's (ScannerAdfLoaded, ScannerAdfEmpty, ScannerAdfJam)",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "status"
+        },
+        "params": []
+      },
+      "body": "json",
+      "codes": {
+        "400": "scanner_request_invalid",
+        "403": "scanner_target_not_allowed",
+        "409": "scanner_not_on_a_spur",
+        "502": "scanner_unreachable",
+        "504": "scanner_silent"
+      }
+    }
+  ]
+}

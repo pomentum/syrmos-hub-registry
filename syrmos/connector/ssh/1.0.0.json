@@ -1,0 +1,42 @@
+{
+  "id": "ssh",
+  "version": "1.0.0",
+  "label": "SSH commands",
+  "kind": "ssh-command",
+  "summary": "A command an operator named on an SSH connection: the node sends its name and values, never command text; the gateway checks each value against its pattern, quotes it, and runs it with the host key pinned, exec only. The answer is the exit code, stdout and stderr; a non-zero exit fails the step (ssh_exit).",
+  "parameters": {
+    "command": {
+      "label": "Command",
+      "help": "The name of a command the connection names",
+      "example": "restart"
+    },
+    "values": {
+      "label": "Values",
+      "help": "The command's values by name, as a JSON object; msg.params.values gives them per message",
+      "example": "{\"service\": \"orders\"}"
+    }
+  },
+  "operations": [
+    {
+      "id": "run",
+      "label": "Run a command",
+      "summary": "Run a command the connection names, with its values",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "params": ["command", "values"]
+      },
+      "body": "json",
+      "once": true,
+      "codes": {
+        "409": "ssh_host_key",
+        "422": "ssh_exit"
+      },
+      "patterns": {
+        "command": "^[a-z][a-z0-9-]{0,39}$"
+      }
+    }
+  ]
+}

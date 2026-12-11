@@ -1,6 +1,6 @@
 {
   "id": "anthropic",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Anthropic (OpenAI-compatible)",
   "kind": "llm",
   "schemes": ["bearer"],

@@ -1,0 +1,13 @@
+{
+  "id": "instagram",
+  "version": "1.0.0",
+  "label": "Instagram (a business account)",
+  "kind": "http-api",
+  "schemes": ["authorization-code"],
+  "destination": "https://graph.facebook.com/v21.0",
+  "tokenUrl": "https://graph.facebook.com/v21.0/oauth/access_token",
+  "authorizeUrl": "https://www.facebook.com/v21.0/dialog/oauth",
+  "scope": "instagram_basic instagram_content_publish pages_show_list",
+  "webhook": "meta",
+  "help": "A Meta app with Facebook Login, its app id and secret; the person connecting manages the Page the business account is linked to."
+}

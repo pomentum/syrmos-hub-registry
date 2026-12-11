@@ -1,0 +1,9 @@
+{
+  "id": "discord-webhook",
+  "version": "1.0.0",
+  "label": "Discord webhook",
+  "kind": "http-api",
+  "schemes": ["path"],
+  "destination": "https://discord.com/api/webhooks/{secret}",
+  "help": "The part of the webhook's address after /webhooks/ as the secret (its id and token); a pipeline posts its message to the connection."
+}

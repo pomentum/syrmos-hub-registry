@@ -1,0 +1,12 @@
+{
+  "id": "linkedin",
+  "version": "1.0.0",
+  "label": "LinkedIn",
+  "kind": "http-api",
+  "schemes": ["authorization-code"],
+  "destination": "https://api.linkedin.com",
+  "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+  "authorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+  "scope": "openid profile w_member_social",
+  "help": "An app of LinkedIn's developer portal with Share on LinkedIn and Sign In with LinkedIn, its client id and secret."
+}

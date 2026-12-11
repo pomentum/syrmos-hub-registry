@@ -1,6 +1,6 @@
 {
   "id": "aws-s3",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Amazon S3",
   "kind": "s3",
   "schemes": ["sigv4"],

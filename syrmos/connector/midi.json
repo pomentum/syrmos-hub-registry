@@ -1,6 +1,6 @@
 {
   "id": "midi",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "label": "MIDI",
   "kind": "midi",
   "summary": "A MIDI port of the spur the cell runs on: events played now or at a time ahead, the spur's clock or a device's followed, every held note released; played by the spur's own agent, never through the platform, so it plays on when the network is gone.",

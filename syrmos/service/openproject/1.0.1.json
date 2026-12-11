@@ -1,0 +1,15 @@
+{
+  "id": "openproject",
+  "version": "1.0.1",
+  "label": "OpenProject",
+  "kind": "http-api",
+  "schemes": ["basic"],
+  "destination": "https://<host>/api/v3",
+  "webhook": "openproject",
+  "login": {
+    "label": "API key",
+    "user": "User name (apikey)",
+    "password": "API key"
+  },
+  "help": "apikey as the user name and the account's API key as the password."
+}

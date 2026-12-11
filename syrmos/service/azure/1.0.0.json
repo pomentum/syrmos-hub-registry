@@ -1,0 +1,9 @@
+{
+  "id": "azure",
+  "version": "1.0.0",
+  "label": "Azure OpenAI",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "https://<resource>.openai.azure.com/openai/v1",
+  "help": "The provider's API key."
+}

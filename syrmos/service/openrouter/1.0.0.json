@@ -1,0 +1,9 @@
+{
+  "id": "openrouter",
+  "version": "1.0.0",
+  "label": "OpenRouter",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "https://openrouter.ai/api/v1",
+  "help": "The provider's API key."
+}

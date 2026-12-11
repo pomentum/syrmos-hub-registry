@@ -1,6 +1,6 @@
 {
   "id": "opensearch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OpenSearch",
   "kind": "http-api",
   "schemes": ["basic", "header", "sigv4"],

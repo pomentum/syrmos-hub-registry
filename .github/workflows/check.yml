@@ -25,7 +25,7 @@ jobs:
           node-version: 24
 
       - name: The kit, at an exact version, with no install script
-        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.5.0
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund @pomentum/syrmos-hub-kit@0.6.0
 
       - name: The package folder, with syrmos-hub's own rules
         run: npx --no-install syrmos-hub-check .

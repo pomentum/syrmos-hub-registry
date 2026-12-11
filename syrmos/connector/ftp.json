@@ -1,6 +1,6 @@
 {
   "id": "ftp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "FTP files",
   "kind": "ftp",
   "summary": "Files of an FTP connection's folder: FTPS verified, plain FTP only to a server inside the platform, the data channel opened by EPSV at the control connection's own host; list, stat, get, put through a temporary name, move, delete and mkdir, at most 10 MB a call. The same requests and answers as sftp@1.0.0.",

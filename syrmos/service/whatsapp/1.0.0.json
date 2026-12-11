@@ -1,0 +1,10 @@
+{
+  "id": "whatsapp",
+  "version": "1.0.0",
+  "label": "WhatsApp Business",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://graph.facebook.com/v21.0",
+  "webhook": "meta",
+  "help": "A system user's access token of the Meta business that owns the WhatsApp number, with whatsapp_business_messaging."
+}
