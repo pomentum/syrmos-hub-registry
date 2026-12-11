@@ -1,6 +1,6 @@
 {
   "id": "keys",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "label": "Keys",
   "kind": "keys",
   "summary": "Keys on the spur's machine as events: a pad, a foot switch, a keypad or a mouse's buttons the machine gives, held whole by the spur's own agent, or named combinations its tray registers. Each key heard reaches the pipeline at its webhook (/syrmos-keys/<connection>) as its name and code and what it did, never a character: letters, digits, space and punctuation are never delivered. These operations read the target's keys and the last key learned on it, what is held now and the target's state, and set the lights of a pad the machine gave with its lights.",

@@ -1,0 +1,10 @@
+{
+  "id": "stripe",
+  "version": "1.0.0",
+  "label": "Stripe",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://api.stripe.com/v1",
+  "webhook": "stripe",
+  "help": "A secret key (sk_) or, better, a restricted key (rk_) with the permissions the pipelines need."
+}

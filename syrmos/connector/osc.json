@@ -1,6 +1,6 @@
 {
   "id": "osc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "OSC",
   "kind": "osc",
   "summary": "Open Sound Control on the spur's own network: messages and bundles sent to the peers the spur's machine lists for an OSC target, by the spur's own agent, never through the platform; what a listed peer sends reaches the pipeline at its webhook.",

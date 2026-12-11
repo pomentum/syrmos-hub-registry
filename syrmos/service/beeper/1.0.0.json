@@ -1,0 +1,9 @@
+{
+  "id": "beeper",
+  "version": "1.0.0",
+  "label": "Beeper (Matrix)",
+  "kind": "matrix",
+  "schemes": ["bearer"],
+  "destination": "https://matrix.beeper.com",
+  "help": "A Beeper account is a Matrix account on matrix.beeper.com: give the access token of an account kept for this sender, never a person's own, and the ids of the rooms it posts to. Only rooms without end-to-end encryption are posted to. Beeper's bridged chats (WhatsApp, Signal, Telegram and the rest) are encrypted, or held on the person's device, so this connection cannot reach them."
+}

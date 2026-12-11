@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "a message to an address, its arguments the payload",
+      "operation": "message.send",
+      "params": { "address": "/mixer/1/fader" },
+      "body": [{ "float": 0.75 }, "main"],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "operation": "send", "address": "/mixer/1/fader", "args": [{ "float": 0.75 }, "main"] }
+          },
+          "answer": { "status": 202, "body": { "messages": 1 } }
+        }
+      ],
+      "result": { "body": { "messages": 1 } }
+    },
+    {
+      "name": "a message to a named peer",
+      "operation": "message.send",
+      "params": { "address": "/cue/go", "peer": "192.0.2.20:10023" },
+      "body": [12],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "operation": "send", "address": "/cue/go", "peer": "192.0.2.20:10023", "args": [12] }
+          },
+          "answer": { "status": 202, "body": { "messages": 1 } }
+        }
+      ],
+      "result": { "body": { "messages": 1 } }
+    },
+    {
+      "name": "a bundle of messages",
+      "operation": "bundle.send",
+      "params": {},
+      "body": [
+        { "address": "/light/1", "args": [0.5] },
+        { "address": "/light/2", "args": [0.25] }
+      ],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "bundle",
+              "messages": [
+                { "address": "/light/1", "args": [0.5] },
+                { "address": "/light/2", "args": [0.25] }
+              ]
+            }
+          },
+          "answer": { "status": 202, "body": { "messages": 2 } }
+        }
+      ],
+      "result": { "body": { "messages": 2 } }
+    },
+    {
+      "name": "a peer the machine does not list, named by its code",
+      "operation": "message.send",
+      "params": { "address": "/cue/go", "peer": "198.51.100.9:9000" },
+      "body": [],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "operation": "send", "address": "/cue/go", "peer": "198.51.100.9:9000", "args": [] }
+          },
+          "answer": {
+            "status": 403,
+            "body": { "detail": "the machine's local policy lists no such peer for this target" }
+          }
+        }
+      ],
+      "error": { "code": "osc_target_not_allowed" }
+    },
+    {
+      "name": "a cell on no spur, named by its code",
+      "operation": "message.send",
+      "params": { "address": "/cue/go" },
+      "body": [],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": { "operation": "send", "address": "/cue/go", "args": [] }
+          },
+          "answer": { "status": 409, "body": { "detail": "mixer is a osc target of a spur" } }
+        }
+      ],
+      "error": { "code": "osc_not_on_a_spur" }
+    }
+  ]
+}

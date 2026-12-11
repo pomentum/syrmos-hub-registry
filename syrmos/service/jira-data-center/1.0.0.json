@@ -1,0 +1,10 @@
+{
+  "id": "jira-data-center",
+  "version": "1.0.0",
+  "label": "Jira Data Center",
+  "kind": "http-api",
+  "schemes": ["bearer", "basic"],
+  "destination": "https://<host>",
+  "webhook": "jira-data-center",
+  "help": "A personal access token made in the account's profile."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "digitalocean-spaces",
+  "version": "1.0.0",
+  "label": "DigitalOcean Spaces",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "https://<region>.digitaloceanspaces.com",
+  "addressing": "virtual",
+  "help": "A Spaces access key and secret, limited to this bucket."
+}

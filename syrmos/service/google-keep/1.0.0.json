@@ -1,0 +1,12 @@
+{
+  "id": "google-keep",
+  "version": "1.0.0",
+  "label": "Google Keep",
+  "kind": "http-api",
+  "schemes": ["google-service-account", "authorization-code"],
+  "destination": "https://keep.googleapis.com/v1",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent",
+  "scope": "https://www.googleapis.com/auth/keep",
+  "help": "Google Workspace only: a service account's key file, its domain-wide delegation granted by the Workspace admin for this scope and the user it acts as named; or an OAuth client for a person's consent."
+}

@@ -1,6 +1,6 @@
 {
   "id": "slack-incoming-webhook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Slack incoming webhook",
   "kind": "http-api",
   "schemes": ["path"],

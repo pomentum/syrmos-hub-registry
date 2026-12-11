@@ -1,0 +1,9 @@
+{
+  "id": "mastodon",
+  "version": "1.0.0",
+  "label": "Mastodon",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://<host>",
+  "help": "An application's access token, made in the account's Development settings, with the scopes the pipelines need."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sap-s4hana",
+  "version": "3.0.0",
+  "label": "SAP S/4HANA (OData V2)",
+  "kind": "http-api",
+  "schemes": ["basic", "client-credentials", "none"],
+  "destination": "https://<host>/sap/opu/odata/<path>",
+  "tokenUrl": "https://<host>/sap/bc/sec/oauth2/token",
+  "csrf": "fetch",
+  "help": "One OData V2 service: the path after /sap/opu/odata/, its namespace and name (sap/API_BUSINESS_PARTNER, iwbep/GWSAMPLE_BASIC), its $metadata under it. A communication user and its password, an OAuth client, or a client certificate (no secret, its certificate in TLS). Add ?sap-client=<client> to the address where the system hosts several clients. No Accept header is fixed, so $metadata, a $value and a $batch answer as they must."
+}

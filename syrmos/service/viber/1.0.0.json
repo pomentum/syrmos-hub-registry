@@ -1,0 +1,11 @@
+{
+  "id": "viber",
+  "version": "1.0.0",
+  "label": "Viber bot",
+  "kind": "http-api",
+  "schemes": ["header"],
+  "destination": "https://chatapi.viber.com/pa",
+  "header": "X-Viber-Auth-Token",
+  "webhook": "viber",
+  "help": "The bot's token, from the bot's Info screen in Viber's admin panel."
+}

@@ -1,6 +1,6 @@
 {
   "id": "digitalocean-spaces",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "DigitalOcean Spaces",
   "kind": "s3",
   "schemes": ["sigv4"],

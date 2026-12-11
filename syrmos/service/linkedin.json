@@ -1,6 +1,6 @@
 {
   "id": "linkedin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "LinkedIn",
   "kind": "http-api",
   "schemes": ["authorization-code"],

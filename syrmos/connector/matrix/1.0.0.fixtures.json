@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "a message put to a room with the call's idempotency key",
+      "operation": "messages.send",
+      "params": {
+        "room": "!ops:example.org"
+      },
+      "body": {
+        "body": "Deployed"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/!ops:example.org",
+            "body": {
+              "body": "Deployed"
+            },
+            "headers": {
+              "idempotency-key": "run-1/node/1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "event_id": "$1"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "event_id": "$1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "slack",
+  "version": "1.0.0",
+  "label": "Slack",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://slack.com/api",
+  "webhook": "slack",
+  "help": "A bot token (xoxb-) of a Slack app installed in the workspace; a pipeline posts with POST /chat.postMessage."
+}

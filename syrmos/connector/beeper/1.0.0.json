@@ -1,0 +1,126 @@
+{
+  "id": "beeper",
+  "version": "1.0.0",
+  "label": "Beeper chats",
+  "kind": "beeper",
+  "summary": "A person's chats in Beeper Desktop on the spur's own machine: the chats its local policy gives, each by a name of its own, listed, searched and sent to by the spur's agent through Beeper's local API, never through the platform; a chat's id and its senders' network ids never reach the pipeline. What comes to a given chat reaches the pipeline at its webhook (/syrmos-beeper/<connection>), fromMe true for what the person or a pipeline sent, so a pipeline that answers leaves its own messages alone. Beeper recommends its API for personal use; each network's own rules on automated messages apply.",
+  "parameters": {
+    "chat": {
+      "label": "Chat",
+      "help": "A chat the spur's machine gives this target, by the name its local policy gives it (never Beeper's id for it)",
+      "example": "team"
+    },
+    "replyTo": {
+      "label": "Reply to",
+      "help": "The id of a message of the chat to answer, as a list or a message heard gave it; empty: a new message",
+      "example": "241392"
+    },
+    "cursor": {
+      "label": "Cursor",
+      "help": "Where to go on from: an earlier answer's olderCursor or newerCursor, as it was; empty: the newest messages"
+    },
+    "direction": {
+      "label": "Direction",
+      "help": "before for older messages than the cursor, after for newer ones",
+      "example": "before"
+    },
+    "query": {
+      "label": "Words",
+      "help": "The words a message holds, in any order: the words people wrote, not what they meant",
+      "example": "invoice"
+    }
+  },
+  "operations": [
+    {
+      "id": "message.send",
+      "label": "Send a message",
+      "summary": "The payload's text (Markdown is kept where the network formats it) to a chat the machine gives to send to, as a reply when one is named; answers the message's pending id, which the message heard at the webhook carries once the network took it",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "send"
+        },
+        "params": ["chat", "replyTo"],
+        "payload": "text"
+      },
+      "body": "json",
+      "once": true,
+      "codes": {
+        "400": "beeper_request_invalid",
+        "403": "beeper_not_allowed",
+        "404": "beeper_chat_not_found",
+        "409": "beeper_remote_access_on",
+        "429": "beeper_rate_limited",
+        "502": "beeper_unreachable",
+        "503": "beeper_token_missing"
+      },
+      "patterns": {
+        "chat": "^[a-z0-9][a-z0-9-]{0,62}$",
+        "replyTo": "^[!-~]{1,512}$"
+      }
+    },
+    {
+      "id": "messages.list",
+      "label": "List a chat's messages",
+      "summary": "A chat's messages, a page at a time from the newest, each with its id, sender's name, fromMe, text, type and time; olderCursor and newerCursor go on",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "list"
+        },
+        "params": ["chat", "cursor", "direction"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "beeper_request_invalid",
+        "403": "beeper_not_allowed",
+        "404": "beeper_chat_not_found",
+        "409": "beeper_remote_access_on",
+        "429": "beeper_rate_limited",
+        "502": "beeper_unreachable",
+        "503": "beeper_token_missing"
+      },
+      "patterns": {
+        "chat": "^[a-z0-9][a-z0-9-]{0,62}$",
+        "cursor": "^[!-~]{1,512}$",
+        "direction": "^(before|after)$"
+      }
+    },
+    {
+      "id": "messages.search",
+      "label": "Search messages",
+      "summary": "Up to 20 messages holding the words, in one chat the machine gives or every chat it gives this target, never another; each with its chat's name",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": {
+          "operation": "search"
+        },
+        "params": ["query", "chat", "cursor", "direction"]
+      },
+      "body": "json",
+      "codes": {
+        "400": "beeper_request_invalid",
+        "403": "beeper_not_allowed",
+        "409": "beeper_remote_access_on",
+        "429": "beeper_rate_limited",
+        "502": "beeper_unreachable",
+        "503": "beeper_token_missing"
+      },
+      "patterns": {
+        "chat": "^[a-z0-9][a-z0-9-]{0,62}$",
+        "query": "^[^\\u0000-\\u001f]{1,256}$",
+        "cursor": "^[!-~]{1,512}$",
+        "direction": "^(before|after)$"
+      }
+    }
+  ]
+}

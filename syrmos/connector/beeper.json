@@ -1,6 +1,6 @@
 {
   "id": "beeper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Beeper chats",
   "kind": "beeper",
   "summary": "A person's chats in Beeper Desktop on the spur's own machine: the chats its local policy gives, each by a name of its own, listed, searched and sent to by the spur's agent through Beeper's local API, never through the platform; a chat's id and its senders' network ids never reach the pipeline. What comes to a given chat reaches the pipeline at its webhook (/syrmos-beeper/<connection>), fromMe true for what the person or a pipeline sent, so a pipeline that answers leaves its own messages alone. Beeper recommends its API for personal use; each network's own rules on automated messages apply.",

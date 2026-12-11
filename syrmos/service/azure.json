@@ -1,6 +1,6 @@
 {
   "id": "azure",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Azure OpenAI",
   "kind": "llm",
   "schemes": ["bearer"],

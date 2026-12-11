@@ -1,0 +1,10 @@
+{
+  "id": "datadog",
+  "version": "1.0.0",
+  "label": "Datadog",
+  "kind": "http-api",
+  "schemes": ["header"],
+  "destination": "https://api.<site>",
+  "header": "DD-API-KEY",
+  "help": "An API key of the organisation, under DD-API-KEY; the site is datadoghq.com, datadoghq.eu, us3.datadoghq.com or the organisation's own."
+}

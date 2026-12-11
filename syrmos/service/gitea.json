@@ -1,6 +1,6 @@
 {
   "id": "gitea",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Gitea or Forgejo",
   "kind": "http-api",
   "schemes": ["bearer", "basic"],

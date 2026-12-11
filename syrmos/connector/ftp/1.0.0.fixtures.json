@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "a file read: one request built from the operation and its parameters",
+      "operation": "files.get",
+      "params": {
+        "path": "in/a.csv"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "get",
+              "path": "in/a.csv"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "content": "a,b",
+              "encoding": "utf8"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "content": "a,b"
+        }
+      }
+    },
+    {
+      "name": "a missing file named by its code",
+      "operation": "files.get",
+      "params": {
+        "path": "in/b.csv"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "get",
+              "path": "in/b.csv"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "detail": "No such file"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "ftp_not_found"
+      }
+    },
+    {
+      "name": "a move, never tried again",
+      "operation": "files.move",
+      "params": {
+        "path": "in/a.csv",
+        "to": "done/a.csv"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "move",
+              "path": "in/a.csv",
+              "to": "done/a.csv"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "moved": true
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "moved": true
+        }
+      }
+    }
+  ]
+}

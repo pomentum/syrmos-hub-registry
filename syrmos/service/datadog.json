@@ -1,6 +1,6 @@
 {
   "id": "datadog",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Datadog",
   "kind": "http-api",
   "schemes": ["header"],

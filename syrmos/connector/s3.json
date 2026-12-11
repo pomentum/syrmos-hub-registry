@@ -1,6 +1,6 @@
 {
   "id": "s3",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "S3 object storage",
   "kind": "s3",
   "summary": "Objects of an S3 connection's bucket, under its prefix: get as text, bytes or JSON, put, delete, head and list. The gateway signs each call and holds it to the bucket and prefix.",

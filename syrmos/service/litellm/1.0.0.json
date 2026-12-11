@@ -1,0 +1,9 @@
+{
+  "id": "litellm",
+  "version": "1.0.0",
+  "label": "LiteLLM proxy inside the platform",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "http://<host>:4000/v1",
+  "help": "The provider's API key."
+}

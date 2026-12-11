@@ -1,6 +1,6 @@
 {
   "id": "vllm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "vLLM inside the platform",
   "kind": "llm",
   "schemes": ["bearer"],

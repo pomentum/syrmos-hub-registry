@@ -1,6 +1,6 @@
 {
   "id": "google-cloud-storage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Cloud Storage (HMAC keys)",
   "kind": "s3",
   "schemes": ["sigv4"],

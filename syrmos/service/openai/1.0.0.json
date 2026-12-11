@@ -1,0 +1,9 @@
+{
+  "id": "openai",
+  "version": "1.0.0",
+  "label": "OpenAI",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "https://api.openai.com/v1",
+  "help": "The provider's API key."
+}

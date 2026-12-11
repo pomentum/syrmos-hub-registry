@@ -1,6 +1,6 @@
 {
   "id": "whatsapp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "WhatsApp Business",
   "kind": "http-api",
   "schemes": ["bearer"],

@@ -1,6 +1,6 @@
 {
   "id": "sap-s4hana",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "label": "SAP S/4HANA (OData V2)",
   "kind": "http-api",
   "schemes": ["basic", "client-credentials", "none"],

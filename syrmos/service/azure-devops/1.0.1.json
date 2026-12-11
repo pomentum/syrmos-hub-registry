@@ -1,0 +1,18 @@
+{
+  "id": "azure-devops",
+  "version": "1.0.1",
+  "label": "Azure DevOps",
+  "kind": "http-api",
+  "schemes": ["basic", "client-credentials"],
+  "destination": "https://dev.azure.com/<organisation>",
+  "tokenUrl": "https://login.microsoftonline.com/<directory>/oauth2/v2.0/token",
+  "scope": "499b84ac-1321-427f-aa17-267ca6975798/.default",
+  "redirects": ["*.blob.core.windows.net", "*.vsblob.visualstudio.com", "*.vsassets.io"],
+  "webhook": "azure-devops",
+  "login": {
+    "label": "Personal access token",
+    "user": "User name (any)",
+    "password": "Personal access token"
+  },
+  "help": "A personal access token as the password with any user name, or an Entra application's client credentials."
+}

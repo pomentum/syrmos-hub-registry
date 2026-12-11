@@ -1,0 +1,10 @@
+{
+  "id": "elasticsearch",
+  "version": "1.0.0",
+  "label": "Elasticsearch",
+  "kind": "http-api",
+  "schemes": ["header", "basic"],
+  "destination": "https://<host>:9200",
+  "header": "Authorization",
+  "help": "An API key as ApiKey followed by its encoded value, under Authorization; or a user and its password."
+}

@@ -1,6 +1,6 @@
 {
   "id": "printer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Printer",
   "kind": "printer",
   "summary": "A printer of the spur's machine or site, as the machine's local policy gives it: a print queue of its own system (CUPS on Linux, by IPP on its loopback; the print spooler on Windows), a label printer's raw port, or a USB line printer, printed to by the spur's own agent, never through the platform. A target given to read alone answers its status and prints nothing. The spur renders nothing itself: a CUPS queue takes PDF, PNG and text, and a raw target, or a Windows queue, takes the printer's own language.",

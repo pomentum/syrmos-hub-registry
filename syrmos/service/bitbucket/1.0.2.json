@@ -1,0 +1,15 @@
+{
+  "id": "bitbucket",
+  "version": "1.0.2",
+  "label": "Bitbucket Cloud",
+  "kind": "http-api",
+  "schemes": ["bearer", "basic"],
+  "destination": "https://api.bitbucket.org/2.0",
+  "webhook": "bitbucket",
+  "login": {
+    "label": "E-mail and API token",
+    "user": "E-mail",
+    "password": "API token"
+  },
+  "help": "A repository's or workspace's access token; or the Atlassian account's e-mail address and an API token with Bitbucket scopes, made at id.atlassian.com."
+}

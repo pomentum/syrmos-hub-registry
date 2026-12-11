@@ -1,6 +1,6 @@
 {
   "id": "jira-data-center",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Jira Data Center",
   "kind": "http-api",
   "schemes": ["bearer", "basic"],

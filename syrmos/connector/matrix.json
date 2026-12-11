@@ -1,6 +1,6 @@
 {
   "id": "matrix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Matrix rooms",
   "kind": "matrix",
   "summary": "Messages to a room a Matrix connection was bound with: the gateway builds the homeserver's request, its transaction id from the call's key, and refuses an encrypted room.",

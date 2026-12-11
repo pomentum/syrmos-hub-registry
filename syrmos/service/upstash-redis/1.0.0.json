@@ -1,0 +1,9 @@
+{
+  "id": "upstash-redis",
+  "version": "1.0.0",
+  "label": "Upstash Redis",
+  "kind": "http-api",
+  "schemes": ["bearer"],
+  "destination": "https://<host>",
+  "help": "The database's REST address and its REST token, from Upstash's console; its read-only token for a connection that only reads."
+}

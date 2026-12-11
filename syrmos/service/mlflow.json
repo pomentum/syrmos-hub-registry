@@ -1,6 +1,6 @@
 {
   "id": "mlflow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "MLflow tracking",
   "kind": "http-api",
   "schemes": ["bearer", "basic"],

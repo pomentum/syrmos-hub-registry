@@ -1,6 +1,6 @@
 {
   "id": "google-sheets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Google Sheets",
   "kind": "http-api",
   "schemes": ["google-service-account", "authorization-code"],

@@ -1,0 +1,11 @@
+{
+  "id": "garage",
+  "version": "1.0.0",
+  "label": "Garage",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "http://<host>:3900",
+  "addressing": "path",
+  "region": "garage",
+  "help": "A Garage key (`garage key create`), allowed this bucket with `garage bucket allow`."
+}

@@ -1,6 +1,6 @@
 {
   "id": "modbus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "label": "Modbus",
   "kind": "modbus",
   "summary": "A Modbus device on the spur's site, over TCP or a serial line (RTU): its coils, discrete inputs and registers read by the spur's own agent from the address or the line the spur's machine names, never through the platform. Read only: a write changes equipment and is not offered.",

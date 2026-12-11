@@ -1,0 +1,9 @@
+{
+  "id": "ollama",
+  "version": "1.0.0",
+  "label": "Ollama on the host",
+  "kind": "llm",
+  "schemes": ["bearer"],
+  "destination": "http://<host>:11434/v1",
+  "help": "The provider's API key."
+}

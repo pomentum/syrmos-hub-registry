@@ -1,0 +1,12 @@
+{
+  "id": "google-calendar",
+  "version": "1.0.0",
+  "label": "Google Calendar",
+  "kind": "http-api",
+  "schemes": ["google-service-account", "authorization-code"],
+  "destination": "https://www.googleapis.com/calendar/v3",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent",
+  "scope": "https://www.googleapis.com/auth/calendar",
+  "help": "A service account's key file from Google Cloud's console, its domain-wide delegation granted by the Workspace admin for this scope and the user it acts as named; or an OAuth client of Google Cloud's console for a person's consent."
+}

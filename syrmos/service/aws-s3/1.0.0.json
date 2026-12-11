@@ -1,0 +1,10 @@
+{
+  "id": "aws-s3",
+  "version": "1.0.0",
+  "label": "Amazon S3",
+  "kind": "s3",
+  "schemes": ["sigv4"],
+  "destination": "https://s3.<region>.amazonaws.com",
+  "addressing": "virtual",
+  "help": "An IAM user's or role's access key id and secret access key, allowed this bucket only."
+}

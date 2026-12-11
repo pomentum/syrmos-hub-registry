@@ -1,0 +1,232 @@
+{
+  "cases": [
+    {
+      "name": "a PDF printed through a queue, the payload its base64",
+      "operation": "job.print",
+      "params": {
+        "format": "pdf",
+        "title": "Invoice 42"
+      },
+      "body": "JVBERi0xLjcgaW52b2ljZQ==",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "print",
+              "format": "pdf",
+              "title": "Invoice 42",
+              "document": "JVBERi0xLjcgaW52b2ljZQ=="
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "job": 17,
+              "state": "pending",
+              "reasons": ["none"]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "job": 17,
+          "state": "pending",
+          "reasons": ["none"]
+        }
+      }
+    },
+    {
+      "name": "a label in ZPL to a raw port, the payload as it is",
+      "operation": "job.print",
+      "params": {
+        "format": "zpl"
+      },
+      "body": "^XA^FDLot 7^FS^XZ",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "print",
+              "format": "zpl",
+              "document": "^XA^FDLot 7^FS^XZ"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "bytes": 17
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "bytes": 17
+        }
+      }
+    },
+    {
+      "name": "a target given to read alone prints nothing, named by its code",
+      "operation": "job.print",
+      "params": {
+        "format": "text"
+      },
+      "body": "hello",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "print",
+              "format": "text",
+              "document": "hello"
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy gives printer target office its status alone",
+              "code": "printer_target_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "printer_target_not_allowed"
+      }
+    },
+    {
+      "name": "a format the target does not take, named by its code",
+      "operation": "job.print",
+      "params": {
+        "format": "pdf"
+      },
+      "body": "JVBERg==",
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "print",
+              "format": "pdf",
+              "document": "JVBERg=="
+            }
+          },
+          "answer": {
+            "status": 415,
+            "body": {
+              "detail": "Printer target labels takes [zpl raw]",
+              "code": "printer_format_not_taken"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "printer_format_not_taken"
+      }
+    },
+    {
+      "name": "a job's state",
+      "operation": "job.status",
+      "params": {
+        "job": "17"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "job",
+              "job": "17"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "job": 17,
+              "state": "completed",
+              "reasons": ["job-completed-successfully"]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "job": 17,
+          "state": "completed",
+          "reasons": ["job-completed-successfully"]
+        }
+      }
+    },
+    {
+      "name": "a job this spur did not print, named by its code",
+      "operation": "job.status",
+      "params": {
+        "job": "3"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "job",
+              "job": "3"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "body": {
+              "detail": "This spur printed no such job on printer target office since its agent started",
+              "code": "printer_not_found"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "printer_not_found"
+      }
+    },
+    {
+      "name": "a queue out of paper",
+      "operation": "printer.status",
+      "params": {},
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "status"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "state": "stopped",
+              "reasons": ["media-empty-error"],
+              "accepting": true,
+              "jobs": 2
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "state": "stopped",
+          "reasons": ["media-empty-error"],
+          "accepting": true,
+          "jobs": 2
+        }
+      }
+    }
+  ]
+}
