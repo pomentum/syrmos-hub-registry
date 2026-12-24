@@ -1,9 +1,9 @@
 {
   "id": "opcua",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "label": "OPC UA",
   "kind": "opcua",
-  "summary": "An OPC UA server on the spur's site: its nodes' values read and its address space browsed by the spur's own agent, at the address the spur's machine names and only the nodes it gives, with no security or signed and encrypted with the server's certificate pinned; never through the platform. Each change of a node the machine watches reaches the pipeline at its webhook (/syrmos-opcua/<connection>) with its node, value, type, status and times, its value as it stands first. Read only: a write changes equipment and is not offered.",
+  "summary": "An OPC UA server on the spur's site: its nodes' values read and its address space browsed by the spur's own agent, at the address the spur's machine names and only the nodes it gives, with no security or signed and encrypted with the server's certificate pinned; never through the platform. Each change of a node the machine watches reaches the pipeline at its webhook (/syrmos-opcua/<connection>) with its node, value, type, status and times, its value as it stands first. A write changes equipment: only the nodes the machine lists, each number within the bounds it gives, in a protected cell, in a run a person's approval resumed.",
   "parameters": {
     "node": {
       "label": "Node",
@@ -59,6 +59,33 @@
       },
       "patterns": {
         "node": "^(?:ns=[0-9]{1,5};)?[isgb]=[ -~]{1,240}$"
+      }
+    },
+    {
+      "id": "nodes.write",
+      "label": "Write nodes",
+      "summary": "Writes the value of each node the payload lists, at most 10, as [{node, value}]: each a node the spur's machine lists to write, a number within its bounds, of the node's own type; sent once, never again, and each node read back",
+      "method": "POST",
+      "path": "/",
+      "params": [],
+      "query": [],
+      "changes": "device",
+      "send": {
+        "fixed": {
+          "operation": "write"
+        },
+        "payload": "writes"
+      },
+      "body": "json",
+      "codes": {
+        "400": "opcua_request_invalid",
+        "403": "opcua_not_allowed",
+        "409": "opcua_write_refused",
+        "421": "opcua_certificate_mismatch",
+        "429": "opcua_write_refused",
+        "502": "opcua_server_unreachable",
+        "503": "opcua_write_refused",
+        "504": "opcua_write_unknown"
       }
     }
   ]

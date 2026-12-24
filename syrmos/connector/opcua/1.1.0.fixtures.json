@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "name": "nodes read as the payload lists them",
+      "operation": "nodes.read",
+      "params": {},
+      "body": ["ns=2;s=Line1.Temperature", "ns=2;s=Line1.Count"],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "nodes": ["ns=2;s=Line1.Temperature", "ns=2;s=Line1.Count"]
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "values": [
+                {
+                  "node": "ns=2;s=Line1.Temperature",
+                  "value": 21.5,
+                  "type": "Double",
+                  "status": "good"
+                },
+                {
+                  "node": "ns=2;s=Line1.Count",
+                  "value": 7,
+                  "type": "Int32",
+                  "status": "good"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "values": [
+            {
+              "node": "ns=2;s=Line1.Temperature",
+              "value": 21.5,
+              "type": "Double",
+              "status": "good"
+            },
+            {
+              "node": "ns=2;s=Line1.Count",
+              "value": 7,
+              "type": "Int32",
+              "status": "good"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a node browsed",
+      "operation": "nodes.browse",
+      "params": {
+        "node": "ns=2;s=Line1"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "browse",
+              "node": "ns=2;s=Line1"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "node": "ns=2;s=Line1",
+              "children": [
+                {
+                  "node": "ns=2;s=Line1.Temperature",
+                  "browseName": "Temperature",
+                  "displayName": "Temperature",
+                  "class": "NodeClassVariable"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "node": "ns=2;s=Line1",
+          "children": [
+            {
+              "node": "ns=2;s=Line1.Temperature",
+              "browseName": "Temperature",
+              "displayName": "Temperature",
+              "class": "NodeClassVariable"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a node the machine does not give refused",
+      "operation": "nodes.read",
+      "params": {},
+      "body": ["ns=2;s=Line2.Temperature"],
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/",
+            "body": {
+              "operation": "read",
+              "nodes": ["ns=2;s=Line2.Temperature"]
+            }
+          },
+          "answer": {
+            "status": 403,
+            "body": {
+              "detail": "The machine's local policy does not give the node ns=2;s=Line2.Temperature",
+              "code": "opcua_not_allowed"
+            }
+          }
+        }
+      ],
+      "error": {
+        "code": "opcua_not_allowed"
+      }
+    }
+  ]
+}
