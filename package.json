@@ -1,6 +1,6 @@
 {
   "name": "@pomentum/syrmos-hub-registry",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Pomentum's connectors and services for Syrmos, published on syrmos-hub.",
   "license": "MIT",
   "author": "Pomentum",

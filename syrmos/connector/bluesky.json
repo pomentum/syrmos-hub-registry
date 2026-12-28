@@ -1,0 +1,94 @@
+{
+  "id": "bluesky",
+  "version": "1.0.0",
+  "label": "Bluesky",
+  "service": "syrmos/bluesky",
+  "summary": "A Bluesky account through the AT Protocol, with a session the gateway logs in for: post, delete a post, read the notifications, the home timeline and a profile.",
+  "parameters": {
+    "repo": {
+      "label": "Account",
+      "help": "The account's handle or DID, whose records are written"
+    },
+    "rkey": {
+      "label": "Record key",
+      "help": "The last part of the record's uri, from the answer that made it"
+    },
+    "actor": {
+      "label": "Profile",
+      "help": "A handle or a DID"
+    },
+    "limit": {
+      "label": "Page size",
+      "help": "At most 100"
+    }
+  },
+  "operations": [
+    {
+      "id": "posts.create",
+      "label": "Post",
+      "summary": "Post the payload, a post's record: text and createdAt, an ISO time, and reply, langs or facets",
+      "docs": "https://docs.bsky.app/docs/api/com-atproto-repo-create-record",
+      "method": "POST",
+      "path": "/xrpc/com.atproto.repo.createRecord",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": { "collection": "app.bsky.feed.post" },
+        "params": ["repo"],
+        "payload": "record"
+      },
+      "once": true
+    },
+    {
+      "id": "posts.delete",
+      "label": "Delete a post",
+      "summary": "Delete a post the account made, by its record key",
+      "docs": "https://docs.bsky.app/docs/api/com-atproto-repo-delete-record",
+      "method": "POST",
+      "path": "/xrpc/com.atproto.repo.deleteRecord",
+      "params": [],
+      "query": [],
+      "send": {
+        "fixed": { "collection": "app.bsky.feed.post" },
+        "params": ["repo", "rkey"]
+      },
+      "once": true
+    },
+    {
+      "id": "notifications.list",
+      "label": "List notifications",
+      "summary": "Mentions, replies, follows and the rest, newest first, a page at a time",
+      "docs": "https://docs.bsky.app/docs/api/app-bsky-notification-list-notifications",
+      "method": "GET",
+      "path": "/xrpc/app.bsky.notification.listNotifications",
+      "params": [],
+      "query": ["limit"],
+      "items": "notifications",
+      "paging": "token",
+      "token": { "answer": "cursor", "param": "cursor" }
+    },
+    {
+      "id": "timelines.home",
+      "label": "Read the home timeline",
+      "summary": "The posts of the accounts followed, a page at a time",
+      "docs": "https://docs.bsky.app/docs/api/app-bsky-feed-get-timeline",
+      "method": "GET",
+      "path": "/xrpc/app.bsky.feed.getTimeline",
+      "params": [],
+      "query": ["limit"],
+      "items": "feed",
+      "paging": "token",
+      "token": { "answer": "cursor", "param": "cursor" }
+    },
+    {
+      "id": "profiles.get",
+      "label": "Get a profile",
+      "summary": "Read an account's profile",
+      "docs": "https://docs.bsky.app/docs/api/app-bsky-actor-get-profile",
+      "method": "GET",
+      "path": "/xrpc/app.bsky.actor.getProfile",
+      "params": [],
+      "query": ["actor"]
+    }
+  ]
+}
