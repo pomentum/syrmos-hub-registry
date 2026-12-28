@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "name": "a post's record written to the account's posts",
+      "operation": "posts.create",
+      "params": {
+        "repo": "acme.example"
+      },
+      "body": {
+        "text": "Released",
+        "createdAt": "2026-12-28T10:00:00.000Z"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/xrpc/com.atproto.repo.createRecord",
+            "body": {
+              "collection": "app.bsky.feed.post",
+              "repo": "acme.example",
+              "record": {
+                "text": "Released",
+                "createdAt": "2026-12-28T10:00:00.000Z"
+              }
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "uri": "at://did:plc:demo/app.bsky.feed.post/3kdemo",
+              "cid": "bafydemo"
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": {
+          "uri": "at://did:plc:demo/app.bsky.feed.post/3kdemo",
+          "cid": "bafydemo"
+        }
+      }
+    },
+    {
+      "name": "a post deleted by its record key",
+      "operation": "posts.delete",
+      "params": {
+        "repo": "acme.example",
+        "rkey": "3kdemo"
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/xrpc/com.atproto.repo.deleteRecord",
+            "body": {
+              "collection": "app.bsky.feed.post",
+              "repo": "acme.example",
+              "rkey": "3kdemo"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {}
+          }
+        }
+      ],
+      "result": {
+        "body": {}
+      }
+    },
+    {
+      "name": "notifications a page at a time, by the cursor",
+      "operation": "notifications.list",
+      "params": {
+        "limit": 2
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/xrpc/app.bsky.notification.listNotifications",
+            "query": {
+              "limit": "2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "notifications": [
+                {
+                  "cid": "a"
+                },
+                {
+                  "cid": "b"
+                }
+              ],
+              "cursor": "c2"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/xrpc/app.bsky.notification.listNotifications",
+            "query": {
+              "limit": "2",
+              "cursor": "c2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "notifications": [
+                {
+                  "cid": "c"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "cid": "a"
+          },
+          {
+            "cid": "b"
+          },
+          {
+            "cid": "c"
+          }
+        ]
+      },
+      "pages": 2
+    },
+    {
+      "name": "feed a page at a time, by the cursor",
+      "operation": "timelines.home",
+      "params": {
+        "limit": 2
+      },
+      "exchanges": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/xrpc/app.bsky.feed.getTimeline",
+            "query": {
+              "limit": "2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "feed": [
+                {
+                  "cid": "a"
+                },
+                {
+                  "cid": "b"
+                }
+              ],
+              "cursor": "c2"
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/xrpc/app.bsky.feed.getTimeline",
+            "query": {
+              "limit": "2",
+              "cursor": "c2"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "body": {
+              "feed": [
+                {
+                  "cid": "c"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "result": {
+        "body": [
+          {
+            "cid": "a"
+          },
+          {
+            "cid": "b"
+          },
+          {
+            "cid": "c"
+          }
+        ]
+      },
+      "pages": 2
+    }
+  ]
+}

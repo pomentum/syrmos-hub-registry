@@ -1,0 +1,9 @@
+{
+  "id": "bluesky",
+  "version": "1.0.0",
+  "label": "Bluesky",
+  "kind": "http-api",
+  "schemes": ["atproto-session"],
+  "destination": "https://bsky.social",
+  "help": "The account's handle and an app password made under Settings, App passwords. Syrmos logs in for the session itself."
+}
